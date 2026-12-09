@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 1: Thinking with AI</title>
+</head>
+<body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 1 · <a class="headlink" href="./">All modules</a></span><h1>Thinking with AI</h1></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<nav class="course-nav" aria-label="Module outline">
+  <p class="course-nav-label">Module outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+const Q = {
+  student:"What share of jobs are filled through networking rather than job postings?",
+  faculty:"Do students learn more when teaching matches their learning style (visual, auditory, kinesthetic)?",
+  k12:"Should students take notes by hand instead of on a laptop?",
+  workforce:"Do open-plan offices increase face-to-face collaboration?",
+  technical:"Do AI coding assistants make experienced developers faster?"
+};
+const R = {
+  student:"The famous \"70 to 85% of jobs come through networking\" figure is hard to trace to solid research. The 85% version is usually traced to an informal 2016 LinkedIn survey. Networking matters; the number isn't well supported.",
+  faculty:"A major review (Pashler, McDaniel, Rohrer and Bjork, 2008) found little evidence that matching teaching to learning styles improves learning.",
+  k12:"A 2014 study (Mueller and Oppenheimer) favored handwriting. A 2019 repeat (Morehead, Dunlosky and Rawson) found a much weaker, less clear effect.",
+  workforce:"In two companies that moved to open-plan offices, face-to-face interaction dropped by about 70% (Bernstein and Turban, 2018).",
+  technical:"GitHub's 2022 experiment found Copilot users finished one set task about 55% faster. METR's 2025 study found experienced developers on their own projects were about 19% slower with AI tools, while believing they were faster."
+};
+const q = () => Q[H().cohort()] || Q.student;
+window.MODULE = {
+  id: "m1-thinking",
+  title: "Module 1: Thinking with AI",
+  intro: `<p>AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.</p>
+  <p class="credit">The "how an LLM works" section is adapted from the introduction to the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College).</p>`,
+  labels: {
+    guess: "My guess at the next words",
+    myAnswer: "My own answer, before AI",
+    conf1: "Confidence before",
+    agree: "Where the models agree",
+    disagree: "Where they disagree",
+    leftout: "What one left out",
+    useWhich: "The answer I'd use, and why",
+    conf2: "Confidence after",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    changeMind: "What would change my mind",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "How an AI picks the next word", label: "Learn · about 7 min", obj: ["Explain how AI writes an answer"], body: () => `
+    <p>A large language model (LLM) writes one <strong>token</strong> at a time. A token is a word, part of a word or a punctuation mark. For each one, the model scores every possible next token by how likely it is to follow the text so far, then picks one.</p>
+    ${H().table(["After the text…","Likely next tokens (example)"],[
+      ["\"I like\"","you (38%) · being (25%) · the (12%) · my (1%)"],
+      ["\"I like you\"","a period (55%) · and (10%) · too (8%)"]])}
+    <ul>
+      <li><strong>Likely isn't the same as true.</strong> The model picks what usually comes next, not what has been checked. That's where made-up facts ("hallucinations") come from. Module 5 covers how to check.</li>
+      <li><strong>Context changes the odds.</strong> After "We finish each other's…" the likeliest word is "sentences," but a <em>Frozen</em> fan expects "sandwiches." Give the model your context and the odds shift. Module 3 shows how to use this when you ask.</li>
+    </ul>
+    ${H().tx("guess","Try it: what two words would you expect to come after \"The best part of my day is\"?","No right answer. Then ask BoodleBox to continue the same text three times and see how the endings differ.",false)}
+    ${H().kc("kcSame","Why can the same prompt give a different answer each time?",[
+      "The model looks up a different website each time.",
+      "The model picks from likely next words, so it can take a different path each time.",
+      "The model remembers that you asked before and changes its mind."],1,"The model samples from probabilities, so the same start can lead to different continuations.")}`},
+
+  { title: "Why models disagree", label: "Learn · about 5 min", obj: ["Explain why models disagree"], body: () => `
+    <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
+    <ul>
+      <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
+      <li><strong>Different defaults.</strong> Some give long lists, some short answers. Some hedge, some sound sure.</li>
+      <li><strong>Chance.</strong> As you just saw, each answer is one path through the probabilities.</li>
+    </ul>
+    ${H().note("<strong>Agreement is a clue, not proof.</strong> Two models can repeat the same popular mistake, because they learned from the same popular sources. Disagreement is useful: it shows you exactly where to look harder.")}
+    ${H().kc("kcAgree","Two models give the same answer to your question. What does that tell you?",[
+      "The answer is verified.",
+      "They agree, but the claim still needs evidence from a real source.",
+      "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}`},
+
+  { title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
+    <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
+    <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
+    ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","Your own answer gives you something to compare against.",true)}
+    ${H().radio("conf1","How confident are you in your answer?",["Very","Somewhat","Not sure","Not very"],true)}
+    <ol start="2">
+      <li>${H().boodle()}. Pick a model from the menu under the message box, paste the question, and send it:${H().copy(q())}</li>
+      <li>Start a <strong>new chat</strong>, so the second model doesn't see the first answer. Pick a different model and send the same question.</li>
+      <li>Put the two answers side by side with yours.</li>
+    </ol>
+    ${H().ta("agree","Where do the two models agree?","",true)}
+    ${H().ta("disagree","Where do they disagree, or sound more or less sure?","",true)}
+    ${H().ta("leftout","What did one include that the other left out? What did you have that neither did?","",false)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    ${H().recall("Your answer before AI","myAnswer")}
+    ${H().ta("useWhich","Which answer would you use, yours, one model's or a mix, and why?","",true)}
+    ${H().radio("conf2","How confident are you now?",["Very","Somewhat","Not sure","Not very"],true)}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What would you need to check before trusting any of these answers?","",true)}
+    ${H().ta("changeMind","What would change your mind?","",false)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own.\"",true)}
+    <details><summary>What the research says about your question (open after you've written your record)</summary><div class="reveal mine"><p>${H().esc(R[H().cohort()]||R.student)}</p><p class="hint">Did either model get this right? Module 5 teaches how to check claims like this against the original source.</p></div></details>`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

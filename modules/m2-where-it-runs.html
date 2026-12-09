@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 2: Where AI Runs</title>
+</head>
+<body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 2 · <a class="headlink" href="./">All modules</a></span><h1>Where AI Runs</h1></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<nav class="course-nav" aria-label="Module outline">
+  <p class="course-nav-label">Module outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m2-where-it-runs",
+  title: "Module 2: Where AI Runs",
+  intro: `<p>An AI tool is an app, on top of a model, running in someone else's computers. What you type travels, and it can be kept. In this module you learn what happens to your data and what it costs to build and run AI. Then you follow one prompt from your screen to the cloud and decide what you'll keep out of AI tools.</p>
+  <p class="credit">Adapted from Lessons 4 and 5 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
+  labels: {
+    kept: "Something I've typed into AI that I'd now keep out",
+    cost: "The cost of AI I think about most",
+    sketch: "My sketch of where a prompt goes, before AI",
+    aiPath: "How BoodleBox described the path",
+    mightBeWrong: "What might not be true for this tool",
+    policy: "The claim I checked in the privacy policy",
+    optOut: "Training opt-out",
+    decideDoc: "Would I put a class or work document in this tool?",
+    decideWhy: "Why",
+    keepOut: "What I'll keep out of AI tools, and why",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "What happens to what you type", label: "Learn · about 8 min", obj: ["Know where your data goes", "Protect your own information"], body: () => `
+    <p>When you press Enter, your prompt leaves your device. It goes from the <strong>app</strong> (the chat window), to the company's servers, to the <strong>model</strong> running in a data center. Along the way, what you typed can be:</p>
+    <ul>
+      <li><strong>Used to train future models</strong>, unless you or your organization turned that off.</li>
+      <li><strong>Read by people.</strong> Some companies have human reviewers look at a sample of chats to improve the tool.</li>
+      <li><strong>Kept.</strong> Chats can be stored for weeks, years, or until you delete them, and sometimes after.</li>
+      <li><strong>Handed over or shared.</strong> Companies can be required to turn over records in legal cases, and they may share data as their terms allow. A breach can expose it too.</li>
+    </ul>
+    <p><strong>Small details add up.</strong> You don't need to type a name for something to be about a person. A classic study found that ZIP code, birth date and gender alone are enough to identify most people in the U.S. A job title, a town and an unusual event can do the same.</p>
+    ${H().note("<strong>The digital postcard rule.</strong> Treat anything you type into an AI tool like a postcard: assume someone besides you could read it. If you wouldn't write it on a postcard, don't type it.")}
+    <p><strong>Approved tools are different.</strong> Many colleges and employers provide tools, such as your college's BoodleBox, under contracts that limit training and retention. Free consumer tools usually don't have those limits. In any tool, you can usually opt out of training and tighten privacy settings.</p>
+    ${H().cohortTable(["Tools to compare","Keep out of AI"],{
+      student:["Your college's BoodleBox vs. a free chatbot on your phone","Your student ID, grades, health or money details, a friend's story"],
+      faculty:["Approved tools (BoodleBox, Copilot, your learning system's AI) vs. a free chatbot","Student names, grades, work tied to a student, anything covered by FERPA"],
+      k12:["District-approved tools vs. free tools students use at home","Student names, IEP or 504 details, family information"],
+      workforce:["Company-approved tools vs. unapproved \"shadow\" AI","Client, customer, employee or financial data; anything confidential"],
+      technical:["An approved coding assistant vs. a free chatbot or personal API key","API keys, passwords, customer data, private source code"]})}
+    ${H().ta("kept","Think of something you've typed into an AI tool, or might have. Would you keep it out now? Describe it in general terms only.","Don't paste the actual information.",false)}
+    ${H().kc("kcPostcard","Which of these is safest to type into a free AI chatbot?",[
+      "A coworker's email complaining about their manager, with names removed",
+      "A made-up example that has the same structure as your real problem",
+      "Your class roster, so it can make groups",
+      "Your password, so it can tell you if it's strong"],1,"A made-up example gets you the same help with nothing real at risk. Removing names isn't enough when other details still point to a person.")}`},
+
+  { title: "What it costs to build and run AI", label: "Learn · about 6 min", obj: ["Weigh the costs of AI"], body: () => `
+    <p>Using AI also has costs you don't see in the chat window. Knowing them helps you decide when AI is worth it.</p>
+    <ul>
+      <li><strong>Other people's work.</strong> Models were trained on huge amounts of text, images and code, much of it used without the creators' permission. Authors, artists and news organizations have sued over it.</li>
+      <li><strong>Hidden labor.</strong> People label data and screen harmful content so the tools seem safe. Reporting in 2023 found some of these workers in Kenya were paid under $2 an hour to read disturbing material.</li>
+      <li><strong>Energy and water.</strong> The International Energy Agency estimates data centers used about 1.5% of the world's electricity in 2024, and expects that to roughly double by 2030, with AI a major driver. Many data centers also use water for cooling.</li>
+    </ul>
+    <p>None of this means you shouldn't use AI. It means each use is a choice. A quick search may do the job, and a long chat to avoid five minutes of thinking costs more than it looks.</p>
+    ${H().ta("cost","Which of these costs matters most to you, and does it change when you'd use AI?","",false)}
+    ${H().kc("kcCost","Which statement is accurate?",[
+      "AI runs on your device, so it has no energy cost.",
+      "Data centers use a small but fast-growing share of the world's electricity.",
+      "All training data was licensed from its creators."],1,"About 1.5% of global electricity in 2024, expected to roughly double by 2030.")}`},
+
+  { title: "Practice: follow one prompt", label: "Practice in BoodleBox · about 25 min", obj: ["Know where your data goes", "Check AI output against real sources"], body: () => `
+    ${H().forYou({
+      student:"Look at a free chatbot you or your classmates use (for example ChatGPT, Gemini or Meta AI).",
+      faculty:"Look at a tool you might use for course work: Copilot, the AI in your learning system, or a free chatbot.",
+      k12:"Look at a free AI tool students might use at home.",
+      workforce:"Look at a free AI tool coworkers might use without approval.",
+      technical:"Look at an AI coding assistant, or the API behind a chatbot you use."},"Your tool")}
+    ${H().ta("sketch","1. Without AI: sketch in words where your prompt goes after you press Enter, and where it could be kept.","For example: my phone → the app → the company's servers → …",true)}
+    <ol start="2">
+      <li>${H().boodle()}, start a new chat and ask (fill in your tool):${H().copy("Explain, step by step, what happens to a prompt I type into [tool] after I press Enter: where it goes, where it's stored, who could see it, and whether it's used for training.")}</li>
+      <li>Then ask:${H().copy("What in your explanation might not be true for this specific tool or my account type?")}</li>
+    </ol>
+    ${H().ta("aiPath","How did BoodleBox describe the path? What did it add to your sketch?","",true)}
+    ${H().ta("mightBeWrong","What did it say might not be true for your tool?","",false)}
+    <ol start="4">
+      <li>Find the tool's privacy policy (search "[tool] privacy policy"). Check one claim: where data is stored, how long it's kept, or whether it's used for training.</li>
+      <li>If you use the tool, find the setting that turns off training on your chats.</li>
+    </ol>
+    ${H().ta("policy","Which claim did you check, and what does the policy actually say?","Paste the link and quote one sentence.",true)}
+    ${H().radio("optOut","Training on your chats:",["I turned it off","It was already off","I couldn't find the setting","I don't use this tool"],true)}
+    ${H().radio("decideDoc","Would you put a class or work document into this tool?",["Yes","Only with changes","No"],true)}
+    ${H().ta("decideWhy","Why, and what changes would you make first?","",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    ${H().recall("Your sketch before AI","sketch")}
+    ${H().ta("keepOut","What will you keep out of AI tools from now on, and why?","",true)}
+    ${H().ta("aiAdded","What did AI add to your understanding?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What did you check against the source, and did the AI get it right?","",true)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to explain how my prompt is handled and checked one claim in the privacy policy myself.\"",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

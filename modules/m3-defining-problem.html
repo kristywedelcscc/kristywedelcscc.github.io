@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 3: Defining the Problem</title>
+</head>
+<body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 3 · <a class="headlink" href="./">All modules</a></span><h1>Defining the Problem</h1></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<nav class="course-nav" aria-label="Module outline">
+  <p class="course-nav-label">Module outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+const T = {
+  student:{task:"You have an intro biology exam next week on cell respiration, and you keep mixing up the stages.", search:"explain cell respiration"},
+  faculty:{task:"Students keep misreading the directions for your end-of-term project and turning in the wrong thing.", search:"how to write clear assignment directions"},
+  k12:{task:"A science passage you planned to use seems too hard for your 5th graders.", search:"how to make reading easier for 5th graders"},
+  workforce:{task:"Your manager asked for a one-page memo proposing a new software subscription for your team.", search:"how to write a budget memo"},
+  technical:{task:"You're about to merge a short Python script that saves files users upload.", search:"python file upload security"}
+};
+const t = () => T[H().cohort()] || T.student;
+window.MODULE = {
+  id: "m3-defining-problem",
+  title: "Module 3: Defining the Problem",
+  intro: `<p>A well-written prompt for the wrong question still gets the wrong answer. In this module you learn to write three goal lines before you ask, then shape the prompt with a framework (RTF or CO-STAR). Then you try the same task twice, once like a search and once with your own thinking, and see what changes.</p>
+  <p class="credit">Adapted from Lesson 9 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
+  labels: {
+    knowSubject: "Where my subject knowledge helps me ask",
+    rtf: "My RTF prompt",
+    searchResult: "What the search-style prompt gave me",
+    goal: "Goal line 1: my goal",
+    good: "Goal line 2: what a good answer looks like",
+    assume: "Goal line 3: what I'm assuming",
+    compare: "What changed with my goal lines",
+    rightQ: "Is this the right question?",
+    finalPrompt: "My revised prompt (RTF or CO-STAR)",
+    questionChanged: "How my question changed",
+    nextTime: "The prompt I'd use next time, and why",
+    iContributed: "What my own thinking added",
+    checked: "What I'd still check",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "Goal lines come first", label: "Learn · about 6 min", obj: ["Define the problem before you ask"], body: () => `
+    <p>Most weak AI answers come from weak questions. Before you open AI, write three short lines:</p>
+    <ol>
+      <li><strong>My goal:</strong> what you're actually trying to get done, and why.</li>
+      <li><strong>What a good answer looks like:</strong> how you'll know it's useful: length, level, form, what it must include.</li>
+      <li><strong>What I'm assuming:</strong> what you believe about the problem that might not be true.</li>
+    </ol>
+    <p>The third line matters most. If you assume the problem is "students are lazy" when it's really "the directions are confusing," every answer you get will be about the wrong problem.</p>
+    <p><strong>Know your subject.</strong> AI rewards people who already understand their field: you know which words matter, what to ask next and when an answer is off. Writing skills, such as being clear, organized and reading closely, are prompting skills too.</p>
+    ${H().ta("knowSubject","Name one thing you know about your field or studies that would help you ask a better question than a stranger could.","",false)}
+    ${H().kc("kcPrompts","Which prompt will probably get the more useful answer?",[
+      "\"Give me study tips.\"",
+      "\"I have a biology exam Friday on cell respiration. I keep mixing up the stages. Quiz me one question at a time and tell me what I got wrong.\""],1,"The second says the goal, what a good answer looks like (one question at a time, with feedback) and where the real problem is.")}`},
+
+  { title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", obj: ["Write a structured prompt"], body: () => `
+    <p>Once you know your goal, a framework helps you say it clearly.</p>
+    <p><strong>RTF: Role, Task, Format.</strong> Tell the AI who to act as, what to do, and how to give you the answer.</p>
+    ${H().cohortTable(["Role","Task","Format"],{
+      student:["\"Act as a tutor in intro biology.\"","\"Quiz me on cell respiration without giving answers first.\"","\"One question at a time, then feedback.\""],
+      faculty:["\"Act as a skeptical student in my course.\"","\"Find what's unclear in these assignment directions.\"","\"A list of questions a student would ask.\""],
+      k12:["\"Act as a 5th-grade reading specialist.\"","\"Check this passage's reading level and vocabulary.\"","\"A table of hard words with simpler options.\""],
+      workforce:["\"Act as a skeptical finance manager.\"","\"Challenge the assumptions in this budget memo.\"","\"The three weakest assumptions, with why.\""],
+      technical:["\"Act as a senior engineer focused on security.\"","\"Review this Python script for vulnerabilities.\"","\"A table with the bug, the risk level and the fix.\""]})}
+    <p><strong>CO-STAR</strong> is longer, for bigger jobs: <strong>C</strong>ontext (the background), <strong>O</strong>bjective (the task), <strong>S</strong>tyle (for example, like a news article), <strong>T</strong>one (friendly, formal), <strong>A</strong>udience (who will read it) and <strong>R</strong>esponse format (list, table, paragraph).</p>
+    ${H().note("Your goal lines fill the gaps a framework leaves: <em>why</em> you're asking, and what would make the answer good enough. A perfect RTF prompt for the wrong goal is still the wrong prompt.")}
+    ${H().ta("rtf","Write an RTF prompt for something you'll actually do this week.","Role: … Task: … Format: …",false)}
+    ${H().kc("kcFrame","What does a framework like RTF NOT do for you?",[
+      "Tell the AI what role to take",
+      "Decide whether you're asking the right question",
+      "Say what form you want the answer in"],1,"Only you can decide what problem you're solving. That's what the goal lines are for.")}`},
+
+  { title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
+    <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>
+    <ol>
+      <li>${H().boodle()} and start a new chat. First, ask the way you'd type into a search bar:${H().copy(t().search)}</li>
+    </ol>
+    ${H().ta("searchResult","In a sentence or two, what did you get?","",true)}
+    <p><strong>2. Now write your three goal lines</strong> for this task. Make up any details you need.</p>
+    ${H().ta("goal","My goal","",true)}
+    ${H().ta("good","What a good answer looks like","",true)}
+    ${H().ta("assume","What I'm assuming","",true)}
+    <ol start="3">
+      <li>Start a new chat. Paste your three goal lines and ask again.</li>
+      <li>Then ask:${H().copy("Is this the right question? What might I really be trying to solve?")}</li>
+    </ol>
+    ${H().ta("compare","Put the two answers side by side. What changed, and why?","",true)}
+    ${H().ta("rightQ","Did the AI suggest a different problem? Do you agree?","",true)}
+    <ol start="5">
+      <li>Rewrite your prompt using RTF or CO-STAR and run it once more.</li>
+    </ol>
+    ${H().ta("finalPrompt","Your revised prompt","",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="recall"><b>Your first, search-style prompt</b>${H().esc(t().search)}</div>
+    ${H().recall("Your revised prompt","finalPrompt")}
+    ${H().ta("questionChanged","How did your question change from start to finish?","",true)}
+    ${H().ta("nextTime","Which prompt would you use next time, and why?","",true)}
+    ${H().ta("iContributed","What did your own thinking add that the AI couldn't?","",true)}
+    ${H().ta("checked","Before using the final answer, what would you still check, and against what (the assignment, rubric, ticket or request)?","",true)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own.\"",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

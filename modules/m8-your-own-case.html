@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 8: Your Own Case</title>
+</head>
+<body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 8 · <a class="headlink" href="./">All modules</a></span><h1>Your Own Case</h1></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<nav class="course-nav" aria-label="Module outline">
+  <p class="course-nav-label">Module outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m8-your-own-case",
+  title: "Module 8: Your Own Case",
+  intro: `<p>This is where you put the whole method to work on a real task of your own. You'll warm up with a little play, look at how AI is changing work, then plan and run your own case in BoodleBox and record it so someone else can follow your decisions.</p>
+  <p class="credit">Adapted from Lessons 4 and 10 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
+  labels: {
+    playTried: "The warm-up I tried",
+    playShowed: "What play showed me about AI",
+    myTasks: "Tasks in my work or studies AI could change",
+    safeguard: "One safeguard I'll keep",
+    task: "My case: the task",
+    goal: "Goal line 1: my goal",
+    good: "Goal line 2: what a good answer looks like",
+    assume: "Goal line 3: what I'm assuming",
+    firstTry: "My first attempt, before AI",
+    role: "The role I gave AI",
+    challenges: "My two challenge prompts, and what they changed",
+    verified: "What I verified, and how",
+    decision: "My decision",
+    agent: "Agent step (optional)",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    rejected: "What I rejected, and why",
+    changeMind: "What would change my mind",
+    present: "My short presentation plan",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "Play to build AI intuition", label: "Learn · about 8 min", obj: ["Build a feel for how AI behaves"], body: () => `
+    <p>Play builds <strong>AI intuition</strong>: a feel for how AI behaves across different requests. When you see how it handles a goofy request with nothing at stake, it's easier to spot when it struggles with a serious one. Pick one warm-up and spend five minutes in BoodleBox.</p>
+    <ul>
+      <li><strong>Skills builder:</strong> ask AI to coach you on a hobby or life skill (guitar, travel planning, cooking). Check one tip against a source you trust.</li>
+      <li><strong>Creativity muse:</strong> try a mashup or a persona shift.${H().copy("Explain [a rule from your field] in the style of a 1980s valley girl.")}</li>
+      <li><strong>Boss battle:</strong>${H().copy("Split [topic] into three levels: Novice, Professional and Expert. Teach me Novice, then give me a boss challenge I must explain back. I can't level up until you judge my explanation clear and accurate.")}</li>
+      <li><strong>Debate partner:</strong>${H().copy("Take the most ridiculous stance possible (for example, 'cereal is a soup') and I'll try to change your mind.")}</li>
+      <li><strong>Future self:</strong>${H().copy("Write a 'day in the life' journal entry from 2031 for someone in [your field or role].")}Circle one claim you could actually check.</li>
+    </ul>
+    ${H().cohortTable(["Suggested twist"],{
+      student:["Boss battle on next week's exam topic; future self based on your major"],
+      faculty:["Turn one unit into a text adventure for your class, then check it for accuracy"],
+      k12:["A persona shift on a grade-level concept; judge whether it's still accurate for students"],
+      workforce:["Debate partner on a decision your team faces; future self for your role"],
+      technical:["Boss battle on a new framework; a code-review game on a snippet you wrote"]})}
+    ${H().note("<strong>Play safely.</strong> Follow the digital postcard rule: no personal or confidential information, and a funny story about a friend is their data too. Don't use tricks to push a tool into harmful content; it breaks most terms of use and can cost you access. If your college or workplace has an AI club or community (Columbus State's is the AI Explorer's Club), share your best prompts there.")}
+    ${H().tx("playTried","Which warm-up did you try?","",false)}
+    ${H().ta("playShowed","What did it show you about what AI does well and badly?","",false)}
+    ${H().kc("kcPlay","Why is low-stakes play useful before serious work?",[
+      "It trains the AI to give better answers to you later.",
+      "It shows you how the AI behaves, so you notice sooner when it struggles on a real task.",
+      "It replaces the need to check answers on serious work."],1,"Play builds your own intuition. It doesn't change the model, and checking still matters.")}`},
+
+  { title: "How AI is changing work", label: "Learn · about 6 min", obj: ["Understand how AI changes work", "Use AI responsibly"], body: () => `
+    <p>AI changes <strong>tasks</strong> before it changes whole jobs. McKinsey estimated in 2023 that current AI and other technologies could, in principle, automate work activities that take up 60 to 70% of employees' time. Goldman Sachs estimated that the equivalent of about 300 million full-time jobs worldwide are exposed to some automation. "Exposed" doesn't mean "replaced": in most jobs, some tasks change and others become more important.</p>
+    <p>The skills that grow in value are the ones this course practices: defining the problem, judging output, checking claims and owning the decision.</p>
+    <p><strong>You are your own safeguard.</strong> In the U.S. there's no single federal AI law. The NIST AI Risk Management Framework is voluntary guidance, and states are passing their own rules. Your college or employer's policy may be the only rule that applies, and often the person catching an AI mistake is you.</p>
+    ${H().forYou({
+      student:"Look at jobs in your field: which tasks would AI speed up, and which need a person?",
+      faculty:"Think about the tasks your graduates will do in their first job, and which ones your course still needs to teach by hand.",
+      k12:"Think about which tasks in your week AI could take on, and which depend on knowing your students.",
+      workforce:"Think about which of your weekly tasks AI could draft, and which need your judgment or relationships.",
+      technical:"Think about which coding tasks AI speeds up, and which (design, review, security) need more human attention because of it."},"For your situation")}
+    ${H().ta("myTasks","Name two tasks in your work or studies AI could change, and one it shouldn't.","",true)}
+    ${H().ta("safeguard","Name one safeguard you'll keep, since no law will do it for you.","",false)}
+    ${H().kc("kcWork","Which statement best fits the research?",[
+      "AI will replace most jobs within a few years.",
+      "AI mostly changes tasks within jobs, so judgment and checking matter more.",
+      "Federal law already requires AI tools to be accurate."],1,"Estimates are about tasks and exposure, not whole jobs, and the U.S. has no single federal AI law.")}`},
+
+  { title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
+    <p>Bring a real task, and use made-up or substitute data wherever real data would be private. Start it here, and finish it over the week if it's a bigger job.</p>
+    ${H().cohortTable(["A good case"],{
+      student:["A real assignment or a task from a job you want"],
+      faculty:["Redesigning one assignment or activity for your course"],
+      k12:["An AI activity for your students, built with no student data"],
+      workforce:["A real work task, with safe substitute data"],
+      technical:["A small feature or script built with AI that you can fully explain"]})}
+    ${H().ta("task","1. Describe your task.","",true)}
+    ${H().ta("goal","2. Goal line 1: my goal","",true)}
+    ${H().ta("good","Goal line 2: what a good answer looks like","",true)}
+    ${H().ta("assume","Goal line 3: what I'm assuming","",true)}
+    ${H().ta("firstTry","3. Before AI: your first attempt or outline","Even a few bullet points.",true)}
+    ${H().radio("role","4. What role will AI play?",["Tutor","Critic","Organizer","Drafter","Researcher","Something else"],true)}
+    <ol start="5">
+      <li>${H().boodle()} and do the work with AI in that role. Keep the chat.</li>
+      <li>Use at least two challenge prompts, for example:${H().copy("What's the weakest part of this, and why?")}${H().copy("What would someone who disagrees say?")}</li>
+      <li>Check the claims that matter, in proportion to the stakes. You can use <strong>@semanticscholar</strong> for research claims.</li>
+    </ol>
+    ${H().ta("challenges","Which two challenge prompts did you use, and what did they change?","",true)}
+    ${H().ta("verified","What did you verify, and how?","",true)}
+    ${H().ta("decision","What did you decide, and what's the final work in your own words?","",true)}
+    <details><summary>Optional: put an agent on a leash</summary>
+      <p>If your BoodleBox has an agent or multi-step tool, give it one part of your task (for example research, draft and format). Review every step it took, not just the result. Find the step where it assumed something you wouldn't have.</p>
+      ${H().ta("agent","When would you trust this agent alone, when would you supervise it, and when wouldn't you use it?","",false)}
+    </details>`},
+
+  { title: "Record your case", label: "Record · about 10 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <p>This is your case record. Someone reading it should be able to follow your decisions without asking you.</p>
+    ${H().recall("Your task","task")}
+    ${H().recall("Your first attempt, before AI","firstTry")}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("rejected","What did you reject, and why?","",true)}
+    ${H().ta("changeMind","What would make you change your mind?","",true)}
+    ${H().ta("present","Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently.","Three sentences is enough.",true)}
+    ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>
