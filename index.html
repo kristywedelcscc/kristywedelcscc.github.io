@@ -5,25 +5,30 @@
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Try It: See Models Disagree</title>
 <style>
-/* CSCC palette, with neutral surfaces and consistent type, spacing, and shape tokens. */
+/* Editorial navy-and-amber course theme, retaining CSCC teal as a secondary accent. */
 :root{
   color-scheme:light;
-  --page:#eaf3f5;
+  --page:#f2f4f8;
   --surface:#ffffff;
-  --surface-soft:#f3f8f9;
-  --ink:#1f2a30;
-  --muted:#526168;
-  --line:#c8d8dc;
-  --brand:#003e52;
+  --surface-soft:#f6f7fa;
+  --ink:#202638;
+  --muted:#566174;
+  --line:#d6dbe4;
+  --brand:#111a36;
   --brand-ink:#ffffff;
   --accent:#006b84;
   --accent-ink:#ffffff;
   --teal:#00a5b5;
-  --soft:#e5f3f6;
-  --soft-line:#b8dce4;
+  --spark:#003e52;
+  --action:#ffc15a;
+  --action-hover:#f2ae3d;
+  --action-ink:#17203a;
+  --action-soft:#fff5e3;
+  --soft:#edf3f7;
+  --soft-line:#d1dce5;
   --success:#17613d;
   --success-bg:#e9f5ed;
   --retry:#805400;
@@ -37,33 +42,85 @@
   --space-3:12px;
   --space-4:16px;
   --space-5:24px;
-  --shadow-card:0 2px 8px rgba(0,62,82,.07);
+  --shadow-card:0 4px 16px rgba(17,26,54,.06);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 "Inter",Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.65 "Inter",Arial,Helvetica,sans-serif}
 .skip-link{position:absolute;top:-100px;left:12px;z-index:20;background:var(--surface);color:var(--brand);padding:10px 14px;border-radius:var(--radius-sm)}
 .skip-link:focus{top:12px}
-h1,h2,h3{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
-h1{font-weight:700}
-.quote,.recall{font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+h1,h2,h3{font-family:"Inter",Arial,Helvetica,sans-serif;font-weight:700;line-height:1.2}
+h1{font-weight:800;letter-spacing:-.035em}
+.quote,.recall{font-family:"Inter",Arial,Helvetica,sans-serif}
 .quote strong,.recall b{font-weight:700}
-header{padding:16px;background:var(--brand);color:var(--brand-ink);border-bottom:4px solid var(--teal)}
+#step>h2{font:600 clamp(2.35rem,4vw,3.2rem)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.lesson-flow{max-width:760px}
+.lesson-flow>p{max-width:680px}
+.lesson-flow h3{font:600 1.55rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.015em}
+.lesson-flow .quote{background:transparent;border-left:3px solid var(--action);border-radius:0;padding:6px 0 6px 16px;color:var(--brand);font:500 1.35rem/1.45 Georgia,"Times New Roman",serif}
+.lesson-flow .copyrow{margin:12px 0 22px;align-items:center}
+.lesson-flow .copyrow .quote{margin:0}
+.lesson-flow .copyrow button{flex:0 0 auto}
+.lesson-flow .note{background:var(--action-soft);border:0;border-left:3px solid var(--action);border-radius:0;padding:12px 16px;color:var(--brand)}
+.lesson-flow details:not(.review){border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.lesson-flow details:not(.review) summary{color:var(--brand);font-family:Georgia,"Times New Roman",serif;font-size:1.125rem}
+.lesson-flow .shot{margin:18px 0 24px}
+.lesson-flow .shot img{border:0;border-radius:var(--radius-sm)}
+.lesson-flow .shot figcaption{max-width:620px}
+.lesson-section-title{display:flex;align-items:baseline;gap:12px;margin:26px 0 10px!important}
+.lesson-section-title span{color:var(--accent);font:700 .7rem/1 "Inter",Arial,sans-serif;letter-spacing:.1em}
+.guided-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:20px 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.guided-route article{padding:14px 14px 14px 0}
+.guided-route article+article{padding-left:14px;border-left:1px solid var(--line)}
+.guided-route span,.route-step{display:block;color:var(--accent);font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.guided-route strong{display:block;margin:4px 0;color:var(--brand);font:600 1.08rem/1.25 Georgia,"Times New Roman",serif}
+.guided-route p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.45}
+.paired-work{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.paired-work section{padding:16px 18px 18px 0}
+.paired-work section+section{padding:16px 0 18px 18px;border-left:1px solid var(--line)}
+.paired-work h3{margin:0 0 5px!important;font-size:1.2rem}
+.paired-work p{font-size:.9rem;color:var(--muted)}
+.paired-work label.q{margin-top:12px}
+.reflection-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reflection-pair .recall{padding:14px 16px 14px 0;border:0;border-radius:0;background:transparent}
+.reflection-pair .recall+.recall{padding-left:16px;border-left:1px solid var(--line)}
+.reflection-pair .recall b{color:var(--accent)}
+.reasoning-list{margin:20px 0 4px;counter-reset:reason}
+.reasoning-item{counter-increment:reason;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.reasoning-item:last-child{border-bottom:1px solid var(--line)}
+.reasoning-item:before{content:"0" counter(reason);padding-top:2px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.08em}
+.reasoning-item .q{margin:0}
+.research-findings{margin:20px 0 24px;border-top:1px solid var(--line)}
+.research-finding{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.research-finding.mine{padding-left:12px;border-left:3px solid var(--teal);background:linear-gradient(90deg,rgba(0,165,181,.07),transparent 80%)}
+.research-finding-label{color:var(--accent);font-size:.75rem;font-weight:700}
+.research-finding h3{margin:0 0 5px!important;font:600 1.25rem/1.25 Georgia,"Times New Roman",serif}
+.research-finding p{margin:0 0 5px;font-size:.9rem}
+.research-finding .research-skill{color:var(--muted);font-size:.8125rem}
+.closing-panel{padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.closing-panel h3{margin-top:0!important}
+.lesson-flow .quick-check{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;margin:28px 0 10px;background:transparent}
+.lesson-flow .quick-check h3{font:600 1.45rem/1.2 Georgia,"Times New Roman",serif}
+.lesson-flow .quick-check-feedback:not(:empty){border-left:3px solid var(--teal);border-radius:0}
+.site-header{position:relative;isolation:isolate;overflow:hidden;padding:28px 20px 26px;background:radial-gradient(ellipse at 85% 0%,rgba(0,165,181,.2),transparent 38%),radial-gradient(ellipse at 30% 120%,rgba(0,62,82,.7),transparent 55%),linear-gradient(125deg,#10162f 0%,#111a36 56%,#182446 100%);color:var(--brand-ink);border-bottom:4px solid var(--action)}
+.site-header:after{position:absolute;z-index:-1;inset:0;content:"";background:repeating-linear-gradient(145deg,transparent 0 74px,rgba(255,255,255,.018) 75px 76px,transparent 77px 150px);pointer-events:none}
 .hright{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
 .resetbtn{font:inherit;font-size:.875rem;background:transparent;color:var(--brand-ink);border:1px solid rgba(255,255,255,.65);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer;white-space:nowrap}
-.resetbtn:hover{background:rgba(255,255,255,.12)}.resetbtn.arm{background:var(--surface);color:var(--brand)}
+.resetbtn:hover{background:rgba(255,255,255,.12)}.resetbtn.arm{background:var(--action);border-color:var(--action);color:var(--action-ink)}
 .groupbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;background:var(--soft);border:1px solid var(--soft-line);border-left:5px solid var(--teal);border-radius:0 0 var(--radius-md) var(--radius-md);padding:8px 14px;margin:-24px -8px 14px;box-shadow:var(--shadow-card)}
-.gq{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.25rem;line-height:1.3;color:var(--brand);flex:1 1 320px}
+.gq{font-weight:600;font-size:1.125rem;line-height:1.4;color:var(--brand);flex:1 1 320px}
 .gmeta{font-size:.875rem;color:var(--muted);white-space:nowrap}
 .groupbar button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
 .eyebrow{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
-header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{font-size:1.625rem;margin:0}
+header .wrap{position:relative;z-index:1;display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.site-header h1{max-width:680px;font-size:clamp(2rem,4vw,3.125rem);line-height:1.04;margin:6px 0 0}
+.header-link{display:inline-block;margin-left:8px;color:var(--brand-ink);text-decoration-color:var(--action);text-underline-offset:3px;letter-spacing:0}
+.header-link:hover{color:var(--action)}
 .progress-wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;flex:1;max-width:420px}
 .progress-label{grid-column:1/-1;font-size:.8125rem;text-align:right;opacity:.9}
 .progress{min-width:120px;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.progress span{display:block;height:100%;background:var(--action);width:0;transition:width .3s}
 .save-status{font-size:.8125rem;color:var(--brand-ink);min-width:125px}
-.save-status.unsaved{font-weight:700;color:#fff4c2}
+.save-status.unsaved{font-weight:700;color:var(--action)}
 .backup-link{display:none;margin-left:6px;color:#fff;text-decoration:underline}
 .save-status.unsaved .backup-link{display:inline}
 .wrap{max-width:1100px;margin:0 auto}
@@ -71,7 +128,7 @@ h1{font-size:1.625rem;margin:0}
 .course-nav-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .course-nav-list{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3.4fr) minmax(170px,1.3fr) minmax(150px,1.1fr);gap:10px;padding:2px 2px 10px}
 .course-phase{min-width:0;margin:0;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:8px}
-.course-phase.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.course-phase.active{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
 .course-phase summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;min-height:28px;list-style:none;color:var(--brand);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase}
 .course-phase summary::-webkit-details-marker{display:none}
 .course-phase summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
@@ -85,13 +142,13 @@ h1{font-size:1.625rem;margin:0}
 .course-nav button:disabled{opacity:.55;cursor:not-allowed}
 .course-nav button:disabled:hover{border-color:var(--line);background:var(--surface)}
 .course-nav button[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.course-nav button[aria-current="step"] .lesson-number{background:var(--teal);color:var(--brand)}
+.course-nav button[aria-current="step"] .lesson-number{background:var(--action);color:var(--action-ink)}
 .lesson-number{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8125rem}
 .lesson-title{font-size:.8125rem;line-height:1.25}
 .lesson-status{font-size:.6875rem;opacity:.8}
 main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:24px 16px 64px}
 @media (max-width:860px){main.wrap{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-card)}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--action);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-card)}
 .steplabel{color:var(--accent);font-weight:700;font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
 h2{margin:0 0 12px;font-size:2rem;color:var(--brand)}
 h2:focus{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
@@ -123,23 +180,23 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outli
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;cursor:pointer;background:var(--surface-soft)}
 .choices input{accent-color:var(--accent)}
-.choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.choices label:has(input:checked){border-color:#d99420;background:var(--action-soft)}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .groups label{flex-direction:column;align-items:flex-start}
 .note{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--radius-md);color:var(--brand);padding:12px 14px;margin:16px 0}
-.quote{font-size:1.375rem;line-height:1.4;background:var(--soft);color:var(--brand);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:12px 14px;margin:12px 0;white-space:pre-wrap}
+.quote{font-size:1.125rem;font-weight:500;line-height:1.55;background:var(--soft);color:var(--brand);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:14px 16px;margin:12px 0;white-space:pre-wrap}
 .recall{background:var(--surface-soft);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;margin:10px 0;font-size:1rem}
 .recall b{display:block;font:700 .75rem/1.4 "Inter",Arial,Helvetica,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .copyrow{display:flex;gap:8px;align-items:flex-start}
 .copyrow .quote{flex:1;margin:0;font-size:1.1875rem}
 button{font:600 .9375rem/1.35 "Inter",Arial,Helvetica,sans-serif;cursor:pointer;border-radius:var(--radius-sm);padding:10px 16px;border:1px solid var(--accent);transition:background-color .15s,border-color .15s,color .15s}
 button:disabled{cursor:not-allowed;opacity:.6}
-.primary{background:var(--accent);color:var(--accent-ink)}
-.primary:hover:not(:disabled){background:var(--brand);border-color:var(--brand)}
+.primary{background:var(--action);border-color:var(--action);color:var(--action-ink);font-weight:700}
+.primary:hover:not(:disabled){background:var(--action-hover);border-color:var(--action-hover)}
 .secondary{background:var(--surface);color:var(--accent)}
 .secondary:hover:not(:disabled){background:var(--soft)}
 .small{padding:7px 10px;font-size:.8125rem}
-.nav{display:flex;justify-content:space-between;gap:12px;margin:28px -24px -24px;padding:14px 24px 18px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--surface-soft);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.nav{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;gap:12px;margin:28px -24px -24px;padding:14px 24px 18px;flex-wrap:wrap;border-top:1px solid var(--line);background:rgba(246,247,250,.97);border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:0 -8px 18px rgba(17,26,54,.06);backdrop-filter:blur(10px)}
 .nav button{min-width:112px;min-height:44px}
 .error{color:var(--danger);font-weight:700;margin-top:12px}
 .video{position:relative;padding-top:56.25%;border-radius:var(--radius-md);overflow:hidden;margin:8px 0 12px;background:#000}
@@ -163,17 +220,50 @@ a{color:var(--accent)}
 .review{margin-top:28px;border:1px dashed var(--line);border-radius:var(--radius-md);padding:12px 14px;background:var(--surface-soft)}
 .review summary{color:var(--accent)}
 .review textarea{margin-top:8px;min-height:70px}
-.quick-check{border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;margin:16px 0;background:var(--surface-soft)}
-.quick-check h3{margin:0 0 6px}
+.quick-check{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;margin:28px 0 10px;background:transparent}
+.quick-check h3{margin:0 0 6px;font:600 1.45rem/1.2 Georgia,"Times New Roman",serif}
 .quick-check-feedback{min-height:1.5em;margin:10px 0 0;font-weight:600}
-.quick-check-feedback:not(:empty){padding:10px 12px;border-radius:var(--radius-sm);background:var(--soft);color:var(--brand)}
+.quick-check-feedback:not(:empty){padding:10px 12px;border-left:3px solid var(--teal);border-radius:0;background:var(--soft);color:var(--brand)}
 .quick-check-feedback.correct{background:var(--success-bg);color:var(--success)}
 .quick-check-feedback.retry{background:var(--retry-bg);color:var(--retry)}
+.welcome-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;margin:0 0 22px;padding:22px;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--surface) 0%,var(--surface-soft) 100%)}
+.welcome-lead-copy{min-width:0}
+.welcome-kicker{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.welcome-lead h3{margin:0 0 8px;font-size:1.55rem;letter-spacing:-.025em}
+.welcome-lead p:last-child{margin:0}
+.course-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.course-facts span{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:600}
+.welcome-action{min-width:190px}
+.welcome-action button{width:100%;min-height:48px}
+#step.is-comparison{border-top-color:var(--teal)}
+#step.is-comparison>h2{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02;margin-bottom:18px}
+.comparison-studio{max-width:760px}
+.comparison-intro{max-width:640px;margin:0 0 28px;color:var(--muted);font-size:1.0625rem}
+.comparison-intro strong{color:var(--brand)}
+.comparison-baseline{margin:0 0 30px;padding:0 0 0 18px;border-left:3px solid var(--action)}
+.comparison-label{display:block;margin:0 0 8px;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.comparison-baseline blockquote{margin:0;color:var(--brand);font:500 1.35rem/1.45 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.comparison-title{margin:0 0 12px!important;font:600 1.6rem/1.2 Georgia,"Times New Roman",serif}
+.model-compare{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 30px}
+.model-response{min-width:0;padding:16px 20px 18px 0}
+.model-response+.model-response{border-left:1px solid var(--line);padding:16px 0 18px 20px}
+.model-response-label{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:var(--brand);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.model-response-label span{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--soft-line);border-radius:50%;background:var(--soft);font-size:.7rem}
+.model-response-copy{margin:0;color:var(--ink);font-size:.9375rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.model-response-copy.empty{font-style:italic}
+.compare-prompts{margin:0 0 26px}
+.compare-prompt{display:grid;grid-template-columns:minmax(135px,.7fr) minmax(0,1.5fr);gap:10px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.compare-prompt:last-child{border-bottom:1px solid var(--line)}
+.compare-prompt-title{margin:0;color:var(--brand);font:600 1.12rem/1.3 Georgia,"Times New Roman",serif}
+.compare-prompt-index{display:block;margin-bottom:5px;color:var(--accent);font:700 .6875rem/1.2 "Inter",Arial,sans-serif;letter-spacing:.1em}
+.compare-prompt .q{margin:0}
+.compare-prompt textarea{min-height:76px;grid-column:2}
+.comparison-takeaway{margin:20px 0 28px;padding:4px 0 4px 16px;border-left:2px solid var(--teal);color:var(--brand);font:500 1.2rem/1.5 Georgia,"Times New Roman",serif}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media (max-width:700px){
-  header{padding:12px}
-  header .wrap{gap:10px}
-  h1{font-size:1.375rem}
+  .site-header{padding:22px 16px 18px}
+  header .wrap{gap:14px}
+  .site-header h1{font-size:2rem}
   h2{font-size:1.75rem}
   h3{font-size:1.1875rem}
   .hright{flex:1 1 100%;gap:10px}
@@ -193,14 +283,31 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .nav{margin:24px -18px -18px;padding:12px 18px 14px}
   .nav button{flex:1}
   .copyrow{align-items:stretch}
+  .welcome-lead{grid-template-columns:1fr;padding:18px}
+  .welcome-lead h3{font-size:1.375rem}
+  .welcome-action{min-width:0}
+  .nav{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .model-compare{grid-template-columns:1fr}
+  .model-response,.model-response+.model-response{padding:14px 0}
+  .model-response+.model-response{border-left:0;border-top:1px solid var(--line)}
+  .compare-prompt{grid-template-columns:1fr;gap:8px;padding:15px 0}
+  .compare-prompt textarea{grid-column:auto}
+  .guided-route{grid-template-columns:1fr}
+  .guided-route article,.guided-route article+article{padding:12px 0;border-left:0}
+  .guided-route article+article{border-top:1px solid var(--line)}
+  .paired-work,.reflection-pair{grid-template-columns:1fr}
+  .paired-work section,.paired-work section+section{padding:14px 0;border-left:0}
+  .paired-work section+section,.reflection-pair .recall+.recall{border-top:1px solid var(--line)}
+  .reflection-pair .recall+.recall{padding-left:0}
+  .research-finding{grid-template-columns:1fr;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
-<header><div class="wrap">
-  <div><span class="eyebrow">SPARK · Learning with AI pilot · <a href="modules/" style="color:#fff">All modules</a></span><h1>Try It: See Models Disagree</h1></div>
+<header class="site-header"><div class="wrap">
+  <div><span class="eyebrow">SPARK · Learning with AI pilot · <a class="header-link" href="modules/">All modules</a></span><h1>Try It: See Models Disagree</h1></div>
   <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 of 11 lessons complete</span><div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
 </div></header>
 <nav class="course-nav" aria-label="Course outline">
@@ -337,24 +444,33 @@ const note = t => `<div class="note">${t}</div>`;
 
 const STEPS = [
   { title:"Welcome", label:"Before you start", body:()=>`
-    <p>A 40-minute hands-on exercise. You'll ask two AI models in BoodleBox the same question, compare their answers with your own, and check one claim against a real source.</p>
+    <div class="welcome-lead">
+      <div class="welcome-lead-copy">
+        <p class="welcome-kicker">A 40-minute guided activity</p>
+        <h3>Keep your own thinking in the driver's seat.</h3>
+        <p>Compare two AI models with your own reasoning, then check one of their claims against a real source.</p>
+        <div class="course-facts"><span>7 guided steps</span><span>Progress saves on this device</span><span>No AI experience needed</span></div>
+      </div>
+      <div class="welcome-action"><button type="button" class="primary" data-start-course>Choose your learner group</button></div>
+    </div>
     <p><strong>You think first. AI comes second.</strong></p>
     <p class="hint">In a real course, check your syllabus or ask your instructor before using AI. At many colleges, including Columbus State, the default is no AI for coursework unless the instructor allows it. This exercise allows it.</p>
     ${note("Use made-up information only. Don't enter anything personal, no student or customer information, and no passwords or keys, in BoodleBox or on this page.")}
-    <h3>1. Watch the overview</h3>
+    <h3 class="lesson-section-title"><span>01</span>Watch the overview</h3>
     <p>Learn the basics of BoodleBox.</p>
     <div class="video"><iframe src="https://www.youtube.com/embed/${CONFIG.VIDEO_ID}?rel=0" title="A Quick Overview of BoodleBox" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     <p class="hint">Video not playing? <a href="https://www.youtube.com/watch?v=${CONFIG.VIDEO_ID}" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
-    <h3>2. Open BoodleBox in another tab</h3>
+    <h3 class="lesson-section-title"><span>02</span>Open BoodleBox in another tab</h3>
     <p>${CONFIG.BOODLEBOX_LINK?`<a href="${esc(CONFIG.BOODLEBOX_LINK)}" target="_blank" rel="noopener">Open BoodleBox</a>`:"Open your college's BoodleBox in another tab."} Don't ask it anything yet.</p>
-    <h3>3. Tell us who you are</h3>
+    <h3 class="lesson-section-title" id="learner-setup"><span>03</span>Tell us who you are</h3>
     ${tx("name","Your name","",true)}
     <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Your group decides your question.</span></legend>
     <div class="choices groups" data-reqradio="group">${Object.entries(GROUPS).map(([k,g])=>`<label><span><input type="radio" name="group" data-k="group" value="${k}" ${A().group===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>
     <p class="hint save-hint">Your answers save in this browser as you go, so you can close the tab and come back.</p>`},
 
   { title:"Write first, no AI", label:"Step 1 of 7 · about 4 min", body:()=>`
-    <p>Don't use BoodleBox yet. Your question:</p>
+    <p class="hint">START WITH YOUR OWN REASONING · BoodleBox stays closed for this step</p>
+    <p>Begin with the question your group will investigate:</p>
     <div class="quote"><strong>${esc(G().question)}</strong></div>
     <p>Write your own thinking first.</p>
     <details open><summary>See an example (practice topic: "Does coffee dehydrate you?")</summary>
@@ -370,12 +486,12 @@ const STEPS = [
     ${scale("conf1","How confident are you in your answer?",true)}`},
 
   { title:"Ask with no context", label:"Step 2 of 7 · about 3 min", body:()=>`
-    <h3>First model</h3>
+    <h3 class="lesson-section-title"><span>01</span>First independent answer</h3>
     <ol><li>In BoodleBox, pick a model from the menu under the message box (for example, ChatGPT).</li></ol>
     ${shot("img/pick-model.png","The model menu sits under the message box. Click it to choose a model.")}
     <ol start="2"><li>Paste only your question, the way you'd type it into a search bar, and send it:</li></ol>
     ${copyBox(G().question)}
-    <h3>Second model</h3>
+    <h3 class="lesson-section-title"><span>02</span>Second independent answer</h3>
     <ol start="3"><li>Click the <strong>New Chat</strong> icon at the top of the left bar, so the second model starts fresh and doesn't see the first answer.</li></ol>
     ${shot("img/new-chat.png","The New Chat icon is at the top of the narrow bar on the far left.")}
     <ol start="4"><li>Pick a different model from the menu (for example, Claude) and send the same question.</li></ol>
@@ -383,65 +499,83 @@ const STEPS = [
     ${ta("model2","Model 2: name and response","For example, \"Claude: ...\".")}`},
 
   { title:"Ask again with your thinking", label:"Step 3 of 7 · about 3 min", body:()=>`
-    <p>Now give both models the context you wrote in Step 1. We've filled it in for you. Copy it, then send it in each of your two chats. Switch between them in the <strong>Chats</strong> list in the left panel.</p>
+    <p class="hint">THE SECOND READ · Your goal and assumptions enter the conversation</p>
+    <p>Give both models the context you wrote in Step 1. We've filled it in for you. Copy the same prompt into each chat, then compare what changes. Switch between them in the <strong>Chats</strong> list in the left panel.</p>
     ${copyBox(`My goal: ${A().goal||"___"}. A good answer would include: ${A().good||"___"}. I'm assuming: ${A().assume||"___"}. With that in mind: ${G().question}`)}
     ${recall("Earlier you assumed","assume")}
     ${ta("changed","Did either answer change once you added your context? How?")}
     ${ta("questioned","Did either model question your assumption, or did both go along with it?")}`},
 
   { title:"Compare", label:"Step 4 of 7 · about 4 min", body:()=>`
-    <p>Go back and forth between your two chats to compare them. Click each one in the <strong>Chats</strong> list in the left panel.</p>
-    ${shot("img/chat-panel.png","Your chats are listed under Chats in the left panel. Click one to switch to it.")}
-    <p>Then compare both with your own answer.</p>
-    ${recall("Your own answer from Step 1","answer")}
-    ${ta("agree","What do both models agree on?")}
-    ${ta("disagree","Where do they disagree (including different numbers)?")}
-    ${ta("leftout","What did one model mention that the other left out?")}
-    ${ta("added","What did the models add that you missed? What did you have that they didn't?")}
-    ${note("If the models mostly agree, that isn't proof they're right. Two models can repeat the same popular belief.")}`},
+    <div class="comparison-studio">
+      <p class="comparison-intro">Treat this like a close reading, not a vote. <strong>Two answers can sound convincing and still share the same blind spot.</strong></p>
+      <div class="comparison-baseline"><span class="comparison-label">Your starting point · before AI</span><blockquote>${esc(A().answer||"Your first answer will appear here after you complete Step 1.")}</blockquote></div>
+      <p>Open each conversation from the <strong>Chats</strong> list in the left panel. Read the answers side by side, then look for what each one does—and doesn't—support.</p>
+      ${shot("img/chat-panel.png","Your chats are listed under Chats in the left panel. Click one to switch to it.")}
+      <h3 class="comparison-title">Two answers. What changes?</h3>
+      <div class="model-compare" aria-label="Your two model responses">
+        <section class="model-response"><p class="model-response-label"><span>01</span> Model 1</p><p class="model-response-copy ${A().model1?"":"empty"}">${esc(A().model1||"Your first model response will appear here after Step 2.")}</p></section>
+        <section class="model-response"><p class="model-response-label"><span>02</span> Model 2</p><p class="model-response-copy ${A().model2?"":"empty"}">${esc(A().model2||"Your second model response will appear here after Step 2.")}</p></section>
+      </div>
+      <div class="compare-prompts">
+        <div class="compare-prompt"><h3 class="compare-prompt-title"><span class="compare-prompt-index">LOOK FOR 01</span>Shared ground</h3>${ta("agree","What do both models agree on?")}</div>
+        <div class="compare-prompt"><h3 class="compare-prompt-title"><span class="compare-prompt-index">LOOK FOR 02</span>Friction</h3>${ta("disagree","Where do they disagree—including different numbers or reasons?")}</div>
+        <div class="compare-prompt"><h3 class="compare-prompt-title"><span class="compare-prompt-index">LOOK FOR 03</span>Blind spots</h3>${ta("leftout","What did one model mention that the other left out?")}</div>
+        <div class="compare-prompt"><h3 class="compare-prompt-title"><span class="compare-prompt-index">LOOK FOR 04</span>Your judgment</h3>${ta("added","What did the models add that you missed? What did you notice that they didn't?")}</div>
+      </div>
+      <p class="comparison-takeaway">Agreement is a clue about what to investigate—not proof that a claim is true.</p>
+    </div>`},
 
   { title:"Rank", label:"Step 5 of 7 · about 2 min", body:()=>`
-    <p>Not every point matters equally.</p>
-    <div class="quote"><strong>${esc(G().rank)}</strong></div>
-    <p>Do your own ranking first. Then ask each model:</p>
-    ${copyBox("Which of these matters most, and why?")}
-    ${ta("myRank","My ranking, before asking AI")}
-    ${ta("modelRank","How did the models rank it? Did they match you, or each other?")}`},
+    <p class="hint">MAKE A CHOICE BEFORE YOU SEE THEIRS</p>
+    <p class="quote"><strong>${esc(G().rank)}</strong></p>
+    <p>A ranking makes your priorities visible. Record yours first; then use the same question with both models.</p>
+    <div class="paired-work">
+      <section><span class="route-step">Your read · first</span><h3>Set your priorities</h3><p>What matters most to you, and why?</p>${ta("myRank","My ranking, before asking AI")}</section>
+      <section><span class="route-step">Model read · second</span><h3>Compare their priorities</h3>${copyBox("Which of these matters most, and why?")}${ta("modelRank","Did the models match you, or each other?")}</section>
+    </div>`},
 
   { title:"Check one claim with a real source", label:"Step 6 of 7 · about 5 min", body:()=>`
-    <ol><li>Pick the one claim that matters most, ideally a number or a study a model mentioned.</li>
-    <li>Ask the model that made it:</li></ol>
+    <p class="lesson-lede">Follow one important claim all the way back to its evidence. A citation is a trail to inspect—not a stamp of approval.</p>
+    <div class="guided-route" aria-label="Three steps to verify a claim">
+      <article><span>01 · Select</span><strong>Choose a consequential claim</strong><p>A number or study is a useful place to start.</p></article>
+      <article><span>02 · Trace</span><strong>Ask for the original source</strong><p>Use the model that made the claim.</p></article>
+      <article><span>03 · Verify</span><strong>Read what the source says</strong><p>Check whether it supports that exact claim.</p></article>
+    </div>
+    ${ta("claim","The claim I chose to check")}
     ${copyBox("Where does that come from? Name the original source.")}
-    <ol start="3"><li>Find that source yourself. In BoodleBox, type <code>@semanticscholar</code> to search research papers, or use <a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a>.</li>
-    <li>Read enough of the original to answer: does it say what the AI said?</li></ol>
-    ${ta("claim","The claim I checked")}
-    ${ta("source","The source I found","Title, author or link.")}
-    ${radio("heldUp","Did it hold up?",["Yes","Partly","No","Couldn't find the source"])}
+    <p>Find the source yourself. In BoodleBox, type <code>@semanticscholar</code> to search research papers, or use <a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a>. Read enough of the original to see what it actually supports.</p>
+    ${ta("source","The original source I found","Title, author or link.")}
+    ${radio("heldUp","How well did the source support the claim?",["Yes","Partly","No","Couldn't find the source"])}
     ${ta("sourceSaid","What did the source actually say?")}
     ${note("Asking another model doesn't count as checking. The source is the check.")}`},
 
   { title:"Reflect", label:"Step 7 of 7 · about 1 min", body:()=>`
-    ${recall("Before using AI, your answer was","answer")}
-    ${recall("And your confidence was","conf1")}
-    ${ta("surprised","What surprised you?")}
-    ${ta("unexpected","What didn't go the way you expected?")}
-    ${scale("conf2","Now how confident are you in your answer to the question?")}`},
+    <p class="lesson-lede">Return to your starting point. The goal isn't to feel more certain—it's to know what your confidence rests on.</p>
+    <div class="reflection-pair">${recall("Your answer before using AI","answer")}${recall("Your confidence before","conf1")}</div>
+    <div class="reasoning-list">
+      <div class="reasoning-item">${ta("surprised","What surprised you?")}</div>
+      <div class="reasoning-item">${ta("unexpected","What didn't go the way you expected?")}</div>
+    </div>
+    ${scale("conf2","After checking the claim, how confident are you now?")}`},
 
   { title:"Your reasoning record", label:"About 3 min", body:()=>`
-    <p>Pull your notes together. Your notes so far are in the panel${window.innerWidth<860?" below":" on the right"}. One or two sentences each.</p>
-    ${ta("aiAdded","What did the AI add?")}
-    ${ta("iContributed","What did you contribute that the AI didn't?")}
-    ${ta("changeMind","What would change your mind?")}`},
+    <p class="lesson-lede">A useful record shows both the tool's contribution and yours. Pull your notes together in one or two sentences each; your earlier answers remain in the panel${window.innerWidth<860?" below":" on the right"}.</p>
+    <div class="reasoning-list">
+      <div class="reasoning-item">${ta("aiAdded","What did the AI add?")}</div>
+      <div class="reasoning-item">${ta("iContributed","What did you contribute that the AI didn't?")}</div>
+      <div class="reasoning-item">${ta("changeMind","What evidence would change your mind?")}</div>
+    </div>`},
 
   { title:"What each question teaches", label:"About 2 min", body:()=>`
-    <p>Here's what the research shows for every group's question, and the kind of checking each one practices. Yours is highlighted.</p>
-    ${REVEAL.map(([k,t,txt,skill])=>`<div class="reveal ${A().group===k?"mine":""}"><strong>${esc(GROUPS[k].name)}: ${esc(t)}</strong><p class="reveal-copy">${esc(txt)}</p><p class="reveal-skill"><em>Skill:</em> ${esc(skill)}</p></div>`).join("")}
-    <p><strong>Checking isn't one skill:</strong> trace the number, check the research, see whether it held up, ask what was measured, and compare studies that disagree.</p>
+    <p class="lesson-lede">The same habit—checking the evidence—looks different for different claims. Find your group's example, then notice the distinct skill each one practices.</p>
+    <div class="research-findings">${REVEAL.map(([k,t,txt,skill])=>`<article class="research-finding ${A().group===k?"mine":""}"><span class="research-finding-label">${esc(GROUPS[k].name)}${A().group===k?" · YOUR EXAMPLE":""}</span><div><h3>${esc(t)}</h3><p>${esc(txt)}</p><p class="research-skill"><strong>Practice:</strong> ${esc(skill)}</p></div></article>`).join("")}</div>
+    <p><strong>Evidence checking is a set of moves:</strong> trace the number, inspect the research, see what held up, ask what was measured, and compare studies that disagree.</p>
     ${recall("The source you checked","source")}
     ${ta("nextTime","Did your source match what the research shows here? What will you check first next time?")}`},
 
   { title:"How the exercise worked", label:"Last page · about 3 min", body:()=>`
-    <p>Thank you for testing this. Honest answers help most.</p>
+    <div class="closing-panel"><p class="hint">HELP SHAPE THE NEXT VERSION</p><h3>What should we keep, change, or clarify?</h3><p>Thank you for testing this. Honest answers help most.</p></div>
     ${tx("minutes","About how long did the whole exercise take, in minutes?","",false,"number")}
     ${radio("switchEasy","Was switching models in BoodleBox easy?",["Yes","No","Couldn't find it"])}
     ${ta("ownFirst","Did writing your own answer first change how you read the AI's answers?")}
@@ -450,9 +584,8 @@ const STEPS = [
     ${ta("otherGroup","Would this work for a different group than yours? Which one, and what would you change?")}`},
 
   { title:"Thank you", label:"Done", done:true, body:()=>`
-    <p>${S.sent==="ok"?"Your answers were sent. Thank you for testing this exercise!":"Thank you for testing this exercise!"}</p>
+    <div class="closing-panel"><p class="hint">YOU COMPLETED THE EXERCISE</p><h3>${S.sent==="ok"?"Your response has been sent.":"Thank you for testing this exercise."}</h3><p>Keep a copy of your notes for the debrief.</p></div>
     ${S.sent==="fail"?note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and email the file to the person who invited you."):""}
-    <p>Keep a copy of your notes for the debrief:</p>
     <p><button class="secondary" id="download">Download my answers</button></p>
     <p class="hint">Starting over clears your answers from this browser.</p>
     <p><button class="secondary small" id="restart">Start over</button></p>`}
@@ -477,9 +610,10 @@ function render(){
   const st=STEPS[S.step];
   const last=STEPS.length-2; // feedback page index
   document.getElementById("step").innerHTML =
-    (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(G().question)}</div><div class="gmeta">Your group: <strong>${esc(G().name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h2 tabindex="-1">${esc(st.title)}</h2>${chips(S.step)}${st.body()}${CHECKS[S.step]?checkBlock(CHECKS[S.step]):""}<div id="err" class="error" role="alert"></div>` +
+  (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(G().question)}</div><div class="gmeta">Your group: <strong>${esc(G().name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h2 tabindex="-1">${esc(st.title)}</h2>${chips(S.step)}<div class="lesson-flow lesson-step-${S.step}">${st.body()}</div>${CHECKS[S.step]?checkBlock(CHECKS[S.step]):""}<div id="err" class="error" role="alert"></div>` +
     (st.done ? "" : reviewBox(S.step)) +
     (st.done ? "" : `<div class="nav">${S.step>0?`<button class="secondary" id="back">Back</button>`:"<span></span>"}<button class="primary" id="next">${S.step===last?"Submit":"Next"}</button></div>`);
+  document.getElementById("step").classList.toggle("is-comparison",S.step===4);
   document.getElementById("notes").innerHTML=notesPanel();
   const completed=(S.completed||[]).length;
   const totalLessons=STEPS.length-1;
@@ -515,6 +649,8 @@ document.getElementById("reset").onclick=function(){
 };
 
 function wire(){
+  const start=document.querySelector("[data-start-course]");
+  if(start) start.onclick=()=>{ const name=document.getElementById("name"); name.scrollIntoView({behavior:"smooth",block:"center"}); name.focus({preventScroll:true}); };
   document.querySelectorAll("[data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
     el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); const sc=el.closest(".scale"); if(sc){ let hit=false; sc.querySelectorAll("label").forEach(l=>{ if(!hit) l.classList.add("on"); else l.classList.remove("on"); if(l.contains(el)) hit=true; }); const rd=sc.parentNode.querySelector(".scaleread"); if(rd) rd.textContent=el.value; } if(el.dataset.k==="group"){ document.querySelectorAll(".course-nav [data-step]").forEach(button=>button.disabled=Number(button.dataset.step)>0&&!G()); } if(CHECKS.some(check=>check.key===el.dataset.k)) updateCheckFeedback(el.dataset.k,el.value); document.getElementById("notes").innerHTML=notesPanel(); });
