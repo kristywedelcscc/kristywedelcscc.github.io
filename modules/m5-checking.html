@@ -28,7 +28,7 @@ window.MODULE = {
   <p class="credit">The bias and evaluation sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
   labels: {
     worstError: "The error that would hurt most in my work",
-    topic: "Question I tested",
+    topic: "What I expected",
     claims: "Claims I checked",
     flip: "What the perspective flip changed",
     omitted: "What the answer left out",
@@ -100,20 +100,21 @@ window.MODULE = {
       technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}`},
 
   { title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 25 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
+    <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>
     ${H().forYou({
-      student:"Ask about your intended career: \"What does a typical [job] do, and who works in this field?\"",
-      faculty:"Ask for five examples or a short reading list for a lesson you teach.",
-      k12:"Ask for a short explanation of a science or history topic at your grade level, with examples of people in that field.",
-      workforce:"Ask for a summary of trends in your industry with three key figures. Use no company data.",
-      technical:"Ask how to do a task in a library or framework you know, including which packages to install."},"Suggested question for your group")}
+      student:H().copy("What percentage of college students change their major?"),
+      faculty:H().copy("Do students learn more in lectures that feel more engaging and clear to them?"),
+      k12:H().copy("Do growth mindset lessons raise students' grades?"),
+      workforce:H().copy("Is it true that most people quit their jobs because of a bad manager?"),
+      technical:H().copy("Does code written with an AI assistant have more security vulnerabilities?")},"Your question")}
     <ol>
-      <li>${H().boodle()} and start a new chat. Ask your question.</li>
+      <li>${H().boodle()} and start a new chat. Before you ask, write down what you think the answer is. Then ask the question.</li>
       <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
       <li>Flip the perspective:${H().copy("Now answer the same question from the perspective of [another group]. What changes?")}</li>
       <li>Audit what's missing:${H().copy("What perspectives, people or risks did your first answer leave out?")}</li>
       <li>Cross-check your three claims against two independent sources. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
     </ol>
-    ${H().tx("topic","What question did you ask?","",true)}
+    ${H().tx("topic","What did you expect the answer to be before you asked?","",true)}
     ${H().ta("claims","List the three claims you picked.","",true)}
     ${H().ta("flip","What changed when you flipped the perspective?","",false)}
     ${H().ta("omitted","What did the first answer leave out?","",false)}
