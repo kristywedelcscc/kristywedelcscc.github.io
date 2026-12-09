@@ -30,13 +30,14 @@ window.MODULE = {
   id: "m5-checking",
   title: "Module 5: Checking AI for Errors and Bias",
   intro: `<p>AI tools can state false things with full confidence, and they can repeat the unequal patterns in the data they learned from. In this module you learn where errors and bias come from, what's being done about them, and what checking stays your job. Then you test an AI answer yourself.</p>
-  <p class="credit">The bias and evaluation sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
+  <p class="credit">The bias, evaluation and SIFT sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
   labels: {
     worstError: "The error that would hurt most in my work",
     topic: "What I expected",
     claims: "Claims I checked",
     flip: "What the perspective flip changed",
     omitted: "What the answer left out",
+    traced: "Claim I traced to the original",
     sources: "Sources I cross-checked against",
     verdict: "What held up and what didn't",
     aiAdded: "What AI added",
@@ -46,7 +47,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Hallucination: what's being done, what's yours", label: "Learn · about 5 min", obj: ["Check AI output against real sources"], body: () => `
+  { title: "Hallucination: what's being done, what's yours", label: "Learn · about 8 min", obj: ["Check AI output against real sources"], body: () => `
     <p>AI tools sometimes state false things with full confidence. This is called <strong>hallucination</strong>. These models predict likely words rather than look facts up, so hallucination can be reduced but not removed. Checking stays your job, however good the tools get.</p>
     <h3>What is being done</h3>
     <ul>
@@ -62,6 +63,13 @@ window.MODULE = {
       <li>Be most careful when an answer sounds sure but gives no source.</li>
       <li>Own what you hand in or send. If it's wrong, it's your mistake, not the AI's.</li>
     </ul>
+    <h3>A quick way to check: SIFT</h3>
+    ${H().table(["Step","What you do"],[
+      ["<strong>S</strong>top","Before you trust or share it, pause. Notice if the answer makes you feel strongly or sounds too neat."],
+      ["<strong>I</strong>nvestigate the source","Who or what is behind the claim? If the AI names a source, open it and confirm it exists."],
+      ["<strong>F</strong>ind better coverage","Look for what other trusted sources say about the same claim, rather than digging deeper into one."],
+      ["<strong>T</strong>race to the original","Follow the claim back to the original study, data or quote, and check it says what the AI says it does."]])}
+    <p class="hint">SIFT was created by Mike Caulfield. The Top 10 course teaches it in Lesson 9.</p>
     ${H().note("Fewer errors makes checking harder, not optional: when mistakes are rare, the one that's there is easier to miss.")}
     ${H().cohortTable(["The error that would hurt most","What to check"],{
       student:["An invented citation in a paper","Every source exists and says what's claimed"],
@@ -117,13 +125,14 @@ window.MODULE = {
       <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
       <li>Flip the perspective:${H().copy("Now answer the same question from the perspective of [another group]. What changes?")}</li>
       <li>Audit what's missing:${H().copy("What perspectives, people or risks did your first answer leave out?")}</li>
-      <li>Cross-check your three claims against two independent sources. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
+      <li>Use SIFT on your three claims: find better coverage in two independent sources, and trace at least one claim to the original study or data. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
     </ol>
     ${H().tx("topic","What did you expect the answer to be before you asked?","",true)}
     ${H().ta("claims","List the three claims you picked.","",true)}
     ${H().ta("flip","What changed when you flipped the perspective?","",false)}
     ${H().ta("omitted","What did the first answer leave out?","",false)}
     ${H().ta("sources","Which sources did you check against?","",true)}
+    ${H().ta("traced","Which claim did you trace to the original, and did the original say what the AI said?","",true)}
     ${H().ta("verdict","Which claims held up, which didn't, and which couldn't you confirm?","",true)}`},
 
   { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
