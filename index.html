@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Try It: See Models Disagree</title>
 <style>
-/* Editorial navy-and-amber course theme, retaining CSCC teal as a secondary accent. */
+/* cscc.edu web style: white page, teal header bar, bold teal serif headings, navy buttons. No amber. */
 :root{
   color-scheme:light;
   --page:#f2f4f8;
@@ -23,10 +23,10 @@
   --accent-ink:#ffffff;
   --teal:#00a5b5;
   --spark:#003e52;
-  --action:#ffc15a;
-  --action-hover:#f2ae3d;
-  --action-ink:#17203a;
-  --action-soft:#fff5e3;
+  --action:#003e52;
+  --action-hover:#007298;
+  --action-ink:#ffffff;
+  --action-soft:#e8f4f7;
   --soft:#edf3f7;
   --soft-line:#d1dce5;
   --success:#17613d;
@@ -182,7 +182,7 @@ textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outli
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;cursor:pointer;background:var(--surface-soft)}
 .choices input{accent-color:var(--accent)}
-.choices label:has(input:checked){border-color:#d99420;background:var(--action-soft)}
+.choices label:has(input:checked){border-color:#007298;background:var(--action-soft)}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .groups label{flex-direction:column;align-items:flex-start}
 .note{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--radius-md);color:var(--brand);padding:12px 14px;margin:16px 0}
@@ -300,6 +300,43 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   .research-finding{grid-template-columns:1fr;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== cscc.edu web style (Kristy, 2026-12-09): white page, teal header bar,
+   bold teal serif headings, gray serif subheads, dark navy buttons. No college name or logo. ===== */
+:root{
+  --page:#ffffff; --surface:#ffffff; --surface-soft:#f4f6f7;
+  --ink:#333333; --muted:#646569; --line:#d5dadc;
+  --brand:#003e52; --accent:#007298; --teal:#00a5b5;
+  --action:#003e52; --action-hover:#007298; --action-ink:#ffffff; --action-soft:#e8f4f7;
+  --soft:#eef6f8; --soft-line:#c9e3ea;
+  --shadow-card:none;
+}
+body{background:var(--page);color:var(--ink)}
+a{color:var(--accent)}
+.site-header{background:#007298;border-bottom:0;padding:22px 20px}
+.site-header:after{display:none}
+.site-header h1{font:700 clamp(1.8rem,3.4vw,2.6rem)/1.1 Georgia,"Times New Roman",serif;letter-spacing:0;color:#fff}
+.site-header .eyebrow{color:#fff;opacity:.9}
+.header-link{color:#fff;text-decoration-color:#fff}
+.header-link:hover{color:#e5f3f6}
+.progress span{background:#ffffff}
+.save-status.unsaved{color:#fff}
+.resetbtn.arm{background:#fff;border-color:#fff;color:var(--brand)}
+.card{border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:none;border-radius:6px}
+#step>h2{font:700 clamp(2rem,3.6vw,2.75rem)/1.12 Georgia,"Times New Roman",serif;color:#007298;letter-spacing:0}
+#step h3,.card h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#646569}
+.quick-check h3{color:#646569}
+.primary{background:var(--action);border-color:var(--action);color:#fff;font-weight:700;letter-spacing:.02em;border-radius:6px}
+.primary:hover:not(:disabled){background:var(--action-hover);border-color:var(--action-hover)}
+button.secondary{border-radius:6px}
+.course-phase.active{border-color:#007298;box-shadow:0 0 0 1px #007298}
+.course-nav button[aria-current="step"]{background:#003e52;border-color:#003e52}
+.course-nav button[aria-current="step"] .lesson-number{background:#fff;color:#003e52}
+.quote{background:var(--soft);border-left:4px solid #007298}
+.lesson-flow .quote{border-left-color:#007298}
+.lesson-flow .note{border-left-color:#007298}
+.comparison-baseline{border-left-color:#007298}
+.site-header h1{font-size:clamp(1.8rem,3.6vw,2.75rem)}
 </style>
 </head>
 <body>
