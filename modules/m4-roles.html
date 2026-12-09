@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 4: Roles for AI, and the Rules Around Them</title>
+</head>
+<body>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 4 · <a class="headlink" href="./">All modules</a></span><h1>Roles for AI, and the Rules Around Them</h1></div>
+  <div class="hright"><div class="progress" aria-hidden="true"><span id="bar"></span></div><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m4-roles",
+  title: "Module 4: Roles for AI, and the Rules Around Them",
+  intro: `<p>In this module you decide what role AI plays in your work: tutor, explainer, critic or organizer. You'll also learn how to check the rules first and how to judge whether a use is fair to the people it affects.</p>
+  <p class="credit">The ethics and learning-prompt sections are adapted from Lessons 4 and 6 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), written by Mary Reiter.</p>`,
+  labels: {
+    myRule: "The AI rule where I work or study",
+    toil: "Toil I could hand to AI",
+    thinking: "Thinking I keep",
+    lensMissed: "The harm that's easiest to overlook",
+    helpInstead: "What AI could have helped with instead",
+    promptUsed: "Learning prompt I used",
+    learned: "What I understand now",
+    aiWrong: "What the AI got wrong or left out",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    changeMind: "Where I changed my mind",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "Know the rules first", label: "Learn · about 5 min", obj: ["Use AI within the rules of your setting"], body: () => `
+    <p>Every setting has rules about AI. The safe default is that you don't use it until you know the rules allow it. Many colleges say you may not use generative AI for coursework unless the instructor explicitly allows it. Columbus State is one example.</p>
+    <p>Many places also use a <strong>traffic-light model</strong>. In Columbus State's version, red means AI is prohibited. Yellow means AI is allowed only for the tasks the assignment names. Green means AI use is encouraged, as long as you document your use and check the output. Employers and school districts are adopting similar tiers.</p>
+    <p><strong>Keep two ideas apart.</strong> The rules tell you what's <em>allowed</em>. Inside what's allowed, you still choose what to hand to AI: <em>offload the toil, not the thinking</em>.</p>
+    ${H().cohortTable(["Where the rule lives","Toil vs. thinking"],{
+      student:["Syllabus and your college's AI policy","Toil: bibliography formatting. Thinking: finding a reading's main themes."],
+      faculty:["You set it in your syllabus, within your college's policy","Toil: reformatting a rubric. Thinking: deciding what counts as evidence of learning."],
+      k12:["Your district's AI policy and the tools it approves","Toil: drafting a parent newsletter. Thinking: judging what a student actually understands."],
+      workforce:["Your employer's acceptable-use policy and approved tools","Toil: summarizing meeting notes. Thinking: the recommendation you put your name on."],
+      technical:["Your team's policy on AI-written code, plus licenses and repo rules","Toil: boilerplate and test scaffolding. Thinking: the design and core logic you must be able to explain."]})}
+    ${H().forYou({
+      student:"Pick one course. Write down the AI level for each assignment. If you can't tell, that's your answer: ask the instructor.",
+      faculty:"Pick one course. Assign a level to each assignment and write one sentence on why.",
+      k12:"Find your district's AI policy. Note what it says about student use and which tools are approved.",
+      workforce:"Find your employer's AI policy and list which tools you may use with company data.",
+      technical:"Check whether your team requires AI-written code to be flagged in reviews."},"Quick check (2 min)")}
+    ${H().ta("myRule","What's the AI rule that applies to you, and where did you find it?","If you couldn't find one, say so. That's useful to know.",true)}
+    ${H().ta("toil","Name one piece of toil you could hand to AI.","",false)}
+    ${H().ta("thinking","Name one piece of thinking you'd keep for yourself.","",false)}`},
+
+  { title: "Is it fair? The four lenses", label: "Learn · about 8 min", obj: ["Judge the ethics of an AI use"], body: () => {
+    const c = H().cohort();
+    const cases = {
+      student:"Mark, a single father of three, has a psychology paper on attachment due and no time. A friend says ChatGPT wrote their essay. Mark has ChatGPT write his paper, pastes it in and submits it as his own. He gets an A.",
+      faculty:"Late in the term, a professor has AI write feedback on 60 essays and posts it unread. Two comments describe arguments the students never made.",
+      k12:"A teacher pastes students' names and reading scores into a free chatbot to write progress reports, then sends them home unchanged.",
+      workforce:"Before a client meeting, an analyst has AI write a market summary and presents it as their own. The client praises it. One key figure is wrong.",
+      technical:"A developer pastes an AI-generated fix into production without reading it. It works, but it adds an unvetted package with a known vulnerability."};
+    return `
+    <p>Ethics are the moral standards that help us decide what's right and wrong. They usually ask more of us than the written rules do.</p>
+    <div class="cohort"><b>Your case</b>${cases[c]||cases.student}</div>
+    <p>A choice like this can be unfair to four people or groups. Use these four lenses on any case:</p>
+    ${H().table(["Lens","Ask"],[
+      ["<strong>Yourself</strong>","What do you lose by not doing the thinking?"],
+      ["<strong>Peers</strong>","Who did the work honestly and is judged by the same standard?"],
+      ["<strong>The people you serve</strong>","Who relies on this work, and what happens to them if it's wrong?"],
+      ["<strong>The institution</strong>","Whose reputation or promise rests on this work?"]])}
+    ${H().ta("lensMissed","Fill in the four lenses for your case. Which harm is easiest to overlook?","",true)}
+    ${H().ta("helpInstead","What could this person have used AI for that would have helped under time pressure, without handing over the thinking?","",false)}
+    <h3>The "friend Gail" test</h3>
+    <p>Imagine the AI is a friend named Gail. Would it be okay to ask Gail to do this? The key question is whether AI is helping you learn or doing the learning for you. Your actual rules still come first.</p>
+    ${H().table(["Asking Gail to…","Usually"],[
+      ["Write the work for you, or speak for you","🔴 No"],
+      ["Rewrite your work so it \"sounds better\", where the skill is the point","🔴 No"],
+      ["Brainstorm ideas, by asking <em>you</em> questions","🟡 With care"],
+      ["Find sources","🟡 With care: check every one is real"],
+      ["Point out problems after you've drafted, without rewriting","🟡 or 🟢 if allowed"],
+      ["Give feedback on how to organize your own work","🟢 Yes"],
+      ["Be acknowledged","🟢 Always"]])}
+    ${H().kc("kcGail","Which request keeps you doing the thinking?",[
+      "\"Rewrite my paragraph so it sounds more professional.\"",
+      "\"Don't rewrite anything, but tell me where my argument is hard to follow.\"",
+      "\"Write a discussion post about this week's reading.\""],1,"Asking for problems without a rewrite keeps the fixing, and the learning, with you.")}
+    ${H().note("<strong>Am I making excuses?</strong> If you're working hard to justify a use, that's a red flag that your conscience doesn't agree. When the rules are unclear, ask first.")}`; }},
+
+  { title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
+    <p>These four prompts put AI in a role that makes <em>you</em> do the thinking. Struggle is part of how skills stick, so pick a prompt that keeps the hard part with you.</p>
+    ${H().table(["Role","Prompt to adapt"],[
+      ["<strong>Socratic Tutor</strong>",H().copy("I'm learning about [concept]. Don't give me the definition. Ask me questions, one at a time, to help me work it out.")],
+      ["<strong>Analogy Generator</strong>",H().copy("Give me three analogies for [complex topic]: one from sports, one from cooking, one from music.")],
+      ["<strong>Devil's Advocate</strong>",H().copy("Here's my [thesis, plan or decision]. Act as a skeptical critic and name three weaknesses or counter-arguments.")],
+      ["<strong>Study Guide Architect</strong>",H().copy("From these notes, pick the 10 most important terms and write fill-in-the-blank practice. Don't show the answers until I ask.")]])}
+    ${H().forYou({
+      student:"Try the Socratic Tutor on a concept from another course, or the Devil's Advocate on a paper's thesis.",
+      faculty:"Try the Devil's Advocate on an assignment you teach: \"Where could students use AI to skip the learning?\"",
+      k12:"Try the Socratic Tutor on a new standard or curriculum topic. Use no student data.",
+      workforce:"Try the Devil's Advocate on a recommendation before you present it. Use made-up figures.",
+      technical:"Try the Devil's Advocate on a design: \"What breaks at scale?\" Leave out real code and keys."},"Suggested for your group")}
+    <ol>
+      <li>${H().boodle()} and start a new chat.</li>
+      <li>Paste one prompt and fill in a real topic. Use made-up details only.</li>
+      <li>Work through at least four turns. Answer the AI's questions yourself before asking for help.</li>
+    </ol>
+    ${H().radio("promptUsed","Which prompt did you use?",["Socratic Tutor","Analogy Generator","Devil's Advocate","Study Guide Architect"],true)}
+    ${H().ta("learned","In one sentence, what do you understand now that you didn't before?","",true)}
+    ${H().ta("aiWrong","In one sentence, what did the AI get wrong, oversimplify or leave out?","If it got nothing wrong, say what you checked to be sure.",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <p>A reasoning record shows what you did and what the AI did. It's what you'd show an instructor, manager or reviewer who asks how the work was made.</p>
+    ${H().recall("You learned","learned")}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What did you check, and how?","",true)}
+    ${H().ta("changeMind","Did anything change your mind? What?","",false)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own.\" Your college or employer may have its own template; use it if so.",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

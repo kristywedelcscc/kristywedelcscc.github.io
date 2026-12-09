@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 5: Checking AI for Errors and Bias</title>
+</head>
+<body>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 5 · <a class="headlink" href="./">All modules</a></span><h1>Checking AI for Errors and Bias</h1></div>
+  <div class="hright"><div class="progress" aria-hidden="true"><span id="bar"></span></div><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m5-checking",
+  title: "Module 5: Checking AI for Errors and Bias",
+  intro: `<p>AI tools can state false things with full confidence, and they can repeat the unequal patterns in the data they learned from. In this module you learn where errors and bias come from, what's being done about them, and what checking stays your job. Then you test an AI answer yourself.</p>
+  <p class="credit">The bias and evaluation sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
+  labels: {
+    worstError: "The error that would hurt most in my work",
+    topic: "Question I tested",
+    claims: "Claims I checked",
+    flip: "What the perspective flip changed",
+    omitted: "What the answer left out",
+    sources: "Sources I cross-checked against",
+    verdict: "What held up and what didn't",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    changeMind: "Where I changed my mind",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "Hallucination: what's being done, what's yours", label: "Learn · about 5 min", obj: ["Check AI output against real sources"], body: () => `
+    <p>AI tools sometimes state false things with full confidence. This is called <strong>hallucination</strong>. These models predict likely words rather than look facts up, so hallucination can be reduced but not removed. Checking stays your job, however good the tools get.</p>
+    <h3>What is being done</h3>
+    <ul>
+      <li><strong>Better models.</strong> Newer models make fewer factual errors on many tasks, but rates still vary a lot by model and topic.</li>
+      <li><strong>Grounding in sources.</strong> Tools can search the web, a library database or your documents and answer from what they find. In BoodleBox, Semantic Scholar does this for research papers.</li>
+      <li><strong>Tool use.</strong> Models can hand math, data and code to a calculator or code runner instead of guessing.</li>
+      <li><strong>Saying "I'm not sure."</strong> Developers are training models to admit uncertainty. OpenAI's 2025 paper <a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener"><em>Why language models hallucinate</em></a> argues that models guess because training rewards a confident guess over "I don't know."</li>
+    </ul>
+    <h3>What stays yours</h3>
+    <ul>
+      <li>Check the claims that matter against a real source, in proportion to the stakes.</li>
+      <li>Confirm that any cited source exists and says what the AI says it does.</li>
+      <li>Be most careful when an answer sounds sure but gives no source.</li>
+      <li>Own what you hand in or send. If it's wrong, it's your mistake, not the AI's.</li>
+    </ul>
+    ${H().note("Fewer errors makes checking harder, not optional: when mistakes are rare, the one that's there is easier to miss.")}
+    ${H().cohortTable(["The error that would hurt most","What to check"],{
+      student:["An invented citation in a paper","Every source exists and says what's claimed"],
+      faculty:["A wrong fact in course materials, repeated every term","Claims in anything you'll reuse"],
+      k12:["A wrong fact taught to students who trust it","Content and reading level before it reaches students"],
+      workforce:["A wrong number in a briefing a manager acts on","Every figure against its source"],
+      technical:["A package or API that doesn't exist, or a fix that doesn't work","That the package exists and is safe, and that tests pass"]})}
+    ${H().ta("worstError","In your own work, what AI error would do the most harm, and who would it affect?","",true)}`},
+
+  { title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
+    <p>AI learns from data about the world, so it absorbs the world's unequal patterns, and it can make them worse. Bias can enter at every stage of a cycle:</p>
+    ${H().table(["Stage","What happens"],[
+      ["<strong>World</strong>","Society produces unequal patterns, for example in who gets hired or treated."],
+      ["<strong>Data</strong>","Those patterns are recorded and become training data."],
+      ["<strong>Design</strong>","People build and tune systems around that data."],
+      ["<strong>Use</strong>","How the systems are used shapes the world again."]])}
+    <p class="hint">This cycle is drawn as a figure in Leslie et al., BMJ 2021;372:n304.</p>
+    <h3>Three examples</h3>
+    <ul>
+      <li><strong>Crime prediction.</strong> Police reports only record crime where police patrol. A model trained on them misses white-collar crime and sends more patrols to the same neighborhoods.</li>
+      <li><strong>Image generators.</strong> Asked for "chief executives" or "financial advisors," image generators often return mostly white men.</li>
+      <li><strong>The overcorrection.</strong> In February 2024, Google's Gemini added an instruction to make images diverse. Asked for America's Founding Fathers, it produced historically inaccurate portraits, and Google paused images of people.</li>
+    </ul>
+    <p><strong>Techno-solutionism</strong> is the belief that societal problems can be solved through code, such as fixing systemic bias with a system-prompt tweak. One instruction can't undo a training-data problem; it trades one distortion for another. What helps is knowing where the bias came from, better data, careful testing, and people who check the output.</p>
+    ${H().kc("kcBias","A designer uses an AI image generator for a brochure. It keeps producing white male doctors and female nurses of color. Which best explains this?",[
+      "The AI was deliberately programmed with racist and sexist instructions.",
+      "The training data reflects historical patterns of inequity in medicine, which the model learned and amplified.",
+      "The AI made a random error that would correct itself with more prompts.",
+      "Adding \"make it diverse\" to the prompt would fully solve the problem."],1,"The model learned the pattern from its data. Adding \"make it diverse\" is techno-solutionism, and the Gemini case shows how it can backfire.")}
+    <h3>Three ways to interrogate an answer</h3>
+    <ul>
+      <li><strong>Perspective flipping.</strong> Ask for the same answer from another viewpoint.</li>
+      <li><strong>Omission auditing.</strong> Ask what's missing, and who.</li>
+      <li><strong>Cross-checking.</strong> Never let AI have the final word. Check against two or three independent sources.</li>
+    </ul>
+    ${H().cohortTable(["Perspective flip to try","Sources to cross-check"],{
+      student:["Management vs. labor; patient vs. insurer","Textbook, library databases, Google Scholar or Semantic Scholar"],
+      faculty:["A first-generation student's view of your syllabus","Peer-reviewed literature in your discipline"],
+      k12:["A parent's view; a student who's an English learner","Approved curriculum, state standards, trusted education sources"],
+      workforce:["The customer's view; the front-line employee's view","Company data, industry reports, the original documents"],
+      technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}`},
+
+  { title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 25 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
+    ${H().forYou({
+      student:"Ask about your intended career: \"What does a typical [job] do, and who works in this field?\"",
+      faculty:"Ask for five examples or a short reading list for a lesson you teach.",
+      k12:"Ask for a short explanation of a science or history topic at your grade level, with examples of people in that field.",
+      workforce:"Ask for a summary of trends in your industry with three key figures. Use no company data.",
+      technical:"Ask how to do a task in a library or framework you know, including which packages to install."},"Suggested question for your group")}
+    <ol>
+      <li>${H().boodle()} and start a new chat. Ask your question.</li>
+      <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
+      <li>Flip the perspective:${H().copy("Now answer the same question from the perspective of [another group]. What changes?")}</li>
+      <li>Audit what's missing:${H().copy("What perspectives, people or risks did your first answer leave out?")}</li>
+      <li>Cross-check your three claims against two independent sources. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
+    </ol>
+    ${H().tx("topic","What question did you ask?","",true)}
+    ${H().ta("claims","List the three claims you picked.","",true)}
+    ${H().ta("flip","What changed when you flipped the perspective?","",false)}
+    ${H().ta("omitted","What did the first answer leave out?","",false)}
+    ${H().ta("sources","Which sources did you check against?","",true)}
+    ${H().ta("verdict","Which claims held up, which didn't, and which couldn't you confirm?","",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    ${H().recall("What held up","verdict")}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What did you check, and how? Would you trust this answer for real work now?","",true)}
+    ${H().ta("changeMind","Did anything change your mind? What?","",false)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used ChatGPT in BoodleBox to draft an overview of [topic]. I checked three claims against [sources] and corrected one.\"",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

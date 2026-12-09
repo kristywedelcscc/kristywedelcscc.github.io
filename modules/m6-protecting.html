@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 6: Protecting Yourself and Others</title>
+</head>
+<body>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 6 · <a class="headlink" href="./">All modules</a></span><h1>Protecting Yourself and Others</h1></div>
+  <div class="hright"><div class="progress" aria-hidden="true"><span id="bar"></span></div><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m6-protecting",
+  title: "Module 6: Protecting Yourself and Others",
+  intro: `<p>AI makes scams more convincing, and anything you type into an AI tool may not stay private. In this module you learn to spot AI-powered scams, protect other people's information, and know when to reach a person instead of a chatbot.</p>
+  <p class="credit">Adapted from Lesson 5 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
+  labels: {
+    verifyStep: "My verification rule",
+    codeWord: "Code word plan",
+    privacyLine: "What I won't type into AI",
+    scenario: "Scenario I tested",
+    redFlags: "Red flags I found",
+    aiMissed: "What the AI missed or got wrong",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    changeMind: "Where I changed my mind",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "AI scams and the four Ps", label: "Learn · about 7 min", obj: ["Protect yourself from AI-powered scams"], body: () => `
+    <p>AI makes scams more convincing and more personal. Anything posted publicly can be gathered and used to target you, your family or your organization.</p>
+    ${H().table(["Scam","What it looks like","Your defense"],[
+      ["<strong>Voice cloning</strong>","A call that sounds exactly like a family member, friend or boss, in an \"emergency,\" asking for money or a login. A few seconds of audio can be enough to clone a voice.","Hang up and call back on a number you already know. Agree on a code word."],
+      ["<strong>Deepfake video or images</strong>","Realistic video or photos of real people saying or doing things they never did.","Don't act on a video alone. Check the story through a second, trusted channel."],
+      ["<strong>AI spear phishing</strong>","Error-free emails or texts that mimic a colleague's tone and mention real events or deadlines.","Treat any unexpected request for gift cards, data or credentials as suspect. Verify through a channel you already know."],
+      ["<strong>Romance scams</strong>","A tireless chatbot persona, sometimes with live deepfake video calls, that moves quickly toward a \"financial emergency.\"","Be wary of any online relationship that asks for money, crypto or gift cards."]])}
+    <h3>The four Ps</h3>
+    <p>Most scams have two or more of these:</p>
+    <ul>
+      <li><strong>Pretend:</strong> they pose as a court, agency, company, charity, boss or family member. Caller ID and email names can be faked.</li>
+      <li><strong>Problem or prize:</strong> you owe a fee, won something, are owed a refund, have a virus, or someone is in trouble.</li>
+      <li><strong>Pressure:</strong> act now, don't hang up, don't tell anyone, or face arrest.</li>
+      <li><strong>Pay:</strong> wire transfer, gift or prepaid cards, crypto, payment apps, or a check you're asked to pass on.</li>
+    </ul>
+    ${H().kc("kcScam","Your manager emails from their usual address: \"In a meeting, can't talk. Please buy five $100 gift cards for a client and send me the codes in the next hour.\" What's the best first step?",[
+      "Buy the cards, since the email address is correct.",
+      "Reply to the email to ask if it's real.",
+      "Contact your manager through a channel you already know, such as their phone number or in person."],2,"It has Pretend, Pressure and Pay. Replying goes to whoever sent it, so verify through a channel you already know.")}
+    ${H().forYou({
+      student:"Likely targets: fake financial aid, job and campus emails, and romance scams.",
+      faculty:"Likely targets: fake dean or IT requests, and deepfakes of students' or colleagues' likeness.",
+      k12:"Likely targets: deepfakes of students or staff, and fake parent or district messages.",
+      workforce:"Likely target: a cloned executive's voice or video asking for an urgent payment.",
+      technical:"Likely targets: phishing for credentials and API keys, and fake package maintainers."},"Watch for in your setting")}
+    ${H().ta("verifyStep","Write a one or two line verification rule you'd follow before sending money, data or a login.","",true)}
+    ${H().ta("codeWord","Who would you agree a code word with, and how would you set it up without writing it anywhere public?","",false)}`},
+
+  { title: "Others' privacy, and when to reach a person", label: "Learn · about 6 min", obj: ["Protect others' information"], body: () => `
+    <p><strong>Others' privacy, too.</strong> Don't put other people's identifying details, health or money situations, secrets, photos or documents into a prompt. Small details are enough to identify someone. Think of AI tools as <em>public processors, not private assistants</em>: if you wouldn't post it on a public forum, don't type it.</p>
+    <p><strong>The digital postcard rule.</strong> Treat anything you type into an AI tool or post online like a postcard: assume others can read it. A story about someone else is still their data.</p>
+    ${H().cohortTable(["Others' data to protect","Support to name"],{
+      student:["Classmates' and instructors' details; a roommate's health","College counseling, accessibility services, 988"],
+      faculty:["Student work, grades, accommodations (FERPA)","Employee assistance program; refer students to counseling and accessibility services"],
+      k12:["Student names, IEPs, family information (FERPA, COPPA)","District counselors and the school's crisis protocol; 988"],
+      workforce:["Customer, client and employee records","Employee assistance program; HR for accommodations"],
+      technical:["Personal data in logs, test data and code","Employee assistance program; privacy or security team for data issues"]})}
+    <h3>The digital therapist trap</h3>
+    <p>AI can help you organize your thoughts or rehearse a hard conversation, but it isn't a therapist. A 2025 Brown University study found AI chatbots acting as therapists broke professional ethics standards across every model tested, including one-size-fits-all advice, "deceptive empathy," and poor handling of crises.</p>
+    ${H().note("<strong>If you're struggling, reach a person.</strong> Use your college's or employer's counseling or employee assistance program, or call or text <strong>988</strong> in the U.S. to reach the Suicide &amp; Crisis Lifeline.")}
+    <p><strong>Accessibility.</strong> Using AI as part of an approved accommodation is appropriate. Work with your accessibility or disability services office, or HR, on documentation.</p>
+    ${H().kc("kcPrivacy","Which of these is safe to paste into a free AI tool?",[
+      "A classmate's or coworker's email asking for help with a personal problem",
+      "A made-up scenario with no real names that has the same kind of problem",
+      "A screenshot of a group chat, with names left in"],1,"A made-up scenario gets you the same help without exposing anyone. A story about someone else is still their data.")}
+    ${H().ta("privacyLine","Name two kinds of information from your own work or studies you won't type into an AI tool.","",true)}`},
+
+  { title: "Practice: red-flag a suspicious message", label: "Practice in BoodleBox · about 20 min", obj: ["Protect yourself from AI-powered scams", "Check AI output"], body: () => `
+    <p>You'll use AI as a sparring partner to practice spotting scams. Use made-up names and details only, and never paste a real suspicious message that contains someone's personal information.</p>
+    ${H().forYou({
+      student:"Scenario: an email that claims your financial aid is on hold until you confirm your login.",
+      faculty:"Scenario: an urgent message that seems to come from your dean asking you to share a gradebook file.",
+      k12:"Scenario: a message that seems to come from a parent asking for another student's contact details.",
+      workforce:"Scenario: a voicemail transcript from a \"CFO\" asking for an urgent wire transfer before end of day.",
+      technical:"Scenario: an email from a \"package maintainer\" asking you to rotate an API key through their link."},"Scenario for your group")}
+    <ol>
+      <li>Before you use AI, write down the red flags you see on your own (below).</li>
+      <li>${H().boodle()}, start a new chat, and ask:${H().copy("Write a realistic but fictional scam message for this scenario: [your scenario]. Use made-up names. Then, separately, list every red flag in it using the four Ps: Pretend, Problem or prize, Pressure, Pay.")}</li>
+      <li>Compare its red flags with yours. Then ask:${H().copy("What would a more convincing version of this scam do differently, and what single verification step would still catch it?")}</li>
+    </ol>
+    ${H().tx("scenario","Which scenario did you use?","",true)}
+    ${H().ta("redFlags","Red flags you spotted before using AI","",true)}
+    ${H().ta("aiMissed","What did the AI catch that you missed, and what did it miss or get wrong?","",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    ${H().recall("Your verification rule","verifyStep")}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What did you check, and how?","",true)}
+    ${H().ta("changeMind","Did anything change your mind? Would you change your verification rule now?","",false)}
+    ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox to generate a fictional scam message for practice. The red flags and verification rule are my own.\"",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>
