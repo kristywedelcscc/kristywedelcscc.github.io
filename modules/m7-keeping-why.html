@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>Module 7: Keeping the Why</title>
+</head>
+<body>
+<header><div class="wrap">
+  <div><span class="eyebrow">SPARK · Module 7 · <a class="headlink" href="./">All modules</a></span><h1>Keeping the Why</h1></div>
+  <div class="hright"><div class="progress" aria-hidden="true"><span id="bar"></span></div><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+window.MODULE = {
+  id: "m7-keeping-why",
+  title: "Module 7: Keeping the Why",
+  intro: `<p>When you hand in, send or ship work, you're saying it meets the standard, even if AI helped. In this module you learn the Signed My Name rule and three habits that keep you in charge. Then you practice making a decision with AI and recording why you made it.</p>
+  <p class="credit">Adapted from Lesson 7 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
+  labels: {
+    ownIt: "Where I sign my name",
+    teamRule: "My team AI rule",
+    myRank: "My ranking, before AI",
+    aiRank: "The AI's ranking",
+    finalRank: "My final ranking, and why",
+    aiAdded: "What AI added",
+    iContributed: "What I contributed",
+    checked: "What I checked, and how",
+    rejected: "What I rejected, and why",
+    changeMind: "What would change my mind",
+    ack: "My AI acknowledgment"
+  },
+  steps: [
+  { title: "The Signed My Name rule", label: "Learn · about 7 min", obj: ["Take responsibility for AI-assisted work"], body: () => `
+    <p>When you hand in, send or ship work, you are saying it meets the standard. If AI gave you broken code, a made-up citation, plagiarized wording, biased content or an image with no alt text, <strong>you own the mistake, not the AI</strong>. Think of AI as a fast but sometimes reckless intern: if the intern's error goes into your report, you answer for it.</p>
+    <p><strong>You're more capable than the machine.</strong> Many AI shortcuts come from worry about not being good enough. Your instructor, manager or team wants <em>your</em> thinking, and mistakes are how skills grow. AI predicts the likely next word; you bring intent, creativity and lived experience.</p>
+    <h3>Three habits</h3>
+    <ol>
+      <li><strong>Human in the loop.</strong> Be the editor-in-chief. Everything passes through your own judgment before it goes out.</li>
+      <li><strong>Be transparent.</strong> Say how AI helped, for example: "AI was used to help structure the initial outline; all drafting and analysis are my own."</li>
+      <li><strong>Agree on team AI rules.</strong> In group work, agree early on how tools will be used, and make sure a person checks every piece. One member's careless AI use puts everyone's work at risk.</li>
+    </ol>
+    ${H().cohortTable(["\"Signing my name\" means","Team AI rules look like"],{
+      student:["Submitting an assignment","A group-project agreement on which tools, for what, and who checks each section"],
+      faculty:["Publishing course materials or grading","Shared rules for co-taught courses or common department materials"],
+      k12:["Sending materials to students or families","Grade-level team agreements on AI in shared lessons and family messages"],
+      workforce:["Sending a report or recommendation","Team norms on AI in client work, plus who signs off"],
+      technical:["Merging and shipping code","Flag AI-written code in pull requests, and require human review before merge"]})}
+    ${H().ta("ownIt","Where do you \"sign your name\" in your own work or studies?","",true)}
+    ${H().ta("teamRule","Write one AI rule you'd want your group or team to agree on.","",false)}`},
+
+  { title: "Acknowledge and cite AI", label: "Learn · about 6 min", obj: ["Acknowledge AI use"], body: () => `
+    <p>Your reasoning record shows you stayed in charge. End it with an acknowledgment line. Many colleges and employers are adopting templates like this one; Columbus State's AI Acknowledgment Statement is one example. If your organization has its own template, use it.</p>
+    <div class="quote"><strong>AI acknowledgment:</strong> Tool(s) used: ___ | Purpose: ___ | Prompts entered: ___ | How I verified the output: ___ | How I revised it: ___</div>
+    <p><strong>Citing AI.</strong> Use the style your instructor or field requires. The two most common:</p>
+    <ul>
+      <li><strong>APA</strong> (a shared chat): Company. (Year, Month Day). <em>Title of chat</em> [Generative AI chat]. Tool. URL. <a href="https://apastyle.apa.org/style-grammar-guidelines/references/examples/ai-references" target="_blank" rel="noopener">APA examples</a></li>
+      <li><strong>MLA</strong>: "Prompt text" prompt. <em>Tool</em>, model, Company, Day Month Year, URL.</li>
+    </ul>
+    ${H().forYou({
+      student:"Put the acknowledgment at the end of the assignment, in the style your instructor requires.",
+      faculty:"Add a note to materials made with AI, and model it in your syllabus statement for students.",
+      k12:"Follow your district's disclosure practice, if it has one, for materials sent to students or families.",
+      workforce:"Follow your company's disclosure rule, or add a line in the document's notes.",
+      technical:"Put it in the commit message or pull request description."},"Where it goes for you")}
+    ${H().kc("kcGroup","You used AI to outline a group project, and your group doesn't know. What's the most responsible thing to do?",[
+      "Say nothing, since it was only the outline.",
+      "Tell your group, but leave it out of what you submit.",
+      "Add an AI acknowledgment naming the tool and how it helped, and tell your group.",
+      "Take your name off the outline section."],2,"Transparency covers everyone your work affects: the group that shares the grade and the person who receives the work.")}`},
+
+  { title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
+    <p>A list of reasons isn't a decision. Some reasons matter more than others, and choosing which is your job.</p>
+    ${H().forYou({
+      student:H().copy("What are the main reasons college students leave before finishing a degree?"),
+      faculty:H().copy("What are the main reasons students don't do the assigned reading?"),
+      k12:H().copy("What are the main reasons chronic absenteeism rose in U.S. schools after 2020?"),
+      workforce:H().copy("What are the main reasons new hires leave within their first year?"),
+      technical:H().copy("What are the main reasons software projects miss their deadlines?")},"Your question")}
+    <ol>
+      <li>Before you use AI, list the three to five reasons you think matter most, ranked from most to least important.</li>
+      <li>${H().boodle()}, start a new chat and ask your question.</li>
+      <li>Then ask:${H().copy("Rank these reasons from most to least important, and explain what evidence would support your ranking.")}</li>
+      <li>Where your ranking and the AI's differ, look for evidence on one disputed reason. You can try <strong>@semanticscholar</strong>.</li>
+    </ol>
+    ${H().ta("myRank","Your ranking, before using AI","",true)}
+    ${H().ta("aiRank","The AI's ranking (top three is enough)","",true)}
+    ${H().ta("finalRank","Your final ranking. What did you keep, change or reject, and why?","",true)}`},
+
+  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <p>This is the full reasoning record that every SPARK module ends with. Someone reading it should be able to follow your decision without asking you.</p>
+    ${H().recall("Your final ranking","finalRank")}
+    ${H().ta("aiAdded","What did AI add?","",true)}
+    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+    ${H().ta("checked","What did you check, and how?","",true)}
+    ${H().ta("rejected","What did you reject, and why?","",true)}
+    ${H().ta("changeMind","What would make you change your mind?","",true)}
+    ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>
