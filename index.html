@@ -8,117 +8,205 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <title>Try It: See Models Disagree</title>
 <style>
-/* CSCC brand palette: PMS 3035 #003E52, 7468 #007298, 304 #99DAEA, 7710 #00A5B5, Cool Gray 10 #646569, 442 #A0ACAA, Black 10% #EBEBEB */
+/* CSCC palette, with neutral surfaces and consistent type, spacing, and shape tokens. */
 :root{
-  --bg:#d4edf4; --surface:#f4fbfd; --ink:#1f2a30; --muted:#4f5254; --line:#a9d6e3;
-  --brand:#003e52; --brand-ink:#fefefe; --accent:#007298; --accent-ink:#fefefe; --bar:#00a5b5;
-  --soft:#e3f4f9; --softline:#99daea; --warn:#ffffff; --warn-line:#a0acaa;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#d4edf4; --surface:#f4fbfd; --ink:#1f2a30; --muted:#4f5254; --line:#a9d6e3;
-    --brand:#003e52; --brand-ink:#fefefe; --accent:#007298; --accent-ink:#fefefe; --bar:#00a5b5;
-    --soft:#e3f4f9; --softline:#99daea; --warn:#ffffff; --warn-line:#a0acaa;
-  }
-}
-:root[data-theme="dark"]{
-    --bg:#d4edf4; --surface:#f4fbfd; --ink:#1f2a30; --muted:#4f5254; --line:#a9d6e3;
-    --brand:#003e52; --brand-ink:#fefefe; --accent:#007298; --accent-ink:#fefefe; --bar:#00a5b5;
-    --soft:#e3f4f9; --softline:#99daea; --warn:#ffffff; --warn-line:#a0acaa;
+  color-scheme:light;
+  --page:#eaf3f5;
+  --surface:#ffffff;
+  --surface-soft:#f3f8f9;
+  --ink:#1f2a30;
+  --muted:#526168;
+  --line:#c8d8dc;
+  --brand:#003e52;
+  --brand-ink:#ffffff;
+  --accent:#006b84;
+  --accent-ink:#ffffff;
+  --teal:#00a5b5;
+  --soft:#e5f3f6;
+  --soft-line:#b8dce4;
+  --success:#17613d;
+  --success-bg:#e9f5ed;
+  --retry:#805400;
+  --retry-bg:#fff5df;
+  --danger:#9b2c2c;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --shadow-card:0 2px 8px rgba(0,62,82,.07);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",Arial,Helvetica,sans-serif}
-h1,h2,h3{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",serif;font-weight:600}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 "Inter",Arial,Helvetica,sans-serif}
+.skip-link{position:absolute;top:-100px;left:12px;z-index:20;background:var(--surface);color:var(--brand);padding:10px 14px;border-radius:var(--radius-sm)}
+.skip-link:focus{top:12px}
+h1,h2,h3{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
 h1{font-weight:700}
-.quote,.recall{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",serif}
-.quote strong,.recall b{font-weight:600}
-header{padding:16px;background:var(--brand);color:var(--brand-ink);border-bottom:4px solid var(--bar)}
+.quote,.recall{font-family:"EB Garamond",Georgia,"Times New Roman",serif}
+.quote strong,.recall b{font-weight:700}
+header{padding:16px;background:var(--brand);color:var(--brand-ink);border-bottom:4px solid var(--teal)}
 .hright{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
-.resetbtn{font:inherit;font-size:.85rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
-.resetbtn:hover{background:rgba(255,255,255,.12)}.resetbtn.arm{background:#fff;color:#003e52}
-.groupbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;background:#e3f4f9;border:1px solid var(--softline);border-left:5px solid var(--bar);border-radius:0 0 8px 8px;padding:8px 14px;margin:-24px -8px 14px;box-shadow:0 4px 10px rgba(0,62,82,.12)}
-.gq{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",serif;font-weight:600;font-size:1.1rem;color:#003e52;flex:1 1 320px}
-.gmeta{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.resetbtn{font:inherit;font-size:.875rem;background:transparent;color:var(--brand-ink);border:1px solid rgba(255,255,255,.65);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.resetbtn:hover{background:rgba(255,255,255,.12)}.resetbtn.arm{background:var(--surface);color:var(--brand)}
+.groupbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;background:var(--soft);border:1px solid var(--soft-line);border-left:5px solid var(--teal);border-radius:0 0 var(--radius-md) var(--radius-md);padding:8px 14px;margin:-24px -8px 14px;box-shadow:var(--shadow-card)}
+.gq{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:1.25rem;line-height:1.3;color:var(--brand);flex:1 1 320px}
+.gmeta{font-size:.875rem;color:var(--muted);white-space:nowrap}
 .groupbar button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
-.eyebrow{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.eyebrow{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
 header .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{font-size:1.4rem;margin:0}
-.progress{flex:1;min-width:160px;max-width:360px;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--bar);width:0;transition:width .3s}
+h1{font-size:1.625rem;margin:0}
+.progress-wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;flex:1;max-width:420px}
+.progress-label{grid-column:1/-1;font-size:.8125rem;text-align:right;opacity:.9}
+.progress{min-width:120px;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.save-status{font-size:.8125rem;color:var(--brand-ink);min-width:125px}
+.save-status.unsaved{font-weight:700;color:#fff4c2}
+.backup-link{display:none;margin-left:6px;color:#fff;text-decoration:underline}
+.save-status.unsaved .backup-link{display:inline}
 .wrap{max-width:1100px;margin:0 auto}
+.course-nav{max-width:1100px;margin:0 auto;padding:16px 16px 0}
+.course-nav-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.course-nav-list{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3.4fr) minmax(170px,1.3fr) minmax(150px,1.1fr);gap:10px;padding:2px 2px 10px}
+.course-phase{min-width:0;margin:0;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:8px}
+.course-phase.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.course-phase summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;min-height:28px;list-style:none;color:var(--brand);font-size:.76rem;letter-spacing:.03em;text-transform:uppercase}
+.course-phase summary::-webkit-details-marker{display:none}
+.course-phase summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.course-phase[open] summary:after{transform:rotate(225deg)}
+.course-phase-title{font-weight:700}
+.course-phase-current{flex:1;min-width:0;overflow:hidden;color:var(--ink);font-size:.7rem;letter-spacing:0;text-overflow:ellipsis;text-transform:none;white-space:nowrap}
+.course-phase-count{font-size:.68rem;color:var(--muted);white-space:nowrap}
+.course-phase-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.course-nav button{flex:0 1 auto;min-width:0;max-width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:7px 9px;display:flex;align-items:center;gap:7px}
+.course-nav button:hover{border-color:var(--accent);background:var(--soft)}
+.course-nav button:disabled{opacity:.55;cursor:not-allowed}
+.course-nav button:disabled:hover{border-color:var(--line);background:var(--surface)}
+.course-nav button[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.course-nav button[aria-current="step"] .lesson-number{background:var(--teal);color:var(--brand)}
+.lesson-number{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:.8125rem}
+.lesson-title{font-size:.8125rem;line-height:1.25}
+.lesson-status{font-size:.6875rem;opacity:.8}
 main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:24px 16px 64px}
 @media (max-width:860px){main.wrap{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
-.steplabel{color:var(--accent);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
-h2{margin:0 0 12px;font-size:1.75rem;color:var(--brand)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--brand)}}
-:root[data-theme="dark"] h2{color:var(--brand)}
-h3{margin:20px 0 8px;font-size:1.05rem}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-card)}
+.steplabel{color:var(--accent);font-weight:700;font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+h2{margin:0 0 12px;font-size:2rem;color:var(--brand)}
+h2:focus{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
+h3{margin:20px 0 8px;font-size:1.25rem}
 p{margin:0 0 12px}
 ol,ul{margin:0 0 12px;padding-left:22px}
 li{margin-bottom:4px}
-label.q{display:block;font-weight:600;margin:18px 0 6px}
-.hint{color:var(--muted);font-size:.9rem;font-weight:400;display:block}
-textarea,input[type=text],input[type=number]{width:100%;font:inherit;color:#1f2a30;background:#ffffff;border:1px solid #a0acaa;box-shadow:inset 0 1px 2px rgba(0,0,0,.06);border-radius:8px;padding:10px}
+.choice-fieldset{border:0;padding:0;margin:0;min-width:0}
+.field-legend{font-weight:700;margin:18px 0 6px}
+.save-hint{margin-top:12px}
+.reveal-copy{margin:6px 0}
+.reveal-skill{margin:0}
+label.q{display:block;font-weight:700;margin:18px 0 6px}
+.hint{color:var(--muted);font-size:.875rem;font-weight:400;display:block}
+textarea,input[type=text],input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid #9aadb3;border-radius:var(--radius-sm);padding:10px 12px}
 textarea{min-height:84px;resize:vertical}
-textarea::placeholder,input::placeholder{color:#646569}
-textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea::placeholder,input::placeholder{color:var(--muted)}
+textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:520px}
-.scale label{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;font-size:.85rem;color:var(--muted)}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;font-size:.875rem;color:var(--muted)}
 .scale input{position:absolute;opacity:0;width:1px;height:1px}
-.scale .seg{display:block;width:100%;height:34px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+.scale .seg{display:flex;width:100%;height:36px;border:1px solid var(--line);background:var(--surface-soft);align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
 .scale label:first-child .seg{border-radius:8px 0 0 8px}.scale label:last-child .seg{border-radius:0 8px 8px 0}
 .scale label.on .seg{background:var(--soft);border-color:var(--accent);color:var(--ink)}
-.scale label:has(input:checked) .seg{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.scale label:has(input:checked) .seg{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .scaleread{margin-top:6px;font-weight:600;min-height:1.5em}
-.scale input:focus-visible+.seg{outline:2px solid var(--accent);outline-offset:2px}
-.scaleends{display:flex;justify-content:space-between;max-width:520px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.scale input:focus-visible+.seg{outline:3px solid var(--accent);outline-offset:2px}
+.scaleends{display:flex;justify-content:space-between;max-width:520px;font-size:.8125rem;color:var(--muted);margin-top:4px}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--bg)}
+.choices label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;cursor:pointer;background:var(--surface-soft)}
 .choices input{accent-color:var(--accent)}
 .choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .groups label{flex-direction:column;align-items:flex-start}
-.note{background:var(--warn);border:1px solid var(--warn-line);border-left:5px solid #003e52;border-radius:8px;color:#003e52;padding:12px 14px;margin:16px 0}
-.quote{font-size:1.2rem;background:#e3f4f9;color:#003e52;border-left:4px solid var(--bar);border-radius:6px;padding:12px 14px;margin:12px 0;white-space:pre-wrap}
-.recall{background:var(--soft);border:1px solid var(--softline);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
-.recall b{display:block;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.note{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:var(--radius-md);color:var(--brand);padding:12px 14px;margin:16px 0}
+.quote{font-size:1.375rem;line-height:1.4;background:var(--soft);color:var(--brand);border-left:4px solid var(--teal);border-radius:var(--radius-sm);padding:12px 14px;margin:12px 0;white-space:pre-wrap}
+.recall{background:var(--surface-soft);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;margin:10px 0;font-size:1rem}
+.recall b{display:block;font:700 .75rem/1.4 "Inter",Arial,Helvetica,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .copyrow{display:flex;gap:8px;align-items:flex-start}
-.copyrow .quote{flex:1;margin:0;font-size:1.05rem}
-button{font:inherit;cursor:pointer;border-radius:8px;padding:10px 18px;border:1px solid var(--accent)}
+.copyrow .quote{flex:1;margin:0;font-size:1.1875rem}
+button{font:600 .9375rem/1.35 "Inter",Arial,Helvetica,sans-serif;cursor:pointer;border-radius:var(--radius-sm);padding:10px 16px;border:1px solid var(--accent);transition:background-color .15s,border-color .15s,color .15s}
+button:disabled{cursor:not-allowed;opacity:.6}
 .primary{background:var(--accent);color:var(--accent-ink)}
-.secondary{background:transparent;color:var(--accent)}
-.small{padding:6px 10px;font-size:.85rem}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
-.error{color:#b3261e;font-weight:600;margin-top:12px}
-.video{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;margin:8px 0 12px;background:#000}
+.primary:hover:not(:disabled){background:var(--brand);border-color:var(--brand)}
+.secondary{background:var(--surface);color:var(--accent)}
+.secondary:hover:not(:disabled){background:var(--soft)}
+.small{padding:7px 10px;font-size:.8125rem}
+.nav{display:flex;justify-content:space-between;gap:12px;margin:28px -24px -24px;padding:14px 24px 18px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--surface-soft);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.nav button{min-width:112px;min-height:44px}
+.error{color:var(--danger);font-weight:700;margin-top:12px}
+.video{position:relative;padding-top:56.25%;border-radius:var(--radius-md);overflow:hidden;margin:8px 0 12px;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 aside .card{position:sticky;top:16px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
-aside h2{font-size:1.05rem}
-.notes dt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-top:10px}
-.notes dd{margin:2px 0 0;white-space:pre-wrap;font-size:.95rem}
-.empty{color:var(--muted);font-size:.95rem}
+aside h2{font-size:1.5rem}
+.notes dt{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
+.notes dd{margin:2px 0 0;white-space:pre-wrap;font-size:.9375rem}
+.empty{color:var(--muted);font-size:.9375rem}
 details{margin:12px 0}
 summary{cursor:pointer;color:var(--accent);font-weight:600}
-.reveal{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.reveal{border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;margin:10px 0;background:var(--surface)}
 .reveal.mine{border-color:var(--accent);background:var(--soft)}
 a{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 16px}
-.chipslabel{font-size:.78rem;color:var(--muted);margin-right:2px}
-.chip{font-size:.78rem;padding:3px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--softline);color:var(--ink)}
+.chipslabel{font-size:.75rem;color:var(--muted);margin-right:2px}
+.chip{font-size:.75rem;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--soft-line);color:var(--brand)}
 .shot{margin:8px 0 16px}
-.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-.shot figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
-.review{margin-top:28px;border:1px dashed var(--softline);border-radius:8px;padding:10px 14px;background:var(--bg)}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-md)}
+.shot figcaption{color:var(--muted);font-size:.875rem;margin-top:6px}
+.review{margin-top:28px;border:1px dashed var(--line);border-radius:var(--radius-md);padding:12px 14px;background:var(--surface-soft)}
 .review summary{color:var(--accent)}
 .review textarea{margin-top:8px;min-height:70px}
+.quick-check{border:1px solid var(--line);border-radius:var(--radius-md);padding:16px;margin:16px 0;background:var(--surface-soft)}
+.quick-check h3{margin:0 0 6px}
+.quick-check-feedback{min-height:1.5em;margin:10px 0 0;font-weight:600}
+.quick-check-feedback:not(:empty){padding:10px 12px;border-radius:var(--radius-sm);background:var(--soft);color:var(--brand)}
+.quick-check-feedback.correct{background:var(--success-bg);color:var(--success)}
+.quick-check-feedback.retry{background:var(--retry-bg);color:var(--retry)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (max-width:700px){
+  header{padding:12px}
+  header .wrap{gap:10px}
+  h1{font-size:1.375rem}
+  h2{font-size:1.75rem}
+  h3{font-size:1.1875rem}
+  .hright{flex:1 1 100%;gap:10px}
+  .progress-wrap{max-width:none}
+  .progress-label{text-align:left}
+  .course-nav{padding:8px 12px 0}
+  .course-nav-label{display:none}
+  .course-nav-list{display:block;padding:0}
+  .course-phase{padding:0 10px;margin-bottom:6px}
+  .course-phase summary{min-height:44px}
+  .course-phase-current{font-size:.67rem}
+  .course-phase-items{display:grid;grid-template-columns:1fr;gap:6px;padding-bottom:10px}
+  .course-nav button{width:100%;min-height:42px}
+  .groupbar{position:static;margin:0 0 14px}
+  main.wrap{padding:16px 12px 40px}
+  .card{padding:18px}
+  .nav{margin:24px -18px -18px;padding:12px 18px 14px}
+  .nav button{flex:1}
+  .copyrow{align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
 <header><div class="wrap">
   <div><span class="eyebrow">SPARK · Learning with AI pilot · <a href="modules/" style="color:#fff">All modules</a></span><h1>Try It: See Models Disagree</h1></div>
-  <div class="hright"><div class="progress" aria-hidden="true"><span id="bar"></span></div><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 of 11 lessons complete</span><div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
 </div></header>
+<nav class="course-nav" aria-label="Course outline">
+  <p class="course-nav-label">Course outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
   <aside><div class="card">
@@ -178,6 +266,25 @@ const ALIGN = [
   [],[]
 ];
 const CONF = ["Extremely confident","Somewhat confident","Not sure","Somewhat not confident","Not at all confident"];
+const COURSE_PHASES = [
+  {title:"Get started",steps:[0]},
+  {title:"Practice · 7 steps",steps:[1,2,3,4,5,6,7]},
+  {title:"Reflect & connect",steps:[8,9]},
+  {title:"Wrap up",steps:[10]}
+];
+const CHECKS = [
+  {key:"check_welcome",title:"Quick check",prompt:"Which example is safe to enter in an AI chat?",options:["A made-up example with no personal details","A real student's assignment and name"],answer:"A made-up example with no personal details",right:"Exactly. Keep personal, student, customer, and confidential information out of AI tools.",retry:"Choose the fictional example. Don't put real personal or confidential details into an AI tool."},
+  {key:"check_own_first",title:"Before you ask AI",prompt:"Why write your own answer before opening BoodleBox?",options:["It gives you a baseline to compare with the models","It helps the models agree with you"],answer:"It gives you a baseline to compare with the models",right:"Right. Your first answer gives you a reference point for noticing what AI adds, misses, or changes.",retry:"The goal is comparison, not steering the models. Write first so you have your own baseline."},
+  {key:"check_first_prompt",title:"Keep the comparison fair",prompt:"How can you make the first comparison useful?",options:["Give both models the same question in separate fresh chats","Let the second model read the first model's answer"],answer:"Give both models the same question in separate fresh chats",right:"Right. The same prompt and fresh chats make it easier to notice how the models answer independently.",retry:"Use the same question in separate fresh chats so one model does not inherit the other's answer."},
+  {key:"check_context",title:"What context helps?",prompt:"What should you add when you ask again with context?",options:["Your goal, what a good answer needs, and your assumption","Only the first model's response"],answer:"Your goal, what a good answer needs, and your assumption",right:"Exactly. That context makes your needs and starting assumption visible, so you can see how the response changes.",retry:"Add your goal, what would make an answer useful, and your starting assumption—not just another model's answer."},
+  {key:"check_compare",title:"Agreement is a clue, not proof",prompt:"Both models give the same answer. What does that establish?",options:["They agree, but the claim still needs evidence","The claim is verified"],answer:"They agree, but the claim still needs evidence",right:"Right. Agreement helps you spot a shared claim; it doesn't independently verify that claim.",retry:"Agreement shows what the models share. Check important claims against evidence before treating them as true."},
+  {key:"check_rank",title:"Set your own priorities",prompt:"When should you decide which advice matters most to you?",options:["Before asking the models to rank it","Only after seeing their rankings"],answer:"Before asking the models to rank it",right:"Right. Your first ranking gives you something to compare with the models' priorities.",retry:"Rank the advice yourself first. Then you can see whether the models' priorities match yours."},
+  {key:"sourceCheck",title:"Check the source",prompt:"A model cites a news article that repeats a statistic. What is the strongest next step?",options:["Treat the article as confirmation","Find and check the original source"],answer:"Find and check the original source",right:"Right. Follow the citation to the original source and check what it actually supports.",retry:"A secondary article may repeat a claim without verifying it. Find and check the original source."},
+  {key:"check_reflect",title:"Notice what changed",prompt:"Your confidence changed after comparing answers. What is the most useful next step?",options:["Name the evidence that changed or maintained your confidence","Assume the most confident model must be right"],answer:"Name the evidence that changed or maintained your confidence",right:"Exactly. A confidence rating is most useful when you can connect it to the evidence you considered.",retry:"Model confidence isn't evidence. Identify what information should raise or lower your own confidence."},
+  {key:"check_reasoning",title:"Keep your reasoning visible",prompt:"What belongs in your reasoning record?",options:["What you contributed and what evidence could change your mind","Only the final answer the models gave"],answer:"What you contributed and what evidence could change your mind",right:"Right. Your judgment, context, and standards for changing your mind are part of the reasoning—not just the final output.",retry:"Include the human judgment behind the result: what you contributed and what evidence would change your mind."},
+  {key:"check_research",title:"Match the claim to the study",prompt:"A study reports a result for one task and group. What should you check before applying it more broadly?",options:["The study's method, participants, and measured outcome","Whether another model repeats the conclusion"],answer:"The study's method, participants, and measured outcome",right:"Exactly. Check what the study actually examined before extending its finding to other settings or groups.",retry:"A repeated conclusion isn't a check. Look at the study's method, participants, and measured outcome."},
+  {key:"check_wrapup",title:"Keep a copy of your work",prompt:"If the automatic response submission does not work, how can you keep your notes?",options:["Download my answers and email the file to the person who invited me","Close the page; the response will be sent later"],answer:"Download my answers and email the file to the person who invited me",right:"Right. Download your answers from the final page and email the file to your facilitator.",retry:"Don't assume a failed submission will send later. Download your answers and email the file to your facilitator."}
+];
 
 const LABELS = {
   name:"Name", group:"Group", goal:"My goal", good:"A good answer would include", assume:"I'm assuming", answer:"My own answer", conf1:"Confidence before",
@@ -187,12 +294,30 @@ const LABELS = {
   surprised:"What surprised me", unexpected:"What didn't go as expected", conf2:"Confidence after",
   aiAdded:"What AI added", iContributed:"What I contributed", changeMind:"What would change my mind",
   nextTime:"What I'll check first next time",
-  minutes:"Minutes taken", switchEasy:"Switching models easy?", ownFirst:"Did writing first change things?", clear:"Instructions clear?", broke:"What broke or confused me", otherGroup:"Would it work for another group?"
+  minutes:"Minutes taken", switchEasy:"Switching models easy?", ownFirst:"Did writing first change things?", clear:"Instructions clear?", broke:"What broke or confused me", otherGroup:"Would it work for another group?",
+  sourceCheck:"Check the source",
+  check_welcome:"Welcome knowledge check",
+  check_own_first:"Write first knowledge check",
+  check_first_prompt:"First comparison knowledge check",
+  check_context:"Context knowledge check",
+  check_compare:"Comparison knowledge check",
+  check_rank:"Ranking knowledge check",
+  check_reflect:"Reflection knowledge check",
+  check_reasoning:"Reasoning record knowledge check",
+  check_research:"Research knowledge check",
+  check_wrapup:"Wrap-up knowledge check"
 };
 const KEY = "smd-v1";
 let S = load();
-function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {step:0,a:{}} }catch(e){ return {step:0,a:{}} } }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+let storageAvailable=true;
+function load(){ try{ const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : {step:0,a:{}} }catch(e){ storageAvailable=false; return {step:0,a:{}} } }
+function setSaveStatus(saved){
+  const status=document.getElementById("save-status"); if(!status) return;
+  status.classList.toggle("unsaved",!saved);
+  status.firstChild.textContent=saved?"Saved on this device":"Can't save on this device. Download a backup. ";
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); storageAvailable=true; setSaveStatus(true); }catch(e){ storageAvailable=false; setSaveStatus(false); } }
+function refreshSaveStatus(){ setSaveStatus(storageAvailable); }
 const A = () => S.a;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const G = () => GROUPS[A().group] || null;
@@ -200,8 +325,11 @@ const G = () => GROUPS[A().group] || null;
 /* Field builders */
 function ta(key, label, hint, req){ return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><textarea id="${key}" data-k="${key}" ${req?"data-req":""}>${esc(A()[key])}</textarea>`; }
 function tx(key, label, hint, req, type){ return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><input type="${type||"text"}" id="${key}" data-k="${key}" ${req?"data-req":""} value="${esc(A()[key])}">`; }
-function scale(key,label,req){ const v=A()[key]; const order=[...CONF].reverse(); const vi=order.indexOf(v); return `<fieldset style="border:0;padding:0;margin:0"><legend class="q" style="font-weight:600;margin:18px 0 6px">${esc(label)}${req?" *":""}</legend><div class="scale" ${req?`data-reqradio="${key}"`:""}>${order.map((o,i)=>`<label class="${vi>=0&&i<=vi?"on":""}" title="${esc(o)}"><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" aria-label="${esc(o)}" ${v===o?"checked":""}><span class="seg">${i+1}</span></label>`).join("")}</div><div class="scaleends"><span>Not at all confident</span><span>Extremely confident</span></div><div class="scaleread" aria-live="polite">${v?esc(v):""}</div></fieldset>`; }
-function radio(key, label, opts, req){ return `<fieldset style="border:0;padding:0;margin:0"><legend class="q" style="font-weight:600;margin:18px 0 6px">${esc(label)}${req?" *":""}</legend><div class="choices" ${req?`data-reqradio="${key}"`:""}>${opts.map(o=>`<label><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" ${A()[key]===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset>`; }
+function scale(key,label,req){ const v=A()[key]; const order=[...CONF].reverse(); const vi=order.indexOf(v); return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="scale" ${req?`data-reqradio="${key}"`:""}>${order.map((o,i)=>`<label class="${vi>=0&&i<=vi?"on":""}" title="${esc(o)}"><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" aria-label="${esc(o)}" ${v===o?"checked":""}><span class="seg">${i+1}</span></label>`).join("")}</div><div class="scaleends"><span>Not at all confident</span><span>Extremely confident</span></div><div class="scaleread" aria-live="polite">${v?esc(v):""}</div></fieldset>`; }
+function radio(key, label, opts, req){ return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="choices" ${req?`data-reqradio="${key}"`:""}>${opts.map(o=>`<label><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" ${A()[key]===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset>`; }
+function checkBlock(check){ const value=A()[check.key]; const correct=value===check.answer; const feedback=value?(correct?check.right:check.retry):""; return `<section class="quick-check" aria-labelledby="${check.key}-title"><h3 id="${check.key}-title" tabindex="-1">${esc(check.title)}</h3><p>${esc(check.prompt)}</p>${radio(check.key,"Choose one answer",check.options)}<p class="hint">This is practice, not a graded test. Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${value?(correct?"correct":"retry"):""}" id="${check.key}-feedback" role="status" aria-live="polite">${esc(feedback)}</p></section>`; }
+function updateCheckFeedback(key,value){ const check=CHECKS.find(item=>item.key===key); if(!check) return; const feedback=document.getElementById(`${key}-feedback`); if(feedback){ const correct=value===check.answer; feedback.textContent=correct?check.right:check.retry; feedback.classList.toggle("correct",correct); feedback.classList.toggle("retry",!correct); } }
+function lessonNavLabel(i){ if(i===0) return {marker:"i",status:"Start"}; if(i<=7) return {marker:String(i),status:`Step ${i} of 7`}; if(i===8) return {marker:"R1",status:"Reasoning record"}; if(i===9) return {marker:"R2",status:"Research debrief"}; return {marker:"F",status:"Feedback"}; }
 function recall(label, key){ const v=A()[key]; return v ? `<div class="recall"><b>${esc(label)}</b>${esc(v)}</div>` : ""; }
 function copyBox(text){ return `<div class="copyrow"><div class="quote">${esc(text)}</div><button class="secondary small" data-copy="${esc(text)}">Copy</button></div>`; }
 function shot(src, cap){ return `<figure class="shot"><img src="${src}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`; }
@@ -221,9 +349,9 @@ const STEPS = [
     <p>${CONFIG.BOODLEBOX_LINK?`<a href="${esc(CONFIG.BOODLEBOX_LINK)}" target="_blank" rel="noopener">Open BoodleBox</a>`:"Open your college's BoodleBox in another tab."} Don't ask it anything yet.</p>
     <h3>3. Tell us who you are</h3>
     ${tx("name","Your name","",true)}
-    <fieldset style="border:0;padding:0;margin:0"><legend class="q" style="font-weight:600;margin:18px 0 6px">Which group fits you best? *<span class="hint">Your group decides your question.</span></legend>
+    <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Your group decides your question.</span></legend>
     <div class="choices groups" data-reqradio="group">${Object.entries(GROUPS).map(([k,g])=>`<label><span><input type="radio" name="group" data-k="group" value="${k}" ${A().group===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>
-    <p class="hint" style="margin-top:12px">Your answers save in this browser as you go, so you can close the tab and come back.</p>`},
+    <p class="hint save-hint">Your answers save in this browser as you go, so you can close the tab and come back.</p>`},
 
   { title:"Write first, no AI", label:"Step 1 of 7 · about 4 min", body:()=>`
     <p>Don't use BoodleBox yet. Your question:</p>
@@ -307,7 +435,7 @@ const STEPS = [
 
   { title:"What each question teaches", label:"About 2 min", body:()=>`
     <p>Here's what the research shows for every group's question, and the kind of checking each one practices. Yours is highlighted.</p>
-    ${REVEAL.map(([k,t,txt,skill])=>`<div class="reveal ${A().group===k?"mine":""}"><strong>${esc(GROUPS[k].name)}: ${esc(t)}</strong><p style="margin:6px 0">${esc(txt)}</p><p style="margin:0"><em>Skill:</em> ${esc(skill)}</p></div>`).join("")}
+    ${REVEAL.map(([k,t,txt,skill])=>`<div class="reveal ${A().group===k?"mine":""}"><strong>${esc(GROUPS[k].name)}: ${esc(t)}</strong><p class="reveal-copy">${esc(txt)}</p><p class="reveal-skill"><em>Skill:</em> ${esc(skill)}</p></div>`).join("")}
     <p><strong>Checking isn't one skill:</strong> trace the number, check the research, see whether it held up, ask what was measured, and compare studies that disagree.</p>
     ${recall("The source you checked","source")}
     ${ta("nextTime","Did your source match what the research shows here? What will you check first next time?")}`},
@@ -349,24 +477,47 @@ function render(){
   const st=STEPS[S.step];
   const last=STEPS.length-2; // feedback page index
   document.getElementById("step").innerHTML =
-    (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(G().question)}</div><div class="gmeta">Your group: <strong>${esc(G().name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h2>${esc(st.title)}</h2>${chips(S.step)}${st.body()}<div id="err" class="error" role="alert"></div>` +
+    (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(G().question)}</div><div class="gmeta">Your group: <strong>${esc(G().name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h2 tabindex="-1">${esc(st.title)}</h2>${chips(S.step)}${st.body()}${CHECKS[S.step]?checkBlock(CHECKS[S.step]):""}<div id="err" class="error" role="alert"></div>` +
     (st.done ? "" : reviewBox(S.step)) +
     (st.done ? "" : `<div class="nav">${S.step>0?`<button class="secondary" id="back">Back</button>`:"<span></span>"}<button class="primary" id="next">${S.step===last?"Submit":"Next"}</button></div>`);
   document.getElementById("notes").innerHTML=notesPanel();
-  document.getElementById("bar").style.width = Math.round(S.step/(STEPS.length-1)*100)+"%";
+  const completed=(S.completed||[]).length;
+  const totalLessons=STEPS.length-1;
+  const progress=Math.round(completed/totalLessons*100);
+  document.getElementById("bar").style.width = progress+"%";
+  document.querySelector(".progress").setAttribute("aria-valuenow",String(progress));
+  document.querySelector(".progress").setAttribute("aria-valuetext",`${completed} of ${totalLessons} lessons complete`);
+  document.getElementById("progress-label").textContent=`${completed} of ${totalLessons} lessons complete`;
+  refreshSaveStatus();
+  const outline=document.getElementById("course-nav-list");
+  const activeStep=S.step<totalLessons?S.step:null;
+  outline.innerHTML=COURSE_PHASES.map(phase=>{
+    const phaseComplete=phase.steps.filter(i=>(S.completed||[]).includes(i)).length;
+    const active=phase.steps.includes(activeStep);
+    const activeLabel=active?lessonNavLabel(activeStep).status:"";
+    const items=phase.steps.map(i=>{
+      const lesson=STEPS[i],done=(S.completed||[]).includes(i),navLabel=lessonNavLabel(i);
+      return `<button type="button" data-step="${i}" ${i>0&&!G()?"disabled":""} aria-current="${i===activeStep?"step":"false"}" aria-label="${esc(phase.title)}, ${esc(navLabel.status)}: ${esc(lesson.title)}${done?", complete":""}"><span class="lesson-number">${done?"✓":navLabel.marker}</span><span><span class="lesson-title">${esc(lesson.title)}</span><br><span class="lesson-status">${done?"Complete":navLabel.status}</span></span></button>`;
+    }).join("");
+    return `<details class="course-phase ${active?"active":""}" data-phase><summary><span class="course-phase-title">${esc(phase.title)}</span><span class="course-phase-current">${esc(activeLabel)}</span><span class="course-phase-count">${phaseComplete}/${phase.steps.length} complete</span></summary><div class="course-phase-items">${items}</div></details>`;
+  }).join("");
+  outline.querySelectorAll("[data-step]").forEach(button=>button.addEventListener("click",()=>goTo(Number(button.dataset.step))));
+  syncPhaseNavigation();
   wire();
-  const cg=document.getElementById("chgroup"); if(cg) cg.onclick=()=>{ S.step=0; save(); render(); window.scrollTo(0,0); };
+  const cg=document.getElementById("chgroup"); if(cg) cg.onclick=()=>{ S.step=0; save(); render(); window.scrollTo(0,0); document.querySelector("#step h2").focus({preventScroll:true}); };
 }
+function syncPhaseNavigation(){ const desktop=window.matchMedia("(min-width: 701px)").matches; document.querySelectorAll(".course-phase").forEach(phase=>{ phase.open=desktop; }); }
+window.addEventListener("resize",syncPhaseNavigation);
 let resetTimer;
 document.getElementById("reset").onclick=function(){
   if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset"; },4000); return; }
-  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{}}; this.classList.remove("arm"); this.textContent="Reset"; render(); window.scrollTo(0,0);
+  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); storageAvailable=true; }catch(e){ storageAvailable=false; } S={step:0,a:{}}; save(); this.classList.remove("arm"); this.textContent="Reset"; render(); window.scrollTo(0,0); document.querySelector("#step h2").focus({preventScroll:true});
 };
 
 function wire(){
   document.querySelectorAll("[data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
-    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); const sc=el.closest(".scale"); if(sc){ let hit=false; sc.querySelectorAll("label").forEach(l=>{ if(!hit) l.classList.add("on"); else l.classList.remove("on"); if(l.contains(el)) hit=true; }); const rd=sc.parentNode.querySelector(".scaleread"); if(rd) rd.textContent=el.value; } document.getElementById("notes").innerHTML=notesPanel(); });
+    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); const sc=el.closest(".scale"); if(sc){ let hit=false; sc.querySelectorAll("label").forEach(l=>{ if(!hit) l.classList.add("on"); else l.classList.remove("on"); if(l.contains(el)) hit=true; }); const rd=sc.parentNode.querySelector(".scaleread"); if(rd) rd.textContent=el.value; } if(el.dataset.k==="group"){ document.querySelectorAll(".course-nav [data-step]").forEach(button=>button.disabled=Number(button.dataset.step)>0&&!G()); } if(CHECKS.some(check=>check.key===el.dataset.k)) updateCheckFeedback(el.dataset.k,el.value); document.getElementById("notes").innerHTML=notesPanel(); });
   });
   document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
     const t=b.dataset.copy;
@@ -374,9 +525,9 @@ function wire(){
     try{ navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done)); }catch(e){ fallbackCopy(t,done); }
   }));
   const back=document.getElementById("back"); if(back) back.onclick=()=>go(-1);
-  const next=document.getElementById("next"); if(next) next.onclick=()=>{ if(valid()) { S.step===STEPS.length-2 ? submit() : go(1); } };
+  const next=document.getElementById("next"); if(next) next.onclick=()=>{ if(valid()) { S.step===STEPS.length-2 ? submit() : go(1,true); } };
   const dl=document.getElementById("download"); if(dl) dl.onclick=download;
-  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; save(); render(); };
+  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; save(); render(); window.scrollTo(0,0); document.querySelector("#step h2").focus({preventScroll:true}); };
 }
 function fallbackCopy(t,done){ const x=document.createElement("textarea"); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand("copy"); done();}catch(e){} x.remove(); }
 
@@ -384,13 +535,20 @@ function valid(){
   const missing=[];
   document.querySelectorAll("[data-req]").forEach(el=>{ if(!String(el.value).trim()) missing.push(el); });
   document.querySelectorAll("[data-reqradio]").forEach(el=>{ if(!A()[el.dataset.reqradio]) missing.push(el); });
+  const check=CHECKS[S.step];
+  if(check&&!A()[check.key]) missing.push(document.getElementById(`${check.key}-title`));
   const err=document.getElementById("err");
-  if(missing.length){ err.textContent="Please fill in the items marked with *."; missing[0].scrollIntoView({behavior:"smooth",block:"center"}); return false; }
+  if(missing.length){ err.textContent=check&&!A()[check.key]?"Choose an answer in the quick check to see feedback before continuing.":"Please fill in the items marked with *."; missing[0].scrollIntoView({behavior:"smooth",block:"center"}); missing[0].focus(); return false; }
   err.textContent=""; return true;
 }
-function go(d){ S.step=Math.max(0,Math.min(STEPS.length-1,S.step+d)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function go(d,completeCurrent=false){ if(completeCurrent && S.step<STEPS.length-1){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)) S.completed.push(S.step); } goTo(Math.max(0,Math.min(STEPS.length-1,S.step+d))); }
+function goTo(step){ S.step=step; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); document.querySelector("#step h2").focus({preventScroll:true}); }
 
 async function submit(){
+  const firstMissing=[["name",0],["group",0],["assume",1],["answer",1],["conf1",1]].find(([key])=>!String(A()[key]||"").trim());
+  if(firstMissing){ S.step=firstMissing[1]; save(); render(); valid(); return; }
+  S.completed=S.completed||[];
+  if(!S.completed.includes(S.step)) S.completed.push(S.step);
   const btn=document.getElementById("next"); btn.disabled=true; btn.textContent="Sending…";
   const row={submittedAt:new Date().toISOString()};
   Object.keys(LABELS).forEach(k=>row[k]= k==="group" ? (G()?G().name:"") : (A()[k]||""));
@@ -412,7 +570,9 @@ function download(){
   const blob=new Blob([t],{type:"text/plain"}); const u=URL.createObjectURL(blob);
   const l=document.createElement("a"); l.href=u; l.download="see-models-disagree-notes.txt"; l.click(); setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
+document.getElementById("backup-download").onclick=download;
 if(S.step>0 && !G()) S.step=0;
+save();
 render();
 </script>
 </body>
