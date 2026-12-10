@@ -103,12 +103,12 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 
 ### How responses reach the Sheet
 
-- **On Submit,** each page sends one row to the Google Sheet through the Apps Script web app. With Sheet script v3, rows go to a tab named for the module ("think-first" for Think First, "checkin" for the check-in).
-- **On finishing each lesson,** the page sends a small progress record (no answers) to the "Progress" tab.
+- **On finishing each lesson,** the page sends a small progress record to the "Progress" tab and the answers so far to the module's tab (Sheet script v4). The module tab keeps one row per learner per attempt, marked "in progress" and updated lesson by lesson.
+- **On Submit,** the same row is completed and marked "submitted". Tabs are named for the module ("think-first" for Think First, "checkin" for the check-in).
 - **The "Learners" tab** keeps one row per SPARK code and fills in each module's numbers side by side as modules arrive, plus two running counts: modules where the main reason was AI's suggestion kept without checking, and side-by-side pairs where something differed but the learner said they were the same.
 - **"Codes to check"** lists any typed-in SPARK code with no earlier row, so a typo doesn't split one learner into two.
 - **"Scoring"** is an empty tab for people scoring a sample of written answers by rubric. Scorers never edit raw rows.
-- **The SPARK code** (for example SPK-7K2QXM) is created on the learner's device the first time they open any page and reused everywhere. Learners can type it in if they switch devices.
+- **Sign in with email, no password.** On the Welcome page learners enter their email. The page turns it into a SPARK code (for example SPK-7K2QXM); the same email always gives the same code, on any device, so nothing needs to be copied. The email stays in the learner's browser and is never sent to the Sheet; only the code is.
 - **Comparison groups.** The code also places each learner in two groups, each a coin flip that always comes out the same for the same code: which planted case comes first (water or habit), and whether the M8 new information undermines the M5 reasons or only sounds relevant. Learners can't see either. No one assigns anything by hand. (For the first cohort, everyone sees their own M5 record in M8; there is no group that goes without it.)
 - **Test runs.** Opening any page with `?test=1` marks every row from that browser as a test (`isTest` = 1), so pilot testing stays out of the results without deleting anything. `?test=0` turns it off.
 
@@ -118,7 +118,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 |---|---|---|
 | submittedAt, receivedAt, module, type | Automatic | When and which page |
 | name | Welcome | Pilot follow-up; never used in research results |
-| learnerCode (SPARK code), codeSource | Welcome, automatic | Links one learner's pages without a name; "typed" codes are checked for typos |
+| learnerCode (SPARK code), codeSource | Made from the learner's email on the Welcome page (codeSource "email"); older rows may say "auto" | Links one learner's pages without a name or email |
 | armCases, armChange | Automatic, from the code | Separate real change from case difficulty; tell reopening when warranted from reopening regardless |
 | isTest | `?test=1` | Keeps test runs out of results |
 | org, section | Welcome | Compare colleges, organizations and classes |
@@ -2077,7 +2077,7 @@ Reveal: Six statements: two wrong facts, two that are true but leave out somethi
 
 ## 7. Open items
 
-- **Sheet script v3:** paste it into the Sheet's Apps Script and redeploy as a new version of the existing deployment (steps are at the top of the script). It replaces v2. Until then, new fields still arrive but the Learners, Codes to check and Scoring tabs aren't built.
+- **Sheet script v4:** paste it into the Sheet's Apps Script and redeploy as a new version of the existing deployment (steps are at the top of the script). It replaces v3. Until then, answers still only appear in the Sheet at Submit.
 - **Fact check:** the twelve planted statements and their reveals (Part 6), and the research findings named in practice reveals (M1, M5), were written from memory and should be verified before launch.
 - **Revisit snippets:** confirm the ten M8 snippets (Part 6).
 - **Before-and-after self-report:** pick an instrument (for example a short Metacognitive Awareness Inventory, or the MSLQ self-regulation scale), or skip it for now.
@@ -2105,6 +2105,7 @@ Each change says what prompted it and whether it fixed something that worked aga
 | 10 Dec 2026 | Example of a strong record after Submit | Records got no feedback | Fix |
 | 10 Dec 2026 | Header bar navy on all pages; module times updated | Kristy's style choice; longer Record steps | Polish |
 | 10 Dec 2026 | Removed the M8 group that didn't see its own M5 record; everyone revisits their record | Keep the first cohort simple; a curriculum first, not an experiment | Convenience |
+| 10 Dec 2026 | Email sign-in replaces copying the SPARK code; answers sent after every lesson; objective tags spaced out and given equal weight | Kristy's first test: the code method was confusing, the Sheet showed only progress rows, the tags crowded the title | Fix |
 
 ---
 

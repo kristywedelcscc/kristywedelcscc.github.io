@@ -28,14 +28,22 @@ const KEY = "spark-"+M.id+"-v1";
 let storageAvailable = true;
 let S = load();
 /* Learner profile shared by every module on this site: one private code links a learner's rows across modules. */
-const PKEY="spark-learner-v1", PFIELDS=["learnerCode","org","section","consent"];
+const PKEY="spark-learner-v1", PFIELDS=["learnerCode","email","org","section","consent"];
+/* Sign-in without a password: the same email always makes the same SPARK code, on any device.
+   The email stays in this browser only; rows sent to the Sheet carry the code, never the email. */
+function codeFromEmail(e){ const n=String(e||"").trim().toLowerCase(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(n)) return "";
+  const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let h1=2166136261>>>0, h2=5381>>>0;
+  for(let i=0;i<n.length;i++){ const x=n.charCodeAt(i); h1^=x; h1=Math.imul(h1,16777619)>>>0; h2=(Math.imul(h2,33)+x)>>>0; }
+  let out="", a=h1, b=h2; for(let i=0;i<6;i++){ const v=(i<3?a:b); out+=c[v%c.length]; if(i<3) a=Math.floor(a/c.length); else b=Math.floor(b/c.length); }
+  return "SPK-"+out; }
 function newCode(){ const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let x=""; const r=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(6)):Array.from({length:6},()=>Math.floor(Math.random()*256)); for(let i=0;i<6;i++) x+=c[r[i]%c.length]; return "SPK-"+x; }
 function loadProfile(){ try{ return JSON.parse(localStorage.getItem(PKEY)||"{}"); }catch(e){ return {}; } }
 function saveProfile(){ try{ const p=loadProfile(); PFIELDS.forEach(k=>{ if(S.a[k]) p[k]=S.a[k]; }); localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
 (function(){ const p=loadProfile(); if(!p.learnerCode){ p.learnerCode=newCode(); p.codeSource="auto"; }
   const t=new URLSearchParams(location.search).get("test"); if(t==="1") p.isTest=1; if(t==="0") delete p.isTest;
   try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){}
-  PFIELDS.forEach(k=>{ if(!S.a[k] && p[k]) S.a[k]=p[k]; }); })();
+  PFIELDS.forEach(k=>{ if(!S.a[k] && p[k]) S.a[k]=p[k]; });
+  if(p.email){ const c=codeFromEmail(p.email); if(c){ S.a.email=p.email; S.a.learnerCode=c; if(p.learnerCode!==c){ p.learnerCode=c; try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} } } } })();
 function setProfile(k,v){ try{ const p=loadProfile(); if(v===undefined) delete p[k]; else p[k]=v; localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
 /* Comparison groups: the SPARK code gives two independent coin flips (which planted case comes first; which M8 version). Same code, same groups, on any device. */
 function fnv(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h>>>0; }
@@ -120,10 +128,11 @@ const WELCOME = { title:"Welcome", label:"Before you start", phase:"Get started"
   ${M.skill?`<div class="skill-box"><p class="skill-kicker">The thinking you practice</p><p class="skill-name">${esc(M.skill.name)}</p><p>${M.skill.why}</p></div>`:""}
   <p>AI is what you practice on. Your thinking is what you build. Every module asks you to work it out yourself first, then question what AI gives back, check what matters, and explain your decision.</p>
   ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
-  <p><strong>How this module works:</strong> ${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."} Your answers save in this browser as you go.</p>
+  <p><strong>How this module works:</strong> ${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."} Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
   ${H.note("Use made-up information only. Don't enter anything personal, no student, client or customer information, and no passwords or keys, in BoodleBox or on this page.")}
   ${H.tx("name","Your name","",true)}
-  ${H.tx("learnerCode","Your SPARK code","This code links your work across modules. It fills in automatically on this device. Write it down; if you switch devices, type it here.",true)}
+  <div class="code-line">${H.tx("email","Sign in with your email","Use the same email in every module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
+  <p class="hint">Your SPARK code: <strong class="code-value" id="code-value">${A().email&&codeFromEmail(A().email)?esc(A().learnerCode):"appears when you enter your email"}</strong>. This is the only ID we see.</p></div>
   ${H.tx("org","Your college, school or organization","",true)}
   ${H.tx("section","Class, section or cohort name, if you have one","",false)}
   ${H.radio("consent","May we use your answers, without your name, to study and improve this course?",["Yes","No"],true)}
@@ -168,6 +177,7 @@ const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
   <p>${S.sent==="ok"?"Your answers were sent. Thank you for testing this module!":"Thank you for testing this module!"}</p>
   ${M.example?`<div class="example-record"><p class="skill-kicker">What a strong record looks like</p>${M.example}<p class="hint">Hold your own record up against it. Is yours as specific about what you checked, what you kept and why?</p></div>`:""}
   ${S.sent==="fail"?H.note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and email the file to the person who invited you."):""}
+  <p class="hint">Next time, sign in with the same email, on any device, and your work connects. Your SPARK code is <strong>${esc(A().learnerCode)}</strong>.</p>
   <p><button class="secondary" id="download">Download my answers</button></p>
   <p><a href="./">Back to all modules</a></p>
   <p class="hint">Starting over clears your answers from this browser.</p>
@@ -254,12 +264,21 @@ function render(){
 function focusHeading(){ const h=document.querySelector("#step h2"); if(h) h.focus({preventScroll:true}); }
 function goTo(i){ S.step=Math.max(0,Math.min(STEPS.length-1,i)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading(); }
 function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)){ S.completed.push(S.step); ping(S.step); } } goTo(S.step+d); }
-/* Light progress record (no answers): shows where learners stop. */
-function ping(i){ if(!CONFIG.SHEET_URL) return; try{ fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"progress",at:new Date().toISOString(),module:M.id,learnerCode:A().learnerCode||"",org:A().org||"",cohort:(COHORTS[cohort()]||{}).name||"",step:i,lesson:STEPS[i].title,consent:A().consent||""},meta()))}); }catch(e){} }
+/* Each finished lesson sends a progress record (where learners stop) plus the answers so far,
+   so the module's tab in the Sheet fills in as the learner goes, not only at Submit. */
+function buildRow(final){
+  const row={module:M.id, status: final?"submitted":"in progress"};
+  if(final) row.submittedAt=new Date().toISOString();
+  Object.keys(LABELS).forEach(k=>row[k]= k==="cohort" ? (COHORTS[cohort()]||{}).name||"" : (A()[k]||""));
+  STEPS.forEach((st,i)=>{ if(!st.done) row[M.id+"_"+reviewKey(i)] = A()[reviewKey(i)]||""; });
+  scoreRow(row, final); Object.assign(row,meta());
+  return row;
+}
+function ping(i){ if(!CONFIG.SHEET_URL) return; try{ const r=buildRow(false); r.lastLesson=STEPS[i].title; fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"progress",at:new Date().toISOString(),module:M.id,learnerCode:A().learnerCode||"",org:A().org||"",cohort:(COHORTS[cohort()]||{}).name||"",step:i,lesson:STEPS[i].title,consent:A().consent||""},meta(),{answers:r}))}); }catch(e){} }
 /* Quick checks and planted-error items, scored for the Sheet. */
-function scoreRow(row){
+function scoreRow(row, renderAll){
   let n=0, right=0;
-  STEPS.forEach(st=>{ try{ st.body(); }catch(e){} });
+  if(renderAll!==false) STEPS.forEach(st=>{ try{ st.body(); }catch(e){} });
   Object.entries(KCREG).forEach(([k,correct])=>{ const v=A()[k]; n++; if(v===undefined) return; const ok=v===correct; if(ok) right++; row["qc_"+k]=v; row["qc_"+k+"_correct"]=ok?1:0; });
   row.quickChecks = n ? right+"/"+n : "";
   if(M.plantedSet && A().plantedCase){ const c=CASES[A().plantedCase], p=M.plantedSet.prefix; let f=0,cx=0,fa=0,ans=0;
@@ -279,7 +298,8 @@ function updateKc(el){
 function wire(){
   document.querySelectorAll("#step [data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
-    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(PFIELDS.includes(el.dataset.k)) saveProfile(); if(el.dataset.k==="learnerCode") setProfile("codeSource","typed");
+    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(el.dataset.k==="email"){ const c=codeFromEmail(el.value); if(c){ A().learnerCode=c; setProfile("codeSource","email"); save(); } const cv=document.getElementById("code-value"); if(cv) cv.textContent=c||"appears when you enter your email"; }
+      if(PFIELDS.includes(el.dataset.k)) saveProfile(); if(el.dataset.k==="learnerCode") setProfile("codeSource","typed");
       if(el.dataset.kc) updateKc(el);
       if(el.dataset.k==="cohort"){ const y=window.scrollY; render(); window.scrollTo(0,y); return; }
       document.getElementById("notes").innerHTML=notesPanel(); });
@@ -299,10 +319,11 @@ function valid(){
   const missing=[];
   document.querySelectorAll("#step [data-req]").forEach(el=>{ if(!String(el.value).trim()) missing.push(el); });
   document.querySelectorAll("#step [data-reqradio]").forEach(el=>{ if(!A()[el.dataset.reqradio]) missing.push(el); });
+  const em=document.querySelector("#step #email"); if(em && String(em.value).trim() && !codeFromEmail(em.value)) missing.push(em);
   const kcMissing=[...document.querySelectorAll("#step [data-kc-key]")].filter(el=>!A()[el.dataset.kcKey]);
   const err=document.getElementById("err");
   if(missing.length||kcMissing.length){
-    err.textContent = missing.length ? "Please fill in the items marked with *." : "Choose an answer in the quick check to see feedback before continuing.";
+    err.textContent = missing.length ? (missing[0].id==="email"&&String(missing[0].value).trim() ? "Please enter a full email address, like name@example.com." : "Please fill in the items marked with *.") : "Choose an answer in the quick check to see feedback before continuing.";
     const first=missing[0]||kcMissing[0].querySelector("h3");
     first.scrollIntoView({behavior:"smooth",block:"center"}); if(first.focus) first.focus({preventScroll:true});
     return false;
@@ -313,10 +334,7 @@ async function submit(){
   if(!String(A().name||"").trim() || !cohort()){ goTo(0); valid(); return; }
   S.completed=S.completed||[]; if(!S.completed.includes(S.step)) S.completed.push(S.step);
   const btn=document.getElementById("next"); btn.disabled=true; btn.textContent="Sending…";
-  const row={submittedAt:new Date().toISOString(), module:M.id};
-  Object.keys(LABELS).forEach(k=>row[k]= k==="cohort" ? (COHORTS[cohort()]||{}).name||"" : (A()[k]||""));
-  STEPS.forEach((st,i)=>{ if(!st.done) row[M.id+"_"+reviewKey(i)] = A()[reviewKey(i)]||""; });
-  scoreRow(row); Object.assign(row,meta()); row.type="response";
+  const row=buildRow(true); row.type="response";
   if(!CONFIG.SHEET_URL){ S.sent="fail"; }
   else{ try{ await fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}); S.sent="ok"; }catch(e){ S.sent="fail"; } }
   S.step=STEPS.length-1; save(); render(); window.scrollTo({top:0}); focusHeading();

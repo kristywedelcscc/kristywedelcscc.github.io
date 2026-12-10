@@ -204,7 +204,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .reveal{border:1px solid var(--line);border-radius:var(--radius-md);padding:14px;margin:10px 0;background:var(--surface)}
 .reveal.mine{border-color:var(--accent);background:var(--soft)}
 a{color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px}
 .chipslabel{font-size:.75rem;color:var(--muted);margin-right:2px}
 .chip{font-size:.75rem;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--soft-line);color:var(--brand)}
 .shot{margin:8px 0 16px}
@@ -699,7 +699,7 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .skill-kicker{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .skill-name{color:var(--brand);font:700 1.2rem/1.25 Georgia,"Times New Roman",serif}
 .skill-box-small{padding:10px 16px}
-.chip-skill{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.chip-skill{font-weight:400}
 .module-outcome-skill{display:block;margin:-6px 0 14px;color:var(--brand);font-size:.8rem;font-weight:700}
 .module-outcome-skill::before{content:"Thinking: ";color:var(--accent);font-weight:800}
 .difference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -726,3 +726,5 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .example-record{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius-md);padding:12px 16px;margin:16px 0;background:var(--surface-soft)}
 @media (max-width:700px){.side-by-side{grid-template-columns:1fr}}
 .checkin-note{margin:18px 0 0;color:var(--muted);font-size:.95rem}
+.code-line .hint{margin-top:6px}
+.code-value{color:var(--brand);letter-spacing:.03em}
