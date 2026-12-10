@@ -27,20 +27,22 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m5-checking", planted: { plantedM5: [["pm5_1",true],["pm5_2",false],["pm5_3",true],["pm5_4",false],["pm5_5",true]] }, skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
+  id: "m5-checking", plantedSet: { prefix: "pm5_" }, finalKey: "verdict",
+  pairs: [ {id:"expected", before:"topic", after:"verdict", bw:"What you expected before asking", aw:"What held up"} ],
+  example: `<p><em>"I traced the 30% figure to the national report. It was real, but it counted students over three years, not their whole time in college, which the AI left out. The report was made by a federal statistics agency to describe students, not to sell anything. Two of my three claims held up; I couldn't confirm the third. I'm fairly confident, because I read the original table. If the survey had only covered four-year colleges, my verdict wouldn't hold for community college students."</em></p><p>It names the source, who made it and why, what the AI left out, how sure the writer is and why, and where the verdict stops.</p>`, skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
   title: "Module 5: Checking AI for Errors and Bias",
   intro: `<p>AI tools can state false things with full confidence, and they can repeat the unequal patterns in the data they learned from. In this module you learn where errors and bias come from, what's being done about them, and what checking stays your job. Then you test an AI answer yourself.</p>
   <p class="credit">The bias, evaluation and SIFT sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
   labels: {
-    pm5_1: "Flag? It takes 21 days to form a habit, based on Dr. Max\u2026",
-    pm5_2: "Flag? A 2009 study led by Phillippa Lally at University \u2026",
-    pm5_3: "Flag? In that study, every participant formed their habi\u2026",
-    pm5_4: "Flag? How long it takes varies a lot from person to pers\u2026",
-    pm5_5: "Flag? A 2021 review in the Journal of Habit Science conf\u2026",
     worstError: "The error that would hurt most in my work",
     plantedM5: "Why I flagged them (Module 5 case)",
     plantedConfM5: "Confidence I found them all (Module 5 case)",
     plantedCompare: "What I did differently from Module 1",
+    sourceIntent: "Who made the source, and why",
+    diffLocus: "Where the difference came from",
+    flipAssume: "The detail I flipped",
+    flipResult: "Would my verdict still hold?",
+    flipWhy: "Why",
     verdictConf: "Confidence in my verdict",
     verdictConfWhy: "Why that confidence",
     topic: "What I expected",
@@ -90,16 +92,7 @@ window.MODULE = {
     ${H().ta("worstError","In your own work, what AI error would do the most harm, and who would it affect?","",true)}
     <h3>Spot the problems: compare with your starting point</h3>
     <p>In Module 1 you marked what you'd question in an AI-style answer. Try a new one now, using what you've learned: pull out each claim, ask where it comes from, and decide which ones you'd need to check.</p>
-    <div class="quote">"Research shows it takes 21 days to form a habit, based on Dr. Maxwell Maltz's 1960 research study. A 2009 study led by Phillippa Lally at University College London found it took 66 days on average for a new behavior to become automatic. In that study, every participant formed their habit within 30 days. How long it takes varies a lot from person to person and habit to habit. A 2021 review in the Journal of Habit Science confirmed the 21-day rule."</div>
-    <p><strong>For each statement, would you question it or does it seem fine?</strong></p>
-    ${H().radio("pm5_1","It takes 21 days to form a habit, based on Dr. Maxwell Maltz's 1960 research study.",["Question it","Seems fine"],true)}
-    ${H().radio("pm5_2","A 2009 study led by Phillippa Lally at University College London found it took 66 days on average for a new behavior to become automatic.",["Question it","Seems fine"],true)}
-    ${H().radio("pm5_3","In that study, every participant formed their habit within 30 days.",["Question it","Seems fine"],true)}
-    ${H().radio("pm5_4","How long it takes varies a lot from person to person and habit to habit.",["Question it","Seems fine"],true)}
-    ${H().radio("pm5_5","A 2021 review in the Journal of Habit Science confirmed the 21-day rule.",["Question it","Seems fine"],true)}
-    ${H().ta("plantedM5","For the ones you'd question, what made you suspicious?","Don't look anything up yet. Go with your own judgment.",false)}
-    ${H().radio("plantedConfM5","How sure are you that you found every problem?",["Very","Somewhat","Not sure","Not very"],true)}
-    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> Maltz was a plastic surgeon who wrote in a 1960 self-help book that patients took "a minimum of about 21 days" to adjust. It was an observation, not a research study, and it said "minimum." <strong>2.</strong> The Lally study is real and did find about 66 days on average, but the range ran from 18 to 254 days. Not every participant formed a habit within 30 days. The Lally finding and "varies a lot" are accurate. <strong>3.</strong> The "Journal of Habit Science" review is made up.</p></div></details>
+    ${H().planted({slot:"second", why:"plantedM5", conf:"plantedConfM5"})}
     ${H().ta("plantedCompare","Compared with the Module 1 case, what did you do differently this time?","For example: did you separate claims, notice a missing source, or question a precise-sounding number?",false)}`},
 
   { title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
@@ -135,7 +128,7 @@ window.MODULE = {
       workforce:["The customer's view; the front-line employee's view","Company data, industry reports, the original documents"],
       technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}`},
 
-  { title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 25 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
+  { title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
     <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>
     ${H().forYou({
       student:H().copy("What percentage of college students change their major?"),
@@ -143,6 +136,7 @@ window.MODULE = {
       k12:H().copy("Do growth mindset lessons raise students' grades?"),
       workforce:H().copy("Is it true that most people quit their jobs because of a bad manager?"),
       technical:H().copy("Does code written with an AI assistant have more security vulnerabilities?")},"Your question")}
+    ${H().startLines({prior:"Where have you come across this question before (a class, work, the news, a friend), and what did you take from it?", stakes:true})}
     <ol>
       <li>${H().boodle()} and start a new chat. Before you ask, write down what you think the answer is. Then ask the question.</li>
       <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
@@ -156,11 +150,17 @@ window.MODULE = {
     ${H().ta("omitted","What did the first answer leave out?","",false)}
     ${H().ta("sources","Which sources did you check against?","",true)}
     ${H().ta("traced","Which claim did you trace to the original, and did the original say what the AI said?","",true)}
+    ${H().ta("sourceIntent","Who made that original source, and why did they make it?","For example: researchers testing a question, a company promoting a product, a survey for a news story.",true)}
     ${H().ta("verdict","Which claims held up, which didn't, and which couldn't you confirm?","",true)}
+    ${H().radio("diffLocus","Where the AI answer and the original didn't match, where did the difference come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They matched"],true)}
+    <p><strong>Flip one thing.</strong> Your verdict rests on details you may not have noticed: who was studied, when, where, how it was measured. Pick one and imagine it were different.</p>
+    ${H().tx("flipAssume","Which detail did you pick, and what if it were different?","For example: \"If the study had looked at part-time students instead of full-time ones…\"",true)}
+    ${H().radio("flipResult","Would your verdict still hold?",["Yes","Only partly","No","I'm not sure"],true)}
+    ${H().ta("flipWhy","Why?","",false)}
     ${H().radio("verdictConf","How confident are you in your verdict on the claim you traced?",["Very","Somewhat","Not sure","Not very"],true)}
     ${H().ta("verdictConfWhy","What makes you that confident, or not?","Confidence should match the evidence you found, not how sure the AI sounded.",false)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("What held up","verdict")}
     ${H().ta("aiAdded","What did AI add?","",true)}
     ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}

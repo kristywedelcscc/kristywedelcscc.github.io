@@ -27,7 +27,9 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m2-where-it-runs", skill: { name: "Ask what's behind the interface", why: "You trace where your words go and check what a tool says about itself against its own policy, instead of taking the explanation on trust." },
+  id: "m2-where-it-runs", finalKey: "decideWhy",
+  pairs: [ {id:"keepout", before:"kept", after:"keepOut", bw:"In the first lesson", aw:"In your record"} ],
+  example: `<p><em>"I'd only put a class document in after removing names and grades. The privacy policy says chats on free accounts may be used for training unless you turn it off, and I quoted the line. BoodleBox's description of the path was right in general but didn't know my account type, so I checked the setting myself. This holds for this tool on a free account; a college-licensed version may have a different agreement."</em></p><p>It quotes what was checked, separates what the AI knew from what it couldn't, and says where the decision stops.</p>`, skill: { name: "Ask what's behind the interface", why: "You trace where your words go and check what a tool says about itself against its own policy, instead of taking the explanation on trust." },
   title: "Module 2: Where AI Runs",
   intro: `<p>An AI tool is an app, on top of a model, running in someone else's computers. What you type travels, and it can be kept. In this module you learn what happens to your data, what "the cloud" actually is, and what it costs to build and run AI. Then you follow one prompt from your screen to the cloud and decide what you'll keep out of AI tools.</p>
   <p class="credit">Adapted from Lessons 4 and 5 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
@@ -115,6 +117,7 @@ window.MODULE = {
       k12:"Look at a free AI tool students might use at home.",
       workforce:"Look at a free AI tool coworkers might use without approval.",
       technical:"Look at an AI coding assistant, or the API behind a chatbot you use."},"Your tool")}
+    ${H().startLines({prior:"What do you already believe happens to what you type into this tool? Where did that belief come from?"})}
     ${H().ta("sketch","1. Without AI: sketch in words where your prompt goes after you press Enter, and where it could be kept.","For example: my phone → the app → the company's servers → …",true)}
     <ol start="2">
       <li>${H().boodle()}, start a new chat and ask (fill in your tool):${H().copy("Explain, step by step, what happens to a prompt I type into [tool] after I press Enter: where it goes, where it's stored, who could see it, and whether it's used for training.")}</li>
@@ -131,7 +134,7 @@ window.MODULE = {
     ${H().radio("decideDoc","Would you put a class or work document into this tool?",["Yes","Only with changes","No"],true)}
     ${H().ta("decideWhy","Why, and what changes would you make first?","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("Your sketch before AI","sketch")}
     ${H().ta("keepOut","What will you keep out of AI tools from now on, and why?","",true)}
     ${H().ta("aiAdded","What did AI add to your understanding?","",true)}

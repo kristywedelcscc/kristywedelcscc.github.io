@@ -35,7 +35,9 @@ const T = {
 };
 const t = () => T[H().cohort()] || T.student;
 window.MODULE = {
-  id: "m3-defining-problem", skill: { name: "Question the question", why: "You make sure you're solving the right problem before you ask for an answer. A polished answer to the wrong question is still wrong." },
+  id: "m3-defining-problem", assumeKey: "assume", finalKey: "finalPrompt",
+  pairs: [ {id:"goal", before:"goal", after:"finalPrompt", bw:"Your goal line", aw:"Your revised prompt"} ],
+  example: `<p><em>"My first prompt asked for 'tips on scheduling.' Writing the goal lines showed I really needed to decide which two meetings to cut. The AI suggested the real problem was too many recurring meetings, and I agreed, because that's what my calendar showed. My revised prompt names the role, the task and the format I need. It works when I have the calendar facts; without them, the AI just guesses."</em></p><p>It shows the question moving, says why the writer agreed with the AI's reframing, and says when the prompt stops working.</p>`, skill: { name: "Question the question", why: "You make sure you're solving the right problem before you ask for an answer. A polished answer to the wrong question is still wrong." },
   title: "Module 3: Defining the Problem",
   intro: `<p>A well-written prompt for the wrong question still gets the wrong answer. In this module you learn to write three goal lines before you ask, then shape the prompt with a framework (RTF or CO-STAR). Then you try the same task twice, once like a search and once with your own thinking, and see what changes.</p>
   <p class="credit">Adapted from Lesson 9 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
@@ -99,6 +101,7 @@ window.MODULE = {
 
   { title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
     <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>
+    ${H().startLines({prior:"What do you already know about this kind of task, and how would you usually go about it?", noAssume:true})}
     <ol>
       <li>${H().boodle()} and start a new chat. First, ask the way you'd type into a search bar:${H().copy(t().search)}</li>
     </ol>
@@ -118,7 +121,7 @@ window.MODULE = {
     </ol>
     ${H().ta("finalPrompt","Your revised prompt","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <div class="recall"><b>Your first, search-style prompt</b>${H().esc(t().search)}</div>
     ${H().recall("Your revised prompt","finalPrompt")}
     ${H().ta("questionChanged","How did your question change from start to finish?","",true)}

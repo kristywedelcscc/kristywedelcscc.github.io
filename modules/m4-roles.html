@@ -27,7 +27,9 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m4-roles", skill: { name: "Decide what stays yours", why: "You choose a role for AI that keeps the hard thinking with you, and you weigh who a use affects, not just whether it's allowed." },
+  id: "m4-roles", finalKey: "learned",
+  pairs: [ {id:"rule", before:"myRule", after:"learned", bw:"In the first lesson", aw:"After practice"} ],
+  example: `<p><em>"I used the Socratic Tutor on opportunity cost. I had to answer four questions before it gave me anything, and on the third I realized I'd been mixing up cost and price. It oversimplified one example, so I checked my textbook. My course allows AI for study help but not for graded work, so this stays on the study side. It wouldn't work for a topic I know nothing about, because I couldn't tell when it was wrong."</em></p><p>It says what the learner did, where the learning happened, what they checked, the rule they followed and where the approach stops.</p>`, skill: { name: "Decide what stays yours", why: "You choose a role for AI that keeps the hard thinking with you, and you weigh who a use affects, not just whether it's allowed." },
   title: "Module 4: Roles for AI, and the Rules Around Them",
   intro: `<p>In this module you decide what role AI plays in your work: tutor, explainer, critic or organizer. You'll also learn how to check the rules first and how to judge whether a use is fair to the people it affects.</p>
   <p class="credit">The ethics and learning-prompt sections are adapted from Lessons 4 and 6 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), written by Mary Reiter.</p>`,
@@ -115,6 +117,7 @@ window.MODULE = {
       k12:"Try the Socratic Tutor on a new standard or curriculum topic. Use no student data.",
       workforce:"Try the Devil's Advocate on a recommendation before you present it. Use made-up figures.",
       technical:"Try the Devil's Advocate on a design: \"What breaks at scale?\" Leave out real code and keys."},"Suggested for your group")}
+    ${H().startLines({prior:"Pick your topic now. What do you already know or think about it?"})}
     <ol>
       <li>${H().boodle()} and start a new chat.</li>
       <li>Paste one prompt and fill in a real topic. Use made-up details only.</li>
@@ -124,7 +127,7 @@ window.MODULE = {
     ${H().ta("learned","In one sentence, what do you understand now that you didn't before?","",true)}
     ${H().ta("aiWrong","In one sentence, what did the AI get wrong, oversimplify or leave out?","If it got nothing wrong, say what you checked to be sure.",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>A reasoning record shows what you did and what the AI did. It's what you'd show an instructor, manager or reviewer who asks how the work was made.</p>
     ${H().recall("You learned","learned")}
     ${H().ta("aiAdded","What did AI add?","",true)}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="module.css">
+<title>SPARK check-in</title>
+</head>
+<body>
+<a class="skip-link" href="#step">Skip to lesson content</a>
+<header class="site-header"><div class="wrap">
+  <div><span class="eyebrow">SPARK · Check-in · <a class="header-link" href="./">All modules</a></span><h1>Check-in: one more case</h1></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+</div></header>
+<nav class="course-nav" aria-label="Module outline">
+  <p class="course-nav-label">Module outline · select a lesson</p>
+  <div class="course-nav-list" id="course-nav-list"></div>
+</nav>
+<main class="wrap">
+  <section class="card" id="step" aria-live="polite"></section>
+  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+</main>
+<script>
+(function(){
+const H = () => window.H;
+/* Four-week check-in (also used at 3 and 6 months with ?round=3m or ?round=6m). Same engine and SPARK code. */
+const round = (new URLSearchParams(location.search).get("round")||"4w").replace(/[^a-z0-9]/gi,"").slice(0,8) || "4w";
+const Q = {
+  student:"Does listening to music while studying help you learn?",
+  faculty:"Do students learn more by rereading their notes or by testing themselves?",
+  k12:"Does more homework in elementary school raise students' achievement?",
+  workforce:"Does a four-day work week keep productivity the same?",
+  technical:"Does pair programming produce fewer defects than programming alone?"
+};
+const q = () => Q[H().cohort()] || Q.student;
+window.MODULE = {
+  id: "checkin", finalKey: "decision",
+  how: "One short case (about 15 min), then a few questions about what you've used since (about 5 min).",
+  pairs: [ {id:"answer", before:"myAnswer", after:"decision", bw:"Your answer before AI", aw:"Your decision"},
+           {id:"confidence", before:"conf1", after:"conf2", kind:"conf", bw:"Before AI", aw:"At the end", bq:"How confident are you?", aq:"How confident are you?"} ],
+  skill: { name: "Run the process again, on your own", why: "No new lessons. You work one fresh question the way the course practiced: your own answer first, then AI, then a check, then a decision you can explain." },
+  title: "SPARK check-in",
+  intro: `<p>It's been a while since you finished SPARK. This check-in has no new lessons. You'll work through one fresh question and tell us which habits, if any, you've used since. Use the same SPARK code as before, so your answers connect.</p>`,
+  labels: {
+    myAnswer: "My own answer, before AI",
+    conf1: "Confidence before",
+    claimChecked: "The claim I checked, and what I found",
+    decision: "My decision, and why",
+    conf2: "Confidence after",
+    habitMost: "The habit I've used most since",
+    habitUse: "Where I used it",
+    habitNot: "What got in the way"
+  },
+  score: (row,a) => { row.round = round; },
+  steps: [
+  { title: "One fresh question", label: "Practice in BoodleBox · about 15 min", obj: ["Think first, then compare models", "Check AI output against real sources"], body: () => `
+    <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
+    ${H().startLines({prior:"What have you heard or read about this before, and where?", stakes:true})}
+    ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","",true)}
+    ${H().radio("conf1","How confident are you in your answer?",H().CONF,true)}
+    <ol start="2">
+      <li>${H().boodle()}, start a new chat and ask the question:${H().copy(q())}</li>
+      <li>Pick the one claim in the answer that matters most, and check it against a real source.</li>
+    </ol>
+    ${H().ta("claimChecked","Which claim did you check, where, and what did you find?","",true)}
+    ${H().ta("decision","What's your answer now, and why?","",true)}
+    ${H().radio("conf2","How confident are you now?",H().CONF,true)}`},
+  { title: "Record your reasoning", label: "Record · about 5 min", obj: ["Record your reasoning"], body: () => `
+    ${H().debrief({noPartner:true, noSkill:true})}`},
+  { title: "Since you finished", label: "Record · about 3 min", obj: ["Use the habits on your own"], body: () => `
+    ${H().radio("habitMost","Since you finished SPARK, which habit have you used most?",["Working it out first","Questioning what AI gives back","Checking what matters","Explaining my decision","None yet"],true)}
+    ${H().ta("habitUse","Where did you use it? Describe one time, on what task.","If none yet, say what you've been using AI for, if anything.",true)}
+    ${H().ta("habitNot","What, if anything, got in the way of using these habits?","",false)}`}
+  ]
+};
+})();
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

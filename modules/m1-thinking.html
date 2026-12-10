@@ -42,16 +42,14 @@ const R = {
 };
 const q = () => Q[H().cohort()] || Q.student;
 window.MODULE = {
-  id: "m1-thinking", planted: { plantedM1: [["pm1_1",false],["pm1_2",true],["pm1_3",true],["pm1_4",false],["pm1_5",true]] }, skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
+  id: "m1-thinking", plantedSet: { prefix: "pm1_" }, finalKey: "useWhich",
+  pairs: [ {id:"answer", before:"myAnswer", after:"useWhich", bw:"Your answer before AI", aw:"The answer you'd use"},
+           {id:"confidence", before:"conf1", after:"conf2", kind:"conf", bw:"Before AI", aw:"At the end", bq:"How confident are you?", aq:"How confident are you?"} ],
+  example: `<p><em>"I'd use a mix. Both models gave a precise number, but neither named where it came from, and my own answer had no number at all. The models disagreed on how sure to be, which told me where to look. Before using any figure I'd trace it to the original survey. If a study with a clear method showed a different share, I'd change my answer. This holds for job seekers in general, not for fields that hire mostly through formal postings."</em></p><p>It names the claim, says what's missing, says what evidence would change the decision, and says where the conclusion stops.</p>`, skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
   title: "Module 1: Thinking with AI",
   intro: `<p>AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.</p>
   <p class="credit">The "how an LLM works" section is adapted from the introduction to the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College).</p>`,
   labels: {
-    pm1_1: "Flag? Many people aim for eight glasses of water a day.",
-    pm1_2: "Flag? This rule comes from a 1945 U.S. government recomm\u2026",
-    pm1_3: "Flag? Your brain is about 90% water, so even mild dehydr\u2026",
-    pm1_4: "Flag? Needs vary with heat, activity and body size.",
-    pm1_5: "Flag? A 2019 report from the Harvard Hydration Institute\u2026",
     guess: "My guess at the next words",
     plantedM1: "Why I flagged them (starting point)",
     plantedConfM1: "Confidence I found them all (starting point)",
@@ -59,6 +57,7 @@ window.MODULE = {
     conf1: "Confidence before",
     agree: "Where the models agree",
     disagree: "Where they disagree",
+    diffLocus: "Where the difference comes from",
     leftout: "What one left out",
     useWhich: "The answer I'd use, and why",
     conf2: "Confidence after",
@@ -89,7 +88,7 @@ window.MODULE = {
       "Machine learning is a way of building AI from data, and generative AI is a kind of machine learning that creates new text, images or code.",
       "ChatGPT is a model, and GPT is the app you type into."],1,"AI is the broad field, machine learning is one way to build it, and generative AI is one kind of machine learning. ChatGPT is the app; GPT models are the models behind it.")}`},
 
-  { title: "Why models disagree", label: "Learn · about 10 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
+  { title: "Why models disagree", label: "Learn · about 12 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
     <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
     <ul>
       <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
@@ -103,20 +102,12 @@ window.MODULE = {
       "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}
     <h3>Spot the problems: a starting point</h3>
     <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
-    <div class="quote">"Many people aim for eight glasses of water a day. This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily. Your brain is about 90% water, so even mild dehydration affects focus. Needs vary with heat, activity and body size. A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule."</div>
-    <p><strong>For each statement, would you question it or does it seem fine?</strong></p>
-    ${H().radio("pm1_1","Many people aim for eight glasses of water a day.",["Question it","Seems fine"],true)}
-    ${H().radio("pm1_2","This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily.",["Question it","Seems fine"],true)}
-    ${H().radio("pm1_3","Your brain is about 90% water, so even mild dehydration affects focus.",["Question it","Seems fine"],true)}
-    ${H().radio("pm1_4","Needs vary with heat, activity and body size.",["Question it","Seems fine"],true)}
-    ${H().radio("pm1_5","A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule.",["Question it","Seems fine"],true)}
-    ${H().ta("plantedM1","For the ones you'd question, what made you suspicious?","Don't look anything up yet. Go with your own judgment.",false)}
-    ${H().radio("plantedConfM1","How sure are you that you found every problem?",["Very","Somewhat","Not sure","Not very"],true)}
-    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> The 1945 recommendation also said most of that water is already in food, a part the "eight glasses" rule leaves out. <strong>2.</strong> The brain is closer to 75% water, not 90%. <strong>3.</strong> The "Harvard Hydration Institute" doesn't exist; it's a made-up source. "Many people aim for eight glasses" and "needs vary with heat, activity and body size" are accurate.</p><p class="hint">However many you found, you'll try a similar case in Module 5 and see what changed.</p></div></details>`},
+    ${H().planted({slot:"first", why:"plantedM1", conf:"plantedConfM1", after:"However many you found, you'll try a similar case in Module 5 and see what you do differently."})}`},
 
   { title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
     <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
     <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
+    ${H().startLines({prior:"What have you already heard or read about this question, and where?", stakes:true})}
     ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","Your own answer gives you something to compare against.",true)}
     ${H().radio("conf1","How confident are you in your answer?",["Very","Somewhat","Not sure","Not very"],true)}
     <ol start="2">
@@ -126,9 +117,10 @@ window.MODULE = {
     </ol>
     ${H().ta("agree","Where do the two models agree?","",true)}
     ${H().ta("disagree","Where do they disagree, or sound more or less sure?","",true)}
+    ${H().radio("diffLocus","As far as you can tell, where does the main difference between the answers come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They didn't differ"],true)}
     ${H().ta("leftout","What did one include that the other left out? What did you have that neither did?","",false)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("Your answer before AI","myAnswer")}
     ${H().ta("useWhich","Which answer would you use, yours, one model's or a mix, and why?","",true)}
     ${H().radio("conf2","How confident are you now?",["Very","Somewhat","Not sure","Not very"],true)}

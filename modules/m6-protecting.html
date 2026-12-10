@@ -27,7 +27,9 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m6-protecting", skill: { name: "Slow down under pressure", why: "You notice urgency, pressure and too-good-to-be-true offers, and you verify through a channel you already trust before you act." },
+  id: "m6-protecting", finalKey: "aiMissed",
+  pairs: [ {id:"flags", before:"redFlags", after:"aiMissed", bw:"Red flags you spotted before AI", aw:"After comparing with AI"} ],
+  example: `<p><em>"I spotted the urgency and the login link on my own. The AI added that the sender's address didn't match the college's domain, which I'd missed. It also called the greeting a red flag, which I don't agree with, since real offices use it too. My rule: I never use a link in the message; I go to the site myself. That wouldn't stop a scam that comes by phone, so for calls I hang up and call back on a number I already have."</em></p><p>It separates what the learner caught from what AI added, rejects one AI claim with a reason, and names the case the rule doesn't cover.</p>`, skill: { name: "Slow down under pressure", why: "You notice urgency, pressure and too-good-to-be-true offers, and you verify through a channel you already trust before you act." },
   title: "Module 6: Protecting Yourself and Others",
   intro: `<p>AI makes scams more convincing, and anything you type into an AI tool may not stay private. In this module you learn to spot AI-powered scams, lock down your accounts and AI tools, protect other people's information, and know when to reach a person instead of a chatbot.</p>
   <p class="credit">Adapted from Lesson 5 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
@@ -125,6 +127,7 @@ window.MODULE = {
       k12:"Scenario: a message that seems to come from a parent asking for another student's contact details.",
       workforce:"Scenario: a voicemail transcript from a \"CFO\" asking for an urgent wire transfer before end of day.",
       technical:"Scenario: an email from a \"package maintainer\" asking you to rotate an API key through their link."},"Scenario for your group")}
+    ${H().startLines({prior:"Have you, or someone you know, received a message like this? What gave it away, or didn't?", stakes:true})}
     <ol>
       <li>Before you use AI, write down the red flags you see on your own (below).</li>
       <li>${H().boodle()}, start a new chat, and ask:${H().copy("Write a realistic but fictional scam message for this scenario: [your scenario]. Use made-up names. Then, separately, list every red flag in it using the four Ps: Pretend, Problem or prize, Pressure, Pay.")}</li>
@@ -134,7 +137,7 @@ window.MODULE = {
     ${H().ta("redFlags","Red flags you spotted before using AI","",true)}
     ${H().ta("aiMissed","What did the AI catch that you missed, and what did it miss or get wrong?","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("Your verification rule","verifyStep")}
     ${H().ta("aiAdded","What did AI add?","",true)}
     ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}

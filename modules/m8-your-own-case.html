@@ -26,12 +26,42 @@
 <script>
 (function(){
 const H = () => window.H;
+/* Revisit a decision: the Module 5 questions, and new information that either undermines the reasons behind
+   a conclusion or only sounds like it does. armChange picks the version; armReopen decides whether the
+   learner sees their own Module 5 record first. Every snippet is framed as "imagine", not as a real finding. */
+const RQ = {
+  student:"What percentage of college students change their major?",
+  faculty:"Do students learn more in lectures that feel more engaging and clear to them?",
+  k12:"Do growth mindset lessons raise students' grades?",
+  workforce:"Is it true that most people quit their jobs because of a bad manager?",
+  technical:"Does code written with an AI assistant have more security vulnerabilities?"
+};
+const NEWINFO = {
+  student:{ undermines:"Imagine the national data most often cited on this question is corrected. The agency explains it had counted some students twice, and the corrected share of students who change majors is very different from the number you saw.",
+            irrelevant:"Imagine a popular college advice site posts a new article on this question. It quotes the same national figure you already checked and adds one student's story about switching majors twice." },
+  faculty:{ undermines:"Imagine a large new study, run at many colleges and repeated twice, finds that the lectures students rated most engaging and clear also produced the highest scores on later tests, even after accounting for students' earlier grades.",
+            irrelevant:"Imagine a faculty survey finds that most instructors believe students learn more from engaging lectures, and a teaching blog shares the result widely." },
+  k12:{ undermines:"Imagine an independent team reanalyzes the largest study you found on growth mindset lessons and finds a coding error. Once it's fixed, the effect on grades is very different from what was first reported.",
+        irrelevant:"Imagine a well-known education company launches a new growth mindset program, and its website says teachers love it." },
+  workforce:{ undermines:"Imagine you learn that the survey behind the most-quoted number on this question asked people why they might leave, not why they actually left. A new study of people who really quit finds a different top reason.",
+              irrelevant:"Imagine a business podcast host says on air that \"everyone knows people quit bad bosses,\" and the episode gets shared widely at your workplace." },
+  technical:{ undermines:"Imagine the main study you found on AI-written code and security is updated. The researchers discovered their test set reused code the AI had seen in training, and the corrected results differ a lot from the ones you read.",
+              irrelevant:"Imagine an AI coding tool company announces that its newest assistant is \"built with security in mind\" and shares quotes from happy customers." }
+};
 window.MODULE = {
-  id: "m8-your-own-case", skill: { name: "Run the whole process on your own", why: "You use every habit together on a task that matters to you: work it out first, question what AI gives back, check what matters and explain your decision." },
+  id: "m8-your-own-case", assumeKey: "assume", finalKey: "decision",
+  pairs: [ {id:"first", before:"firstTry", after:"decision", bw:"Your first attempt, before AI", aw:"Your final decision"},
+           {id:"m1-mind", before:"m1-thinking:changeMind", after:"changeMind", bw:"In Module 1", aw:"Today", bq:"What would change your mind?", aq:"What would make you change your mind?"} ],
+  score: (row,a) => { row.revisitCohort = a.revisitCohort||""; if(a.reopenAction){ const revised = a.reopenAction!=="Keep my conclusion"; row.reopenCorrect = ((a.revisitVersion==="undermines")===revised) ? 1 : 0; } },
+  example: `<p><em>"I planned next term's study schedule. My first outline put every subject on the same days; the AI suggested spacing them out, and I kept that because my notes from Module 4 said spacing helps me remember. I rejected its idea of studying at 6 a.m., because I work late. I checked the advice on spacing against my textbook's chapter on memory. I'm fairly confident it will work for my courses this term; if my work hours change, I'll have to redo it."</em></p><p>It shows the first attempt, what AI added, what was kept and rejected with reasons, what was checked, and when the plan would need revisiting.</p>`, skill: { name: "Run the whole process on your own", why: "You use every habit together on a task that matters to you: work it out first, question what AI gives back, check what matters and explain your decision." },
   title: "Module 8: Your Own Case",
   intro: `<p>This is where you put the whole method to work on a real task of your own. You'll warm up with a little play, look at how AI is changing work, then plan and run your own case in BoodleBox and record it so someone else can follow your decisions.</p>
   <p class="credit">Adapted from Lessons 4 and 10 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
+    reconstruct: "Why I concluded what I did in Module 5",
+    stillHolds: "Do those reasons still hold?",
+    reopenAction: "What I'll do with my Module 5 conclusion",
+    reopenWhy: "Why",
     reframe: "How my goal or question changed",
     confFinal: "Confidence in my final work",
     confFinalWhy: "What my confidence is based on",
@@ -97,6 +127,24 @@ window.MODULE = {
       "AI mostly changes tasks within jobs, so judgment and checking matter more.",
       "Federal law already requires AI tools to be accurate."],1,"Estimates are about tasks and exposure, not whole jobs, and the U.S. has no single federal AI law.")}`},
 
+  { title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
+    const h=H(), a=h.A(), m5=h.readModule("m5-checking");
+    if(!a.revisitVersion){ const ar=h.arms(); a.revisitVersion=ar.armChange; a.revisitShown=ar.armReopen; a.m5Found=m5.verdict?"1":"0"; a.revisitCohort=m5.cohort||h.cohort()||"student"; }
+    const c=NEWINFO[a.revisitCohort]?a.revisitCohort:"student", show=a.revisitShown==="reopen";
+    const rec = !show ? "" : (m5.verdict
+      ? `<div class="recall"><b>Your Module 5 record, from this device</b><strong>What held up and what didn't:</strong> ${h.esc(m5.verdict)}${m5.changeMind?`<br><strong>What changed your mind:</strong> ${h.esc(m5.changeMind)}`:""}</div>`
+      : h.note("We couldn't find your Module 5 record on this device. In the first box below, summarize what you concluded, from memory."));
+    return `<p>Decisions don't stay finished. New information arrives, and part of the job is knowing when it should change your mind and when it shouldn't.</p>
+    <div class="cohort"><b>The question you researched in Module 5</b>${h.esc(RQ[c])}</div>
+    ${rec}
+    ${h.ta("reconstruct","Why did you conclude what you did in Module 5? Give your main reasons.",show&&m5.verdict?"Use your record above and your own memory.":"From memory is fine. If you didn't do Module 5, say what you'd expect the answer to be, and why.",true)}
+    <p><strong>New information, after you finished Module 5:</strong></p>
+    <div class="quote">${h.esc(NEWINFO[c][a.revisitVersion])}</div>
+    ${h.radio("stillHolds","With this new information, do your reasons still hold?",["Yes","Partly","No"],true)}
+    ${h.radio("reopenAction","What will you do with your Module 5 conclusion?",["Keep my conclusion","Revise it","Start over"],true)}
+    ${h.ta("reopenWhy","Why?","",false)}
+    <details><summary>What to look for (open after you've answered)</summary><div class="reveal"><p>Some new information undermines the <em>reasons</em> behind a conclusion: a corrected number, a flawed study, a source that measured something other than what it seemed to. Some only sounds relevant: an opinion, a company's claim, or a repeat of a source you already checked. Changing your mind for the second kind is as much a mistake as ignoring the first.</p><p class="hint">Keeping your reasons written down is what makes this possible. Without a record, you can only ask whether the conclusion still feels right.</p></div></details>`; } },
+
   { title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
     <p>Bring a real task, and use made-up or substitute data wherever real data would be private. Start it here, and finish it over the week if it's a bigger job.</p>
     ${H().cohortTable(["A good case"],{
@@ -106,6 +154,7 @@ window.MODULE = {
       workforce:["A real work task, with safe substitute data"],
       technical:["A small feature or script built with AI that you can fully explain"]})}
     ${H().ta("task","1. Describe your task.","",true)}
+    ${H().startLines({prior:"What do you already know about this task, and what have you tried before?", stakes:true, noAssume:true})}
     ${H().ta("goal","2. Goal line 1: my goal","",true)}
     ${H().ta("good","Goal line 2: what a good answer looks like","",true)}
     ${H().ta("assume","Goal line 3: what I'm assuming","",true)}
@@ -124,7 +173,7 @@ window.MODULE = {
       ${H().ta("agent","When would you trust this agent alone, when would you supervise it, and when wouldn't you use it?","",false)}
     </details>`},
 
-  { title: "Record your case", label: "Record · about 10 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your case", label: "Record · about 13 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>This is your case record. Someone reading it should be able to follow your decisions without asking you.</p>
     ${H().recall("Your task","task")}
     ${H().recall("Your first attempt, before AI","firstTry")}

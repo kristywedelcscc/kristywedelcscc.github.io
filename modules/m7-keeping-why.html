@@ -27,7 +27,9 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m7-keeping-why", skill: { name: "Justify a decision", why: "You rank, choose and explain your reasoning so that someone else can follow it, and you say what would change your mind." },
+  id: "m7-keeping-why", finalKey: "finalRank",
+  pairs: [ {id:"rank", before:"myRank", after:"finalRank", kind:"rank", bw:"Your ranking before AI", aw:"Your final ranking"} ],
+  example: `<p><em>"I kept cost as the top reason. The AI ranked academic preparation first, so I looked for evidence and found a national survey where students most often named cost and work hours. I moved family obligations up because the AI raised it and the survey backed it. I rejected 'lack of motivation' because nothing I found measured it. This ranking fits community college students; at a residential university the order may differ."</em></p><p>It says what was kept, what moved and why, what was rejected with a reason, and where the ranking stops applying.</p>`, skill: { name: "Justify a decision", why: "You rank, choose and explain your reasoning so that someone else can follow it, and you say what would change your mind." },
   title: "Module 7: Keeping the Why",
   intro: `<p>When you hand in, send or ship work, you're saying it meets the standard, even if AI helped. In this module you learn the Signed My Name rule and three habits that keep you in charge. Then you practice making a decision with AI and recording why you made it.</p>
   <p class="credit">Adapted from Lesson 7 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
@@ -91,6 +93,7 @@ window.MODULE = {
       k12:H().copy("What are the main reasons chronic absenteeism rose in U.S. schools after 2020?"),
       workforce:H().copy("What are the main reasons new hires leave within their first year?"),
       technical:H().copy("What are the main reasons software projects miss their deadlines?")},"Your question")}
+    ${H().startLines({prior:"What have you seen or experienced yourself that bears on this question?", stakes:true})}
     <ol>
       <li>Before you use AI, list the three to five reasons you think matter most, ranked from most to least important.</li>
       <li>${H().boodle()}, start a new chat and ask your question.</li>
@@ -101,7 +104,7 @@ window.MODULE = {
     ${H().ta("aiRank","The AI's ranking (top three is enough)","",true)}
     ${H().ta("finalRank","Your final ranking. What did you keep, change or reject, and why?","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 8 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>This is the full reasoning record that every SPARK module ends with. Someone reading it should be able to follow your decision without asking you.</p>
     ${H().recall("Your final ranking","finalRank")}
     ${H().ta("aiAdded","What did AI add?","",true)}
