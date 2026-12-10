@@ -300,7 +300,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .resetbtn.arm{background:var(--teal);border-color:var(--teal);color:var(--brand)}
 
 /* ===== Module pages ===== */
-.course-nav-list{grid-template-columns:minmax(120px,.8fr) minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1fr) minmax(120px,.9fr)}
+.course-nav-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+.course-phase-items{display:grid;grid-template-columns:1fr;align-content:start}
+.course-nav button{width:100%;height:82px;min-height:82px;justify-content:flex-start}
 #step>h2{font:600 clamp(2rem,3.4vw,2.6rem)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
 #step h3{font-family:Georgia,"Times New Roman",serif;font-weight:600}
 .quote{font-family:"Inter",Arial,Helvetica,sans-serif}
@@ -320,7 +322,11 @@ table.t tr.mine td{background:var(--action-soft)}
 .hub .meta{font-size:.8125rem;color:var(--muted);margin:0}
 .section-title{font:600 1.6rem/1.2 Georgia,"Times New Roman",serif;color:var(--brand);margin:30px 0 12px}
 main.single{display:block}
-@media (max-width:700px){ .course-nav-list{display:block} }
+@media (max-width:1000px){ .course-nav-list{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){
+  .course-nav-list{display:block}
+  .course-nav button{min-height:68px}
+}
 @media (max-width:860px){ main.wrap{grid-template-columns:minmax(0,1fr)} }
 
 /* ===== cscc.edu web style (Kristy, 2026-12-09): white page, teal header bar,
@@ -360,3 +366,253 @@ button.secondary{border-radius:6px}
 .hub a.card:hover{border-color:#007298;box-shadow:0 2px 10px rgba(0,62,82,.12)}
 .hub h3{font-weight:700;color:#007298}
 .section-title{font-weight:700;color:#646569;font-size:1.75rem}
+
+/* Match the compact CSCC learning workspace used by the Think First course. */
+body.module-workspace{
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 300px;
+  grid-template-rows:auto minmax(0,1fr);
+  min-height:100vh;
+  background:#fff;
+}
+body.module-workspace>.site-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  grid-column:1/-1;
+  padding:8px 16px;
+  background:#003e52;
+  border-bottom:4px solid #00a5b5;
+}
+body.module-workspace>.site-header:after{display:none}
+body.module-workspace>.site-header .wrap{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  max-width:none;
+}
+body.module-workspace .site-header .eyebrow{font-size:.68rem;letter-spacing:.08em}
+body.module-workspace .site-header h1{
+  margin:0;
+  font:700 1.2rem/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:0;
+  color:#fff;
+}
+body.module-workspace .hright{flex:0 1 auto;gap:12px}
+body.module-workspace .progress-wrap{
+  grid-template-columns:minmax(150px,220px);
+  gap:4px;
+  max-width:220px;
+}
+body.module-workspace .progress-label{grid-column:auto;text-align:left;font-size:.72rem;white-space:nowrap}
+body.module-workspace .progress{min-width:0;width:100%;height:7px}
+body.module-workspace .save-status{min-width:0;font-size:.72rem;white-space:nowrap}
+body.module-workspace .resetbtn{padding:5px 10px;font-size:.8rem}
+body.module-workspace>.course-nav{
+  grid-column:1;
+  grid-row:2;
+  position:sticky;
+  top:64px;
+  align-self:start;
+  max-height:calc(100vh - 64px);
+  overflow-y:auto;
+  margin:0;
+  padding:16px 10px;
+  border-right:1px solid #a9d6e3;
+  background:#f7f9fa;
+}
+body.module-workspace .course-nav-label{
+  margin:0 0 12px;
+  color:#627780;
+  font-size:.68rem;
+  font-weight:700;
+}
+body.module-workspace .course-nav-list{display:grid;grid-template-columns:1fr;gap:0;padding:0}
+body.module-workspace .course-phase{
+  margin:0 0 12px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body.module-workspace .course-phase.active{border:0;box-shadow:none}
+body.module-workspace .course-phase summary{
+  min-height:24px;
+  justify-content:flex-start;
+  gap:4px 8px;
+  color:#3b5963;
+  font-size:.67rem;
+}
+body.module-workspace .course-phase summary:after{margin-left:auto}
+body.module-workspace .course-phase-current{display:none}
+body.module-workspace .course-phase-count{font-size:.64rem}
+body.module-workspace .course-phase-items{display:grid;gap:2px;margin-top:4px}
+body.module-workspace .course-nav button{
+  width:100%;
+  height:82px;
+  min-height:82px;
+  padding:6px 8px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:#435963;
+  font-size:.76rem;
+}
+body.module-workspace .course-nav button:hover{border:0;background:#e5f1f3}
+body.module-workspace .course-nav button[aria-current="step"]{
+  background:#d9ecef;
+  color:#003e52;
+  box-shadow:inset 3px 0 #00a5b5;
+}
+body.module-workspace .course-nav button[aria-current="step"] .lesson-number{
+  background:transparent;
+  color:#008598;
+}
+body.module-workspace .lesson-number{
+  flex-basis:16px;
+  width:16px;
+  height:20px;
+  border-radius:0;
+  background:transparent;
+  color:#718a91;
+  font-size:.72rem;
+}
+body.module-workspace main.wrap:not(.single){
+  grid-column:2/-1;
+  grid-row:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:0;
+  align-items:stretch;
+  max-width:none;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+body.module-workspace #step{
+  min-width:0;
+  min-height:calc(100vh - 64px);
+  padding:22px clamp(20px,3vw,40px) 28px;
+  border:0;
+  border-radius:0;
+  background:#f4fbfd;
+  box-shadow:none;
+}
+body.module-workspace #step>h2{
+  margin-bottom:8px;
+  font:700 clamp(2rem,3.6vw,2.75rem)/1.12 Georgia,"Times New Roman",serif;
+  color:#007298;
+  letter-spacing:0;
+}
+body.module-workspace main.wrap:not(.single)>aside{
+  min-width:0;
+  padding:16px 14px;
+  border-left:1px solid #a9d6e3;
+  background:#f7f9fa;
+}
+body.module-workspace main.wrap:not(.single)>aside .card{
+  position:sticky;
+  top:80px;
+  max-height:calc(100vh - 96px);
+  overflow:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+body.module-workspace main.wrap:not(.single)>aside h2{
+  margin:0 0 8px;
+  color:#314e59;
+  font:700 .95rem/1.3 "Inter",Arial,sans-serif;
+}
+body.module-workspace .nav{
+  margin:30px calc(-1 * clamp(20px,3vw,40px)) -28px;
+  padding:12px clamp(20px,3vw,40px);
+  border-radius:0;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 -4px 12px rgba(0,62,82,.06);
+}
+body.module-workspace .module-nav-disclosure>summary{display:none}
+body:not(.module-workspace)>.site-header{
+  padding:8px 16px;
+  background:#003e52;
+  border-bottom:4px solid #00a5b5;
+}
+body:not(.module-workspace)>.site-header:after{display:none}
+body:not(.module-workspace)>.site-header .wrap{
+  display:flex;
+  align-items:center;
+  max-width:1100px;
+}
+body:not(.module-workspace) .site-header h1{
+  margin:0;
+  font:700 1.2rem/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:0;
+  color:#fff;
+}
+@media (max-width:1100px){
+  body.module-workspace{grid-template-columns:205px minmax(0,1fr) 270px}
+  body.module-workspace main.wrap:not(.single){grid-template-columns:minmax(0,1fr) 270px}
+}
+@media (max-width:900px){
+  body.module-workspace{grid-template-columns:210px minmax(0,1fr)}
+  body.module-workspace>.site-header{position:relative}
+  body.module-workspace>.course-nav{top:0;max-height:100vh}
+  body.module-workspace main.wrap:not(.single){grid-template-columns:minmax(0,1fr)}
+  body.module-workspace main.wrap:not(.single)>aside{
+    grid-column:1;
+    padding:12px 20px;
+    border-top:1px solid #a9d6e3;
+    border-left:0;
+  }
+  body.module-workspace main.wrap:not(.single)>aside .card{position:static;max-height:none}
+}
+@media (max-width:700px){
+  body.module-workspace{display:block;min-height:100vh}
+  body.module-workspace>.site-header{padding:8px 14px}
+  body.module-workspace>.site-header .wrap{gap:8px}
+  body.module-workspace .site-header .eyebrow{font-size:.62rem}
+  body.module-workspace .site-header h1{font-size:1.05rem}
+  body.module-workspace .hright{flex:1 1 100%;gap:8px}
+  body.module-workspace .progress-wrap{grid-template-columns:minmax(100px,1fr);max-width:none;flex:1}
+  body.module-workspace .progress-label{font-size:.65rem}
+  body.module-workspace .save-status{font-size:.65rem}
+  body.module-workspace>.course-nav{
+    position:static;
+    max-height:none;
+    padding:8px 14px;
+    border-right:0;
+    border-bottom:1px solid #a9d6e3;
+  }
+  body.module-workspace .module-nav-disclosure>summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:42px;
+    color:#45616a;
+    font:700 .72rem/1.3 "Inter",Arial,sans-serif;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  body.module-workspace .module-nav-disclosure>summary::-webkit-details-marker{display:none}
+  body.module-workspace .module-nav-disclosure>summary:after{content:"+"}
+  body.module-workspace .module-nav-disclosure[open]>summary:after{content:"−"}
+  body.module-workspace .course-nav-label{display:none}
+  body.module-workspace .course-nav-list{display:block}
+  body.module-workspace .course-phase{margin:0 0 6px;padding:0 8px}
+  body.module-workspace .course-phase summary{min-height:40px}
+  body.module-workspace .course-phase-items{grid-template-columns:1fr 1fr;gap:2px 8px;padding-bottom:8px}
+  body.module-workspace .course-nav button{height:82px;min-height:82px;padding:5px 6px;font-size:.7rem}
+  body.module-workspace main.wrap:not(.single){display:grid;grid-template-columns:minmax(0,1fr);padding:0}
+  body.module-workspace #step{min-height:0;padding:18px 16px 24px}
+  body.module-workspace #step>h2{font-size:1.6rem}
+  body.module-workspace main.wrap:not(.single)>aside{padding:12px 16px}
+  body.module-workspace .nav{margin:24px -16px -24px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  body.module-workspace .nav button{min-width:0;flex:1}
+}
+
+/* Run the left sidebar's background the full page height (the sidebar itself is sticky and stops at the viewport). */
+@media (min-width:1101px){ body.module-workspace{background:linear-gradient(to right,#f7f9fa 0 229px,#a9d6e3 229px 230px,#fff 230px)} body.module-workspace>.course-nav{border-right:0} }
+@media (min-width:901px) and (max-width:1100px){ body.module-workspace{background:linear-gradient(to right,#f7f9fa 0 204px,#a9d6e3 204px 205px,#fff 205px)} body.module-workspace>.course-nav{border-right:0} }

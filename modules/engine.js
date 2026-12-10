@@ -14,6 +14,7 @@ const COHORTS = {
   workforce:{name:"Workforce"}, technical:{name:"Technical"}
 };
 const M = window.MODULE;
+document.body.classList.add("module-workspace");
 const KEY = "spark-"+M.id+"-v1";
 let storageAvailable = true;
 let S = load();
@@ -108,6 +109,22 @@ function renderOutline(){
   el.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>goTo(Number(b.dataset.step))));
   syncPhases();
 }
+function setupNavDisclosure(){
+  const nav=document.querySelector(".course-nav"), list=document.getElementById("course-nav-list");
+  if(!nav||!list) return;
+  const disclosure=document.createElement("details");
+  disclosure.className="module-nav-disclosure";
+  const summary=document.createElement("summary");
+  summary.textContent="Module content";
+  disclosure.append(summary);
+  const label=nav.querySelector(".course-nav-label");
+  if(label) disclosure.append(label);
+  disclosure.append(list);
+  nav.replaceChildren(disclosure);
+  const sync=()=>{ disclosure.open=window.matchMedia("(min-width: 701px)").matches; };
+  sync();
+  window.addEventListener("resize",sync);
+}
 function syncPhases(){ const desk=window.matchMedia("(min-width: 701px)").matches; document.querySelectorAll(".course-phase").forEach(p=>{ p.open=desk; }); }
 window.addEventListener("resize",syncPhases);
 
@@ -194,6 +211,7 @@ document.getElementById("reset").onclick=function(){
 };
 const bk=document.getElementById("backup-download"); if(bk) bk.onclick=download;
 if(S.step>0 && !cohort()) S.step=0;
+setupNavDisclosure();
 save();
 render();
 })();
