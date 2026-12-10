@@ -35,11 +35,12 @@ const T = {
 };
 const t = () => T[H().cohort()] || T.student;
 window.MODULE = {
-  id: "m3-defining-problem",
+  id: "m3-defining-problem", skill: { name: "Question the question", why: "You make sure you're solving the right problem before you ask for an answer. A polished answer to the wrong question is still wrong." },
   title: "Module 3: Defining the Problem",
   intro: `<p>A well-written prompt for the wrong question still gets the wrong answer. In this module you learn to write three goal lines before you ask, then shape the prompt with a framework (RTF or CO-STAR). Then you try the same task twice, once like a search and once with your own thinking, and see what changes.</p>
   <p class="credit">Adapted from Lesson 9 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
+    wrongQ: "The question the manager should have asked",
     knowSubject: "Where my subject knowledge helps me ask",
     rtf: "My RTF prompt",
     searchResult: "What the search-style prompt gave me",
@@ -56,7 +57,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Goal lines come first", label: "Learn · about 6 min", obj: ["Define the problem before you ask"], body: () => `
+  { title: "Goal lines come first", label: "Learn · about 10 min", obj: ["Define the problem before you ask", "Catch the wrong question"], body: () => `
     <p>Most weak AI answers come from weak questions. Before you open AI, write three short lines:</p>
     <ol>
       <li><strong>My goal:</strong> what you're actually trying to get done, and why.</li>
@@ -68,7 +69,16 @@ window.MODULE = {
     ${H().ta("knowSubject","Name one thing you know about your field or studies that would help you ask a better question than a stranger could.","",false)}
     ${H().kc("kcPrompts","Which prompt will probably get the more useful answer?",[
       "\"Give me study tips.\"",
-      "\"I have a biology exam Friday on cell respiration. I keep mixing up the stages. Quiz me one question at a time and tell me what I got wrong.\""],1,"The second says the goal, what a good answer looks like (one question at a time, with feedback) and where the real problem is.")}`},
+      "\"I have a biology exam Friday on cell respiration. I keep mixing up the stages. Quiz me one question at a time and tell me what I got wrong.\""],1,"The second says the goal, what a good answer looks like (one question at a time, with feedback) and where the real problem is.")}
+    <h3>The right answer to the wrong question</h3>
+    <p>Half of a team turned in their timesheets late last month. Several people mentioned that the new timesheet system kept logging them out before they could submit. Their manager asks AI:</p>
+    <div class="quote">"Write a firm but friendly email reminding staff that timesheets are due every Friday by 5 p.m."</div>
+    <p>The AI writes a clear, polite, well-organized reminder with the deadline in bold.</p>
+    ${H().kc("kcWrongQ","What's the biggest problem with this answer?",[
+      "The tone is too firm for a team email.",
+      "It's a good answer to the wrong question. The likely problem is the system, not the reminder.",
+      "It should have used a framework like RTF."],1,"The email is accurate and well written, and it still won't fix late timesheets if people are being logged out. Your goal line and your assumption line are where you catch this.")}
+    ${H().ta("wrongQ","What question should the manager have asked first?","",false)}`},
 
   { title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", obj: ["Write a structured prompt"], body: () => `
     <p>Once you know your goal, a framework helps you say it clearly.</p>
@@ -115,7 +125,7 @@ window.MODULE = {
     ${H().ta("nextTime","Which prompt would you use next time, and why?","",true)}
     ${H().ta("iContributed","What did your own thinking add that the AI couldn't?","",true)}
     ${H().ta("checked","Before using the final answer, what would you still check, and against what (the assignment, rubric, ticket or request)?","",true)}
-    ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own.\"",true)}`}
+    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own.\"",true)}`}
   ]
 };
 })();

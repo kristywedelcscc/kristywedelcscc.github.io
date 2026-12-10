@@ -27,11 +27,14 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m8-your-own-case",
+  id: "m8-your-own-case", skill: { name: "Run the whole process on your own", why: "You use every habit together on a task that matters to you: work it out first, question what AI gives back, check what matters and explain your decision." },
   title: "Module 8: Your Own Case",
   intro: `<p>This is where you put the whole method to work on a real task of your own. You'll warm up with a little play, look at how AI is changing work, then plan and run your own case in BoodleBox and record it so someone else can follow your decisions.</p>
   <p class="credit">Adapted from Lessons 4 and 10 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
+    reframe: "How my goal or question changed",
+    confFinal: "Confidence in my final work",
+    confFinalWhy: "What my confidence is based on",
     playTried: "The warm-up I tried",
     playShowed: "What play showed me about AI",
     myTasks: "Tasks in my work or studies AI could change",
@@ -130,7 +133,10 @@ window.MODULE = {
     ${H().ta("rejected","What did you reject, and why?","",true)}
     ${H().ta("changeMind","What would make you change your mind?","",true)}
     ${H().ta("present","Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently.","Three sentences is enough.",true)}
-    ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+    ${H().ta("reframe","Did your goal or your question change along the way? What changed it?","If it didn't change, say what you checked to be sure it was the right question.",true)}
+    ${H().radio("confFinal","How confident are you in your final work?",["Very","Somewhat","Not sure","Not very"],true)}
+    ${H().ta("confFinalWhy","What is that confidence based on?","Point to what you checked, not how sure the AI sounded.",false)}
+    ${H().debrief()} ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
   ]
 };
 })();

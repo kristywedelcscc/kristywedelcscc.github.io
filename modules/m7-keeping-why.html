@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m7-keeping-why",
+  id: "m7-keeping-why", skill: { name: "Justify a decision", why: "You rank, choose and explain your reasoning so that someone else can follow it, and you say what would change your mind." },
   title: "Module 7: Keeping the Why",
   intro: `<p>When you hand in, send or ship work, you're saying it meets the standard, even if AI helped. In this module you learn the Signed My Name rule and three habits that keep you in charge. Then you practice making a decision with AI and recording why you made it.</p>
   <p class="credit">Adapted from Lesson 7 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
@@ -109,7 +109,7 @@ window.MODULE = {
     ${H().ta("checked","What did you check, and how?","",true)}
     ${H().ta("rejected","What did you reject, and why?","",true)}
     ${H().ta("changeMind","What would make you change your mind?","",true)}
-    ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+    ${H().debrief()} ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
   ]
 };
 })();

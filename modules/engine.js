@@ -14,6 +14,7 @@ const COHORTS = {
   workforce:{name:"Workforce"}, technical:{name:"Technical"}
 };
 const M = window.MODULE;
+M.labels = Object.assign({}, M.labels, {skillUse:"Where I used this module's thinking", debrief:"What I learned comparing with someone else"});
 document.body.classList.add("module-workspace");
 const KEY = "spark-"+M.id+"-v1";
 let storageAvailable = true;
@@ -47,16 +48,19 @@ const H = window.H = {
   kc(key,q,opts,correct,why){ const v=A()[key]; const i=opts.indexOf(v); const ok=i===correct;
     const fb = i<0 ? "" : (ok ? "Correct. "+why : "Not quite. "+why);
     return `<section class="quick-check" data-kc-key="${key}" aria-labelledby="${key}-title"><h3 id="${key}-title" tabindex="-1">Quick check</h3><p>${esc(q)}</p><fieldset class="choice-fieldset"><legend class="q field-legend">Choose one answer</legend><div class="choices" style="flex-direction:column">${opts.map((o,j)=>`<label><input type="radio" name="${key}" data-k="${key}" data-kc="${j===correct?"1":"0"}" value="${esc(o)}" ${v===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset><p class="hint">This is practice, not a graded test. Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${i<0?"":(ok?"correct":"retry")}" id="${key}-feedback" role="status" aria-live="polite" data-why="${esc(why)}">${esc(fb)}</p></section>`; },
+  debrief(){ return (M.skill?`<div class="skill-box skill-box-small"><p class="skill-kicker">The thinking you practiced</p><p class="skill-name">${esc(M.skill.name)}</p></div>`:"") + H.ta("skillUse","Point to one moment in this module where you did this kind of thinking. What did you notice or decide?","",true) + H.ta("debrief","Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why?","If you're working alone, skip this or come back after you've compared.",false); },
   boodle(){ return CONFIG.BOODLEBOX_LINK ? `<a href="${esc(CONFIG.BOODLEBOX_LINK)}" target="_blank" rel="noopener">Open BoodleBox</a>` : "Open your college's BoodleBox"; }
 };
 
 /* ---------- standard pages ---------- */
 const WELCOME = { title:"Welcome", label:"Before you start", phase:"Get started", body:()=>`
   ${M.intro}
+  ${M.skill?`<div class="skill-box"><p class="skill-kicker">The thinking you practice</p><p class="skill-name">${esc(M.skill.name)}</p><p>${M.skill.why}</p></div>`:""}
+  <p>AI is what you practice on. Your thinking is what you build. Every module asks you to work it out yourself first, then question what AI gives back, check what matters, and explain your decision.</p>
   <p><strong>How this module works:</strong> Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min). Your answers save in this browser as you go.</p>
   ${H.note("Use made-up information only. Don't enter anything personal, no student, client or customer information, and no passwords or keys, in BoodleBox or on this page.")}
   ${H.tx("name","Your name","",true)}
-  <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Examples and activities adjust to your group.</span></legend>
+  <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Examples and activities adjust to your group. Community learners: pick Student or Workforce, whichever examples fit your life better.</span></legend>
   <div class="choices groups" data-reqradio="cohort">${Object.entries(COHORTS).map(([k,g])=>`<label><span><input type="radio" name="cohort" data-k="cohort" value="${k}" ${cohort()===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>`};
 const FEEDBACK = { title:"How the module worked", label:"Last page · about 3 min", phase:"Wrap up", body:()=>`
   <p>Thank you for testing this module. Honest answers help most.</p>
@@ -89,7 +93,7 @@ function navLabel(i){
 
 function reviewKey(i){ return "review_"+String(i).padStart(2,"0")+"_"+STEPS[i].title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
 function reviewBox(i){ const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
-function chips(st){ const a=st.obj||[]; if(!a.length) return ""; return `<div class="chips" aria-label="SPARK objectives"><span class="chipslabel">SPARK objectives:</span>${a.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`; }
+function chips(st){ const a=st.obj||[]; if(!a.length && !M.skill) return ""; return `<div class="chips" aria-label="SPARK objectives"><span class="chipslabel">SPARK objectives:</span>${M.skill?`<span class="chip chip-skill">Thinking: ${esc(M.skill.name)}</span>`:""}${a.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`; }
 
 function notesPanel(){
   const a=A(), skip=new Set(["name","cohort"]);

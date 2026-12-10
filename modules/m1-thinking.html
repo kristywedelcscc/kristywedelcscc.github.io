@@ -42,12 +42,14 @@ const R = {
 };
 const q = () => Q[H().cohort()] || Q.student;
 window.MODULE = {
-  id: "m1-thinking",
+  id: "m1-thinking", skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
   title: "Module 1: Thinking with AI",
   intro: `<p>AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.</p>
   <p class="credit">The "how an LLM works" section is adapted from the introduction to the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College).</p>`,
   labels: {
     guess: "My guess at the next words",
+    plantedM1: "Problems I spotted (starting point)",
+    plantedConfM1: "Confidence I found them all (starting point)",
     myAnswer: "My own answer, before AI",
     conf1: "Confidence before",
     agree: "Where the models agree",
@@ -62,7 +64,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "How an AI picks the next word", label: "Learn · about 7 min", obj: ["Explain how AI writes an answer"], body: () => `
+  { title: "How an AI picks the next word", label: "Learn · about 9 min", obj: ["Explain how AI writes an answer"], body: () => `
     <p>A large language model (LLM) writes one <strong>token</strong> at a time. A token is a word, part of a word or a punctuation mark. For each one, the model scores every possible next token by how likely it is to follow the text so far, then picks one.</p>
     ${H().table(["After the text…","Likely next tokens (example)"],[
       ["\"I like\"","you (38%) · being (25%) · the (12%) · my (1%)"],
@@ -75,9 +77,14 @@ window.MODULE = {
     ${H().kc("kcSame","Why can the same prompt give a different answer each time?",[
       "The model looks up a different website each time.",
       "The model picks from likely next words, so it can take a different path each time.",
-      "The model remembers that you asked before and changes its mind."],1,"The model samples from probabilities, so the same start can lead to different continuations.")}`},
+      "The model remembers that you asked before and changes its mind."],1,"The model samples from probabilities, so the same start can lead to different continuations.")}
+    <p>New to the vocabulary? The <a href="glossary.html" target="_blank" rel="noopener">SPARK glossary</a> explains the terms used in every module.</p>
+    ${H().kc("kcTerms","Which statement uses these terms correctly?",[
+      "Generative AI and machine learning are two names for the same thing.",
+      "Machine learning is a way of building AI from data, and generative AI is a kind of machine learning that creates new text, images or code.",
+      "ChatGPT is a model, and GPT is the app you type into."],1,"AI is the broad field, machine learning is one way to build it, and generative AI is one kind of machine learning. ChatGPT is the app; GPT models are the models behind it.")}`},
 
-  { title: "Why models disagree", label: "Learn · about 5 min", obj: ["Explain why models disagree"], body: () => `
+  { title: "Why models disagree", label: "Learn · about 10 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
     <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
     <ul>
       <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
@@ -88,7 +95,13 @@ window.MODULE = {
     ${H().kc("kcAgree","Two models give the same answer to your question. What does that tell you?",[
       "The answer is verified.",
       "They agree, but the claim still needs evidence from a real source.",
-      "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}`},
+      "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}
+    <h3>Spot the problems: a starting point</h3>
+    <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
+    <div class="quote">"Experts agree you should drink eight glasses of water a day. This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily. Your brain is about 90% water, so even mild dehydration affects focus. Needs vary with heat, activity and body size. A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule."</div>
+    ${H().ta("plantedM1","Which statements would you question, and why? List each one.","Don't look anything up yet. Go with your own judgment.",true)}
+    ${H().radio("plantedConfM1","How sure are you that you found every problem?",["Very","Somewhat","Not sure","Not very"],true)}
+    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> The 1945 recommendation also said most of that water is already in food, a part the "eight glasses" rule leaves out. <strong>2.</strong> The brain is closer to 75% water, not 90%. <strong>3.</strong> The "Harvard Hydration Institute" doesn't exist; it's a made-up source. "Needs vary with heat, activity and body size" is accurate, and "experts agree" is a claim with no evidence behind it.</p><p class="hint">However many you found, you'll try a similar case in Module 5 and see what changed.</p></div></details>`},
 
   { title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
     <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
@@ -112,7 +125,7 @@ window.MODULE = {
     ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
     ${H().ta("checked","What would you need to check before trusting any of these answers?","",true)}
     ${H().ta("changeMind","What would change your mind?","",false)}
-    ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own.\"",true)}
+    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own.\"",true)}
     <details><summary>What the research says about your question (open after you've written your record)</summary><div class="reveal mine"><p>${H().esc(R[H().cohort()]||R.student)}</p><p class="hint">Did either model get this right? Module 5 teaches how to check claims like this against the original source.</p></div></details>`}
   ]
 };

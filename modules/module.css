@@ -691,3 +691,28 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
   body.module-workspace{background:linear-gradient(to right,var(--surface-soft) 0 204px,var(--line) 204px 205px,#fff 205px)}
   body.module-workspace.module-nav-collapsed{background:linear-gradient(to right,var(--surface-soft) 0 55px,var(--line) 55px 56px,#fff 56px)}
 }
+
+/* Thinking you practice (module-level skill) */
+.skill-box{margin:16px 0;padding:14px 18px;border-left:4px solid var(--teal);background:var(--soft);border-radius:0 6px 6px 0}
+.skill-box p{margin:0 0 6px}
+.skill-box p:last-child{margin-bottom:0}
+.skill-kicker{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.skill-name{color:var(--brand);font:700 1.2rem/1.25 Georgia,"Times New Roman",serif}
+.skill-box-small{padding:10px 16px}
+.chip-skill{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.module-outcome-skill{display:block;margin:-6px 0 14px;color:var(--brand);font-size:.8rem;font-weight:700}
+.module-outcome-skill::before{content:"Thinking: ";color:var(--accent);font-weight:800}
+.difference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.difference-grid article{padding:20px;border-top:2px solid var(--teal);background:var(--surface-soft)}
+.difference-grid article>span{color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.difference-grid h3{margin:12px 0 8px;color:var(--brand);font:700 1.18rem/1.25 Georgia,"Times New Roman",serif}
+.difference-grid p{margin:0;color:var(--muted);font-size:.9rem}
+.glossary-page{max-width:900px;margin:0 auto;padding:48px 28px 72px}
+.glossary-page h1{color:var(--brand);font:700 clamp(2rem,3.6vw,2.8rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px}
+.glossary-page h2{color:var(--brand);font:700 1.35rem/1.25 Georgia,"Times New Roman",serif;margin:36px 0 8px}
+.glossary-page dl{margin:0}
+.glossary-page dt{margin-top:16px;color:var(--brand);font-weight:700}
+.glossary-page dd{margin:4px 0 0;color:var(--ink,#1f2937)}
+.glossary-page dd small{color:var(--muted)}
+@media (max-width:900px){.difference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.difference-grid{grid-template-columns:1fr}}

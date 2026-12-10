@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m4-roles",
+  id: "m4-roles", skill: { name: "Decide what stays yours", why: "You choose a role for AI that keeps the hard thinking with you, and you weigh who a use affects, not just whether it's allowed." },
   title: "Module 4: Roles for AI, and the Rules Around Them",
   intro: `<p>In this module you decide what role AI plays in your work: tutor, explainer, critic or organizer. You'll also learn how to check the rules first and how to judge whether a use is fair to the people it affects.</p>
   <p class="credit">The ethics and learning-prompt sections are adapted from Lessons 4 and 6 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), written by Mary Reiter.</p>`,
@@ -131,7 +131,7 @@ window.MODULE = {
     ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
     ${H().ta("checked","What did you check, and how?","",true)}
     ${H().ta("changeMind","Did anything change your mind? What?","",false)}
-    ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own.\" Your college or employer may have its own template; use it if so.",true)}`}
+    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own.\" Your college or employer may have its own template; use it if so.",true)}`}
   ]
 };
 })();
