@@ -115,15 +115,20 @@ function setupNavDisclosure(){
   const disclosure=document.createElement("details");
   disclosure.className="module-nav-disclosure";
   const summary=document.createElement("summary");
-  summary.textContent="Module content";
+  summary.textContent="Course outline";
   disclosure.append(summary);
   const label=nav.querySelector(".course-nav-label");
   if(label) disclosure.append(label);
   disclosure.append(list);
   nav.replaceChildren(disclosure);
-  const sync=()=>{ disclosure.open=window.matchMedia("(min-width: 701px)").matches; };
-  sync();
-  window.addEventListener("resize",sync);
+  const media=window.matchMedia("(min-width: 701px)");
+  const syncLayout=()=>document.body.classList.toggle("module-nav-collapsed",!disclosure.open);
+  disclosure.addEventListener("toggle",syncLayout);
+  const syncBreakpoint=event=>{ disclosure.open=event.matches; syncLayout(); };
+  disclosure.open=media.matches;
+  syncLayout();
+  if(media.addEventListener) media.addEventListener("change",syncBreakpoint);
+  else media.addListener(syncBreakpoint);
 }
 function syncPhases(){ const desk=window.matchMedia("(min-width: 701px)").matches; document.querySelectorAll(".course-phase").forEach(p=>{ p.open=desk; }); }
 window.addEventListener("resize",syncPhases);
