@@ -761,7 +761,9 @@ async function submit(){
   S.completed=S.completed||[];
   if(!S.completed.includes(S.step)) S.completed.push(S.step);
   const btn=document.getElementById("next"); btn.disabled=true; btn.textContent="Sending…";
-  const row={submittedAt:new Date().toISOString()};
+  const row={submittedAt:new Date().toISOString(), module:"think-first"};
+  /* Link to the modules: reuse (or create) the learner's SPARK code shared across the site. */
+  try{ const P="spark-learner-v1"; const p=JSON.parse(localStorage.getItem(P)||"{}"); if(!p.learnerCode){ const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789", r=crypto.getRandomValues(new Uint8Array(6)); p.learnerCode="SPK-"+Array.from(r,x=>c[x%c.length]).join(""); localStorage.setItem(P,JSON.stringify(p)); } ["learnerCode","org","section","consent"].forEach(k=>{ if(p[k]) row[k]=p[k]; }); }catch(e){}
   Object.keys(LABELS).forEach(k=>row[k]= k==="group" ? (G()?G().name:"") : (A()[k]||""));
   STEPS.forEach((st,i)=>{ if(!st.done) row[reviewKey(i)] = A()[reviewKey(i)]||""; });
   if(!CONFIG.SHEET_URL){ S.sent="fail"; }
