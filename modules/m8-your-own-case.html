@@ -27,8 +27,8 @@
 (function(){
 const H = () => window.H;
 /* Revisit a decision: the Module 5 questions, and new information that either undermines the reasons behind
-   a conclusion or only sounds like it does. armChange picks the version; armReopen decides whether the
-   learner sees their own Module 5 record first. Every snippet is framed as "imagine", not as a real finding. */
+   a conclusion or only sounds like it does. armChange picks the version. Everyone sees their own Module 5
+   record first, if this device has it. Every snippet is framed as "imagine", not as a real finding. */
 const RQ = {
   student:"What percentage of college students change their major?",
   faculty:"Do students learn more in lectures that feel more engaging and clear to them?",
@@ -129,8 +129,8 @@ window.MODULE = {
 
   { title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
     const h=H(), a=h.A(), m5=h.readModule("m5-checking");
-    if(!a.revisitVersion){ const ar=h.arms(); a.revisitVersion=ar.armChange; a.revisitShown=ar.armReopen; a.m5Found=m5.verdict?"1":"0"; a.revisitCohort=m5.cohort||h.cohort()||"student"; }
-    const c=NEWINFO[a.revisitCohort]?a.revisitCohort:"student", show=a.revisitShown==="reopen";
+    if(!a.revisitVersion){ const ar=h.arms(); a.revisitVersion=ar.armChange; a.m5Found=m5.verdict?"1":"0"; a.revisitCohort=m5.cohort||h.cohort()||"student"; }
+    const c=NEWINFO[a.revisitCohort]?a.revisitCohort:"student", show=true;
     const rec = !show ? "" : (m5.verdict
       ? `<div class="recall"><b>Your Module 5 record, from this device</b><strong>What held up and what didn't:</strong> ${h.esc(m5.verdict)}${m5.changeMind?`<br><strong>What changed your mind:</strong> ${h.esc(m5.changeMind)}`:""}</div>`
       : h.note("We couldn't find your Module 5 record on this device. In the first box below, summarize what you concluded, from memory."));

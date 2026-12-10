@@ -37,11 +37,11 @@ function saveProfile(){ try{ const p=loadProfile(); PFIELDS.forEach(k=>{ if(S.a[
   try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){}
   PFIELDS.forEach(k=>{ if(!S.a[k] && p[k]) S.a[k]=p[k]; }); })();
 function setProfile(k,v){ try{ const p=loadProfile(); if(v===undefined) delete p[k]; else p[k]=v; localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
-/* Comparison groups: the SPARK code gives three independent coin flips. Same code, same groups, on any device. */
+/* Comparison groups: the SPARK code gives two independent coin flips (which planted case comes first; which M8 version). Same code, same groups, on any device. */
 function fnv(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h>>>0; }
 function normCode(c){ return String(c||"").toUpperCase().replace(/[^A-Z0-9-]/g,""); }
 function arms(){ const c=normCode(S.a.learnerCode); const bit=k=>fnv(c+"|"+k)%2;
-  return { armCases: bit("cases")?"habit-first":"water-first", armReopen: bit("reopen")?"fresh":"reopen", armChange: bit("change")?"irrelevant":"undermines" }; }
+  return { armCases: bit("cases")?"habit-first":"water-first", armChange: bit("change")?"irrelevant":"undermines" }; }
 function meta(){ const p=loadProfile(); return Object.assign(arms(), {learnerCode:normCode(S.a.learnerCode), codeSource:p.codeSource||"", isTest:p.isTest?"1":""}); }
 /* Read another module's saved answers on this device (e.g. M8 revisits M5). */
 function readModule(id){ try{ return (JSON.parse(localStorage.getItem("spark-"+id+"-v1")||"{}").a)||{}; }catch(e){ return {}; } }
@@ -265,7 +265,7 @@ function scoreRow(row){
   if(M.plantedSet && A().plantedCase){ const c=CASES[A().plantedCase], p=M.plantedSet.prefix; let f=0,cx=0,fa=0,ans=0;
     c.items.forEach(([t,type],i)=>{ const v=A()[p+(i+1)]; if(v) ans++; if(v!=="Question it") return; if(type==="fact") f++; else if(type==="context") cx++; else fa++; });
     Object.assign(row,{plantedCase:A().plantedCase,plantedOrder:c.items.map(x=>x[1]).join(","),factFound:f,contextFound:cx,falseAlarms:fa,plantedAnswered:ans}); }
-  ["shiftPair","shiftFlag","round","revisitVersion","revisitShown","m5Found"].forEach(k=>{ if(A()[k]!==undefined) row[k]=A()[k]; });
+  ["shiftPair","shiftFlag","round","revisitVersion","m5Found"].forEach(k=>{ if(A()[k]!==undefined) row[k]=A()[k]; });
   if(typeof M.score==="function"){ try{ M.score(row,A()); }catch(e){} }
   Object.entries(M.planted||{}).forEach(([name,items])=>{ let found=0,missed=0,falseAlarm=0;
     items.forEach(([k,isPlanted])=>{ const v=A()[k]; row[k]=v||""; if(isPlanted){ if(v==="Question it") found++; else missed++; } else if(v==="Question it") falseAlarm++; });

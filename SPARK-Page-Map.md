@@ -109,7 +109,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 - **"Codes to check"** lists any typed-in SPARK code with no earlier row, so a typo doesn't split one learner into two.
 - **"Scoring"** is an empty tab for people scoring a sample of written answers by rubric. Scorers never edit raw rows.
 - **The SPARK code** (for example SPK-7K2QXM) is created on the learner's device the first time they open any page and reused everywhere. Learners can type it in if they switch devices.
-- **Comparison groups.** The code also places each learner in three groups, each a coin flip that always comes out the same for the same code: which planted case comes first (water or habit), whether M8 shows their own M5 record, and whether the M8 new information undermines the M5 reasons or only sounds relevant. No one assigns anything by hand.
+- **Comparison groups.** The code also places each learner in two groups, each a coin flip that always comes out the same for the same code: which planted case comes first (water or habit), and whether the M8 new information undermines the M5 reasons or only sounds relevant. Learners can't see either. No one assigns anything by hand. (For the first cohort, everyone sees their own M5 record in M8; there is no group that goes without it.)
 - **Test runs.** Opening any page with `?test=1` marks every row from that browser as a test (`isTest` = 1), so pilot testing stays out of the results without deleting anything. `?test=0` turns it off.
 
 ### What each row contains
@@ -119,7 +119,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 | submittedAt, receivedAt, module, type | Automatic | When and which page |
 | name | Welcome | Pilot follow-up; never used in research results |
 | learnerCode (SPARK code), codeSource | Welcome, automatic | Links one learner's pages without a name; "typed" codes are checked for typos |
-| armCases, armReopen, armChange | Automatic, from the code | Separate real change from case difficulty, and test whether revisiting a record helps |
+| armCases, armChange | Automatic, from the code | Separate real change from case difficulty; tell reopening when warranted from reopening regardless |
 | isTest | `?test=1` | Keeps test runs out of results |
 | org, section | Welcome | Compare colleges, organizations and classes |
 | consent | Welcome ("May we use your answers, without your name, to study and improve this course?") | Only rows marked Yes go into research analysis |
@@ -133,7 +133,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 | Planted-case items (pm1_1–6, pm5_1–6), plantedCase, plantedOrder, factFound, contextFound, falseAlarms | M1 and M5 "Spot the problems" | Does finding problems improve from M1 to M5, and can learners catch missing context as well as wrong facts? |
 | Confidence ratings | M1 (before and after), planted cases, M5 verdict, M8 final work, check-in | Does confidence match accuracy? |
 | shiftPair, shiftFlag, shiftNoticed, shiftWords | Side by side (every page) | How often an earlier and a later answer differ without the learner noticing |
-| reconstruct, stillHolds, reopenAction, reopenWhy, reopenCorrect, revisitVersion, revisitShown, m5Found | M8 Revisit a decision | Can learners recall why they concluded something, and reopen it only when they should? |
+| reconstruct, stillHolds, reopenAction, reopenWhy, reopenCorrect, revisitVersion, m5Found | M8 Revisit a decision | Can learners recall why they concluded something, and reopen it only when they should? |
 | round, habitMost, habitUse, habitNot | Check-in | Does the method last after the course? |
 | Quick-check answers (qc_…) with right or wrong, and a quickChecks score such as 3/4 | Every quick check | Which ideas people miss, so we know what to rewrite |
 | skillUse, debrief | Every Record step | Can learners name where they did the module's thinking? Did comparing with someone change anything? |
@@ -155,7 +155,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 | Do learners notice their own thinking move? | shiftFlag, shiftNoticed; Learners: unnoticedShifts | Unnoticed differences fall from M1 to M8 | They don't fall, or noticing doesn't relate to later results | Core objective |
 | Do learners know where a conclusion stops? | scopeLimit, flipResult | Specific conditions named | Mostly blank or "always" by M5 | Core objective |
 | Can learners locate a disagreement? | diffLocus | "Can't tell yet" falls from M1 to M5 | Still mostly "can't tell" by M5 | Core objective |
-| Does keeping a record help learners revisit a decision? | reopenCorrect by armReopen and armChange; reconstruct (rubric) | The group shown its record reopens when it should and holds when it shouldn't, more than the group not shown | No difference, or reopening everything regardless | LRN-E1 |
+| Can learners revisit a decision well? | reopenCorrect by armChange; reconstruct vs. the M5 record (rubric) | Learners reopen when the new information undermines their reasons and hold when it only sounds relevant | Reopening everything regardless, or nothing regardless | LRN-E1 |
 | Can partners understand each other's reasoning? | partnerGotMine, iGotTheirs | Both mostly yes, with a small gap | No relation to later results | LRN-D1 |
 | Can learners name the thinking they practiced? | skillUse in every module | Specific moments, not generic statements | Generic statements throughout | Core objective |
 | Does the method transfer to their own work? | M8 task, decision, reframe, confFinal | A complete case record on a real task, with a checked claim and a stated reframe | Records skip the check or the reframe | LRN-E1 |
@@ -2079,7 +2079,7 @@ Reveal: Six statements: two wrong facts, two that are true but leave out somethi
 
 - **Sheet script v3:** paste it into the Sheet's Apps Script and redeploy as a new version of the existing deployment (steps are at the top of the script). It replaces v2. Until then, new fields still arrive but the Learners, Codes to check and Scoring tabs aren't built.
 - **Fact check:** the twelve planted statements and their reveals (Part 6), and the research findings named in practice reveals (M1, M5), were written from memory and should be verified before launch.
-- **Revisit snippets:** confirm the ten M8 snippets (Part 6) and whether the revisit runs for everyone or only from a later cohort.
+- **Revisit snippets:** confirm the ten M8 snippets (Part 6).
 - **Before-and-after self-report:** pick an instrument (for example a short Metacognitive Awareness Inventory, or the MSLQ self-regulation scale), or skip it for now.
 - **Interactive explainers:** decide which of Kristy's existing interactive explainers fit inside module Learn steps.
 - **Consent wording:** confirm the Welcome-page consent question against the CSCC IRB protocol.
@@ -2104,6 +2104,7 @@ Each change says what prompted it and whether it fixed something that worked aga
 | 10 Dec 2026 | Side by side page; M8 Revisit a decision; check-in page | Records were kept but never brought back to the learner | Fix |
 | 10 Dec 2026 | Example of a strong record after Submit | Records got no feedback | Fix |
 | 10 Dec 2026 | Header bar navy on all pages; module times updated | Kristy's style choice; longer Record steps | Polish |
+| 10 Dec 2026 | Removed the M8 group that didn't see its own M5 record; everyone revisits their record | Keep the first cohort simple; a curriculum first, not an experiment | Convenience |
 
 ---
 
