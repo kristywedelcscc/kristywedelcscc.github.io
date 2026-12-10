@@ -44,12 +44,24 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <svg class="hero-orbit" viewBox="0 0 480 400" fill="none">
-          <ellipse cx="240" cy="200" rx="188" ry="116" transform="rotate(-23 240 200)" />
-          <ellipse cx="240" cy="200" rx="188" ry="116" transform="rotate(42 240 200)" />
-          <path class="orbit-signal" d="M66 248C125 112 323 73 408 178" />
-          <path class="orbit-signal orbit-signal-delay" d="M82 130C181 285 331 307 407 203" />
-          <circle class="orbit-dot" cx="66" cy="248" r="7" />
-          <circle class="orbit-dot orbit-dot-delay" cx="408" cy="178" r="7" />
+          <path id="hero-orbit-one" class="orbit-track" d="M385 200A145 86 0 1 1 95 200A145 86 0 1 1 385 200" transform="rotate(-23 240 200)" />
+          <path id="hero-orbit-two" class="orbit-track orbit-track-secondary" d="M405 200A165 98 0 1 1 75 200A165 98 0 1 1 405 200" transform="rotate(42 240 200)" />
+          <g class="orbit-motion">
+            <circle class="orbit-planet" r="7">
+              <animateMotion dur="12s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#hero-orbit-one" />
+              </animateMotion>
+            </circle>
+            <circle class="orbit-planet orbit-planet-secondary" r="6">
+              <animateMotion dur="16s" begin="-6s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#hero-orbit-two" />
+              </animateMotion>
+            </circle>
+          </g>
+          <g class="orbit-still">
+            <circle class="orbit-planet" cx="385" cy="200" r="7" />
+            <circle class="orbit-planet orbit-planet-secondary" cx="75" cy="200" r="6" />
+          </g>
         </svg>
         <div class="hero-center"><span>AI</span><small>the tool</small></div>
         <div class="hero-node hero-node-one"><span class="hero-node-icon">01</span><span>Find information</span></div>
