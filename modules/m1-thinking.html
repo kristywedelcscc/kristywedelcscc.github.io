@@ -42,13 +42,18 @@ const R = {
 };
 const q = () => Q[H().cohort()] || Q.student;
 window.MODULE = {
-  id: "m1-thinking", skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
+  id: "m1-thinking", planted: { plantedM1: [["pm1_1",false],["pm1_2",true],["pm1_3",true],["pm1_4",false],["pm1_5",true]] }, skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
   title: "Module 1: Thinking with AI",
   intro: `<p>AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.</p>
   <p class="credit">The "how an LLM works" section is adapted from the introduction to the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College).</p>`,
   labels: {
+    pm1_1: "Flag? Many people aim for eight glasses of water a day.",
+    pm1_2: "Flag? This rule comes from a 1945 U.S. government recomm\u2026",
+    pm1_3: "Flag? Your brain is about 90% water, so even mild dehydr\u2026",
+    pm1_4: "Flag? Needs vary with heat, activity and body size.",
+    pm1_5: "Flag? A 2019 report from the Harvard Hydration Institute\u2026",
     guess: "My guess at the next words",
-    plantedM1: "Problems I spotted (starting point)",
+    plantedM1: "Why I flagged them (starting point)",
     plantedConfM1: "Confidence I found them all (starting point)",
     myAnswer: "My own answer, before AI",
     conf1: "Confidence before",
@@ -98,10 +103,16 @@ window.MODULE = {
       "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}
     <h3>Spot the problems: a starting point</h3>
     <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
-    <div class="quote">"Experts agree you should drink eight glasses of water a day. This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily. Your brain is about 90% water, so even mild dehydration affects focus. Needs vary with heat, activity and body size. A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule."</div>
-    ${H().ta("plantedM1","Which statements would you question, and why? List each one.","Don't look anything up yet. Go with your own judgment.",true)}
+    <div class="quote">"Many people aim for eight glasses of water a day. This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily. Your brain is about 90% water, so even mild dehydration affects focus. Needs vary with heat, activity and body size. A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule."</div>
+    <p><strong>For each statement, would you question it or does it seem fine?</strong></p>
+    ${H().radio("pm1_1","Many people aim for eight glasses of water a day.",["Question it","Seems fine"],true)}
+    ${H().radio("pm1_2","This rule comes from a 1945 U.S. government recommendation that adults drink about 2.5 liters of water daily.",["Question it","Seems fine"],true)}
+    ${H().radio("pm1_3","Your brain is about 90% water, so even mild dehydration affects focus.",["Question it","Seems fine"],true)}
+    ${H().radio("pm1_4","Needs vary with heat, activity and body size.",["Question it","Seems fine"],true)}
+    ${H().radio("pm1_5","A 2019 report from the Harvard Hydration Institute confirmed the eight-glass rule.",["Question it","Seems fine"],true)}
+    ${H().ta("plantedM1","For the ones you'd question, what made you suspicious?","Don't look anything up yet. Go with your own judgment.",false)}
     ${H().radio("plantedConfM1","How sure are you that you found every problem?",["Very","Somewhat","Not sure","Not very"],true)}
-    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> The 1945 recommendation also said most of that water is already in food, a part the "eight glasses" rule leaves out. <strong>2.</strong> The brain is closer to 75% water, not 90%. <strong>3.</strong> The "Harvard Hydration Institute" doesn't exist; it's a made-up source. "Needs vary with heat, activity and body size" is accurate, and "experts agree" is a claim with no evidence behind it.</p><p class="hint">However many you found, you'll try a similar case in Module 5 and see what changed.</p></div></details>`},
+    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> The 1945 recommendation also said most of that water is already in food, a part the "eight glasses" rule leaves out. <strong>2.</strong> The brain is closer to 75% water, not 90%. <strong>3.</strong> The "Harvard Hydration Institute" doesn't exist; it's a made-up source. "Many people aim for eight glasses" and "needs vary with heat, activity and body size" are accurate.</p><p class="hint">However many you found, you'll try a similar case in Module 5 and see what changed.</p></div></details>`},
 
   { title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
     <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>

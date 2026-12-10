@@ -19,6 +19,12 @@ document.body.classList.add("module-workspace");
 const KEY = "spark-"+M.id+"-v1";
 let storageAvailable = true;
 let S = load();
+/* Learner profile shared by every module on this site: one private code links a learner's rows across modules. */
+const PKEY="spark-learner-v1", PFIELDS=["learnerCode","org","section","consent"];
+function newCode(){ const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let x=""; const r=(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(new Uint8Array(6)):Array.from({length:6},()=>Math.floor(Math.random()*256)); for(let i=0;i<6;i++) x+=c[r[i]%c.length]; return "SPK-"+x; }
+function loadProfile(){ try{ return JSON.parse(localStorage.getItem(PKEY)||"{}"); }catch(e){ return {}; } }
+function saveProfile(){ try{ const p=loadProfile(); PFIELDS.forEach(k=>{ if(S.a[k]) p[k]=S.a[k]; }); localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
+(function(){ const p=loadProfile(); if(!p.learnerCode){ p.learnerCode=newCode(); try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} } PFIELDS.forEach(k=>{ if(!S.a[k] && p[k]) S.a[k]=p[k]; }); })();
 function load(){ try{ const v=localStorage.getItem(KEY); return v ? JSON.parse(v) : {step:0,a:{}}; }catch(e){ storageAvailable=false; return {step:0,a:{}}; } }
 function setSaveStatus(ok){
   const st=document.getElementById("save-status"); if(!st) return;
@@ -31,6 +37,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const cohort = () => A().cohort || "";
 
 /* ---------- helpers available to module pages ---------- */
+const KCREG = {};
 const H = window.H = {
   esc, A, cohort, CONFIG, COHORTS,
   ta(key,label,hint,req){ return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><textarea id="${key}" data-k="${key}" ${req?"data-req":""}>${esc(A()[key])}</textarea>`; },
@@ -45,7 +52,7 @@ const H = window.H = {
   cohortTable(headers,rows){ const c=cohort(); return `<div class="table-scroll"><table class="t"><thead><tr><th>Group</th>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${Object.keys(COHORTS).filter(k=>rows[k]).map(k=>`<tr class="${k===c?"mine":""}"><td><strong>${esc(COHORTS[k].name)}</strong>${k===c?"<br><span class=\"hint\">Your group</span>":""}</td>${rows[k].map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; },
   table(headers,rows){ return `<div class="table-scroll"><table class="t"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; },
   /* Quick check, styled like Think First's: an answer is needed to continue, with instant feedback. */
-  kc(key,q,opts,correct,why){ const v=A()[key]; const i=opts.indexOf(v); const ok=i===correct;
+  kc(key,q,opts,correct,why){ KCREG[key]=opts[correct]; const v=A()[key]; const i=opts.indexOf(v); const ok=i===correct;
     const fb = i<0 ? "" : (ok ? "Correct. "+why : "Not quite. "+why);
     return `<section class="quick-check" data-kc-key="${key}" aria-labelledby="${key}-title"><h3 id="${key}-title" tabindex="-1">Quick check</h3><p>${esc(q)}</p><fieldset class="choice-fieldset"><legend class="q field-legend">Choose one answer</legend><div class="choices" style="flex-direction:column">${opts.map((o,j)=>`<label><input type="radio" name="${key}" data-k="${key}" data-kc="${j===correct?"1":"0"}" value="${esc(o)}" ${v===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset><p class="hint">This is practice, not a graded test. Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${i<0?"":(ok?"correct":"retry")}" id="${key}-feedback" role="status" aria-live="polite" data-why="${esc(why)}">${esc(fb)}</p></section>`; },
   debrief(){ return (M.skill?`<div class="skill-box skill-box-small"><p class="skill-kicker">The thinking you practiced</p><p class="skill-name">${esc(M.skill.name)}</p></div>`:"") + H.ta("skillUse","Point to one moment in this module where you did this kind of thinking. What did you notice or decide?","",true) + H.ta("debrief","Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why?","If you're working alone, skip this or come back after you've compared.",false); },
@@ -60,6 +67,11 @@ const WELCOME = { title:"Welcome", label:"Before you start", phase:"Get started"
   <p><strong>How this module works:</strong> Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min). Your answers save in this browser as you go.</p>
   ${H.note("Use made-up information only. Don't enter anything personal, no student, client or customer information, and no passwords or keys, in BoodleBox or on this page.")}
   ${H.tx("name","Your name","",true)}
+  ${H.tx("learnerCode","Your SPARK code","This code links your work across modules. It fills in automatically on this device. Write it down; if you switch devices, type it here.",true)}
+  ${H.tx("org","Your college, school or organization","",true)}
+  ${H.tx("section","Class, section or cohort name, if you have one","",false)}
+  ${H.radio("consent","May we use your answers, without your name, to study and improve this course?",["Yes","No"],true)}
+  <p class="hint">Your answer doesn't change anything in the module. Your name is never included in research results.</p>
   <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Examples and activities adjust to your group. Community learners: pick Student or Workforce, whichever examples fit your life better.</span></legend>
   <div class="choices groups" data-reqradio="cohort">${Object.entries(COHORTS).map(([k,g])=>`<label><span><input type="radio" name="cohort" data-k="cohort" value="${k}" ${cohort()===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>`};
 const FEEDBACK = { title:"How the module worked", label:"Last page · about 3 min", phase:"Wrap up", body:()=>`
@@ -77,7 +89,7 @@ const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
   <p class="hint">Starting over clears your answers from this browser.</p>
   <p><button class="secondary small" id="restart">Start over</button></p>`};
 const STEPS = [WELCOME, ...M.steps, FEEDBACK, DONE];
-const LABELS = Object.assign({name:"Name",cohort:"Group"}, M.labels, {minutes:"Minutes taken",clear:"Instructions clear?",learnLength:"Learn part length",broke:"What broke or confused me",otherGroup:"Would it work for another group?"});
+const LABELS = Object.assign({name:"Name",learnerCode:"SPARK code",org:"Organization",section:"Section",consent:"Research consent",cohort:"Group"}, M.labels, {minutes:"Minutes taken",clear:"Instructions clear?",learnLength:"Learn part length",broke:"What broke or confused me",otherGroup:"Would it work for another group?"});
 
 /* Course outline: group lessons by the first word of their label. */
 function phaseOf(st){ if(st.phase) return st.phase; const w=(st.label||"").split(/[\s·]/)[0]; return ["Learn","Practice","Record"].includes(w)?w:"Learn"; }
@@ -156,7 +168,19 @@ function render(){
 }
 function focusHeading(){ const h=document.querySelector("#step h2"); if(h) h.focus({preventScroll:true}); }
 function goTo(i){ S.step=Math.max(0,Math.min(STEPS.length-1,i)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading(); }
-function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)) S.completed.push(S.step); } goTo(S.step+d); }
+function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)){ S.completed.push(S.step); ping(S.step); } } goTo(S.step+d); }
+/* Light progress record (no answers): shows where learners stop. */
+function ping(i){ if(!CONFIG.SHEET_URL) return; try{ fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"progress",at:new Date().toISOString(),module:M.id,learnerCode:A().learnerCode||"",org:A().org||"",cohort:(COHORTS[cohort()]||{}).name||"",step:i,lesson:STEPS[i].title,consent:A().consent||""})}); }catch(e){} }
+/* Quick checks and planted-error items, scored for the Sheet. */
+function scoreRow(row){
+  let n=0, right=0;
+  STEPS.forEach(st=>{ try{ st.body(); }catch(e){} });
+  Object.entries(KCREG).forEach(([k,correct])=>{ const v=A()[k]; n++; if(v===undefined) return; const ok=v===correct; if(ok) right++; row["qc_"+k]=v; row["qc_"+k+"_correct"]=ok?1:0; });
+  row.quickChecks = n ? right+"/"+n : "";
+  Object.entries(M.planted||{}).forEach(([name,items])=>{ let found=0,missed=0,falseAlarm=0;
+    items.forEach(([k,isPlanted])=>{ const v=A()[k]; row[k]=v||""; if(isPlanted){ if(v==="Question it") found++; else missed++; } else if(v==="Question it") falseAlarm++; });
+    row[name+"_found"]=found; row[name+"_of"]=items.filter(x=>x[1]).length; row[name+"_falseAlarms"]=falseAlarm; });
+}
 function updateKc(el){
   const fb=document.getElementById(el.dataset.k+"-feedback"); if(!fb) return;
   const ok=el.dataset.kc==="1", why=fb.dataset.why||"";
@@ -165,7 +189,7 @@ function updateKc(el){
 function wire(){
   document.querySelectorAll("#step [data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
-    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save();
+    el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(PFIELDS.includes(el.dataset.k)) saveProfile();
       if(el.dataset.kc) updateKc(el);
       if(el.dataset.k==="cohort"){ const y=window.scrollY; render(); window.scrollTo(0,y); return; }
       document.getElementById("notes").innerHTML=notesPanel(); });
@@ -177,7 +201,7 @@ function wire(){
   const back=document.getElementById("back"); if(back) back.onclick=()=>go(-1);
   const next=document.getElementById("next"); if(next) next.onclick=()=>{ if(valid()) { S.step===STEPS.length-2 ? submit() : go(1,true); } };
   const dl=document.getElementById("download"); if(dl) dl.onclick=download;
-  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; save(); render(); window.scrollTo(0,0); focusHeading(); };
+  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; const p=loadProfile(); PFIELDS.forEach(k=>{ if(p[k]) S.a[k]=p[k]; }); save(); render(); window.scrollTo(0,0); focusHeading(); };
   const cg=document.getElementById("chgroup"); if(cg) cg.onclick=()=>{ S.step=0; save(); render(); window.scrollTo(0,0); focusHeading(); };
 }
 function fallbackCopy(t,done){ const x=document.createElement("textarea"); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand("copy"); done();}catch(e){} x.remove(); }
@@ -202,6 +226,7 @@ async function submit(){
   const row={submittedAt:new Date().toISOString(), module:M.id};
   Object.keys(LABELS).forEach(k=>row[k]= k==="cohort" ? (COHORTS[cohort()]||{}).name||"" : (A()[k]||""));
   STEPS.forEach((st,i)=>{ if(!st.done) row[M.id+"_"+reviewKey(i)] = A()[reviewKey(i)]||""; });
+  scoreRow(row); row.type="response";
   if(!CONFIG.SHEET_URL){ S.sent="fail"; }
   else{ try{ await fetch(CONFIG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(row)}); S.sent="ok"; }catch(e){ S.sent="fail"; } }
   S.step=STEPS.length-1; save(); render(); window.scrollTo({top:0}); focusHeading();

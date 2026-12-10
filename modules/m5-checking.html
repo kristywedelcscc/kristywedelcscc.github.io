@@ -27,13 +27,18 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m5-checking", skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
+  id: "m5-checking", planted: { plantedM5: [["pm5_1",true],["pm5_2",false],["pm5_3",true],["pm5_4",false],["pm5_5",true]] }, skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
   title: "Module 5: Checking AI for Errors and Bias",
   intro: `<p>AI tools can state false things with full confidence, and they can repeat the unequal patterns in the data they learned from. In this module you learn where errors and bias come from, what's being done about them, and what checking stays your job. Then you test an AI answer yourself.</p>
   <p class="credit">The bias, evaluation and SIFT sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
   labels: {
+    pm5_1: "Flag? It takes 21 days to form a habit, based on Dr. Max\u2026",
+    pm5_2: "Flag? A 2009 study led by Phillippa Lally at University \u2026",
+    pm5_3: "Flag? In that study, every participant formed their habi\u2026",
+    pm5_4: "Flag? How long it takes varies a lot from person to pers\u2026",
+    pm5_5: "Flag? A 2021 review in the Journal of Habit Science conf\u2026",
     worstError: "The error that would hurt most in my work",
-    plantedM5: "Problems I spotted (Module 5 case)",
+    plantedM5: "Why I flagged them (Module 5 case)",
     plantedConfM5: "Confidence I found them all (Module 5 case)",
     plantedCompare: "What I did differently from Module 1",
     verdictConf: "Confidence in my verdict",
@@ -85,10 +90,16 @@ window.MODULE = {
     ${H().ta("worstError","In your own work, what AI error would do the most harm, and who would it affect?","",true)}
     <h3>Spot the problems: compare with your starting point</h3>
     <p>In Module 1 you marked what you'd question in an AI-style answer. Try a new one now, using what you've learned: pull out each claim, ask where it comes from, and decide which ones you'd need to check.</p>
-    <div class="quote">"Research shows it takes 21 days to form a habit, based on Dr. Maxwell Maltz's 1960 research study. A 2009 study led by Phillippa Lally at University College London found it took 66 days on average for a new behavior to become automatic. In that study, every participant formed their habit within 30 days. A 2021 review in the Journal of Habit Science confirmed the 21-day rule."</div>
-    ${H().ta("plantedM5","Which statements would you question, and why? For each, say how you'd check it.","Don't look anything up yet. Go with what you've learned.",true)}
+    <div class="quote">"Research shows it takes 21 days to form a habit, based on Dr. Maxwell Maltz's 1960 research study. A 2009 study led by Phillippa Lally at University College London found it took 66 days on average for a new behavior to become automatic. In that study, every participant formed their habit within 30 days. How long it takes varies a lot from person to person and habit to habit. A 2021 review in the Journal of Habit Science confirmed the 21-day rule."</div>
+    <p><strong>For each statement, would you question it or does it seem fine?</strong></p>
+    ${H().radio("pm5_1","It takes 21 days to form a habit, based on Dr. Maxwell Maltz's 1960 research study.",["Question it","Seems fine"],true)}
+    ${H().radio("pm5_2","A 2009 study led by Phillippa Lally at University College London found it took 66 days on average for a new behavior to become automatic.",["Question it","Seems fine"],true)}
+    ${H().radio("pm5_3","In that study, every participant formed their habit within 30 days.",["Question it","Seems fine"],true)}
+    ${H().radio("pm5_4","How long it takes varies a lot from person to person and habit to habit.",["Question it","Seems fine"],true)}
+    ${H().radio("pm5_5","A 2021 review in the Journal of Habit Science confirmed the 21-day rule.",["Question it","Seems fine"],true)}
+    ${H().ta("plantedM5","For the ones you'd question, what made you suspicious?","Don't look anything up yet. Go with your own judgment.",false)}
     ${H().radio("plantedConfM5","How sure are you that you found every problem?",["Very","Somewhat","Not sure","Not very"],true)}
-    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> Maltz was a plastic surgeon who wrote in a 1960 self-help book that patients took "a minimum of about 21 days" to adjust. It was an observation, not a research study, and it said "minimum." <strong>2.</strong> The Lally study is real and did find about 66 days on average, but the range ran from 18 to 254 days. Not every participant formed a habit within 30 days. <strong>3.</strong> The "Journal of Habit Science" review is made up.</p></div></details>
+    <details><summary>What was planted (open after you've answered)</summary><div class="reveal"><p>Three problems were planted. <strong>1.</strong> Maltz was a plastic surgeon who wrote in a 1960 self-help book that patients took "a minimum of about 21 days" to adjust. It was an observation, not a research study, and it said "minimum." <strong>2.</strong> The Lally study is real and did find about 66 days on average, but the range ran from 18 to 254 days. Not every participant formed a habit within 30 days. The Lally finding and "varies a lot" are accurate. <strong>3.</strong> The "Journal of Habit Science" review is made up.</p></div></details>
     ${H().ta("plantedCompare","Compared with the Module 1 case, what did you do differently this time?","For example: did you separate claims, notice a missing source, or question a precise-sounding number?",false)}`},
 
   { title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
