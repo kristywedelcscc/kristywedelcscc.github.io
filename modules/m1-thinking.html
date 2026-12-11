@@ -42,7 +42,7 @@ const R = {
 };
 const q = () => Q[H().cohort()] || Q.student;
 window.MODULE = {
-  id: "m1-thinking", required: ["myAnswer", "useWhich", "checked", "reasonSource", "plantedConfM1"], plantedSet: { prefix: "pm1_" }, finalKey: "useWhich",
+  id: "m1-thinking", mai: "pre", required: ["myAnswer", "useWhich", "checked", "reasonSource", "plantedConfM1"], plantedSet: { prefix: "pm1_" }, finalKey: "useWhich",
   pairs: [ {id:"answer", before:"myAnswer", after:"useWhich", bw:"Your answer before AI", aw:"The answer you'd use"},
            {id:"confidence", before:"conf1", after:"conf2", kind:"conf", bw:"Before AI", aw:"At the end", bq:"How confident are you?", aq:"How confident are you?"} ],
   example: `<p><em>"I'd use a mix. Both models gave a precise number, but neither named where it came from, and my own answer had no number at all. The models disagreed on how sure to be, which told me where to look. Before using any figure I'd trace it to the original survey. If a study with a clear method showed a different share, I'd change my answer. This holds for job seekers in general, not for fields that hire mostly through formal postings."</em></p><p>It names the claim, says what's missing, says what evidence would change the decision, and says where the conclusion stops.</p>`, skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },

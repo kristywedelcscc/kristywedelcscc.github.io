@@ -67,7 +67,7 @@ Wording rule: materials don't use the phrase "critical thinking". They show it t
 | Glossary | modules/glossary.html | Plain definitions of 30 terms, each tagged with its module | reference |
 | AI workshops | modules/workshops.html | Workshop topics and formats for employers, teams and community learners | n/a |
 
-**Every module has the same structure:** Welcome (intro, the thinking you practice, name, SPARK code, organization, section, research consent, group) → Learn (2–3 lessons with quick checks) → Practice in BoodleBox (opens with "Before you start") → Record your reasoning → Side by side → How the module worked (pilot feedback) → Thank you (an example of a strong record, download answers). M8 adds "Revisit a decision" before its Practice. Every lesson page has an optional reviewer comment box.
+**Every module has the same structure:** Welcome (intro, the thinking you practice, name, SPARK code, organization, section, research consent, group) → Learn (2–3 lessons with quick checks) → Practice in BoodleBox (opens with "Before you start") → Record your reasoning → Side by side → How the module worked (pilot feedback) → Thank you (an example of a strong record, download answers). M8 adds "Revisit a decision" before its Practice. M1 adds a thinking check right after Welcome, and M8 adds the same check after Side by side. Every lesson page has an optional reviewer comment box.
 
 ---
 
@@ -140,6 +140,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 | minutes, clear, learnLength, broke, otherGroup | "How the module worked" | Pilot fixes: length, clarity, what broke |
 | Reviewer comments, per lesson | Optional box on every lesson | Page-level fixes from reviewers |
 | Progress: step, lesson, at, plus the comparison groups | Each finished lesson | Where people stop, by group |
+| maiPre_06 … maiPre_51 with maiPreKC, maiPreRC, maiPreAll, maiPreAnswered (M1); the same with maiPost (M8); maiVersion | Thinking check, start of M1 and end of M8 | How aware learners say they are of their own thinking, before and after, as a mean of 1–5 answers for knowledge of cognition (8 items), regulation of cognition (11) and all 19 |
 
 ### What we want to see
 
@@ -164,8 +165,9 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 | Where do learners drop off? | Progress tab | Few stops before Practice; long lessons flagged | (Pilot fixes, not a test) | Pilot |
 | Which content is unclear? | Quick-check scores, broke, reviewer comments | Rewrite any quick check most people miss | (Pilot fixes, not a test) | Pilot |
 | What does it cost learners? | minutes | Time stays near the listed estimate | Time grows without matching gains | Pilot |
+| Do learners say they're more aware of their own thinking, and do SPARK's habits explain results beyond that? | maiPreKC, maiPreRC vs. maiPostKC, maiPostRC, linked by SPARK code; alongside factFound, shiftFlag, reopenCorrect | Post scores above pre scores, and the habit measures predict results beyond the MAI score | Scores rise with no change in the habit measures, or the habit measures add nothing beyond the MAI | Core objective |
 
-**Not built yet:** a before-and-after self-report on how learners plan and check their own thinking (instrument not chosen). See Part 7.
+**Thinking check:** a before-and-after self-report on how learners plan and check their own thinking. It uses the 19-item Metacognitive Awareness Inventory (Schraw & Dennison, 1994; 19-item version, Harrison & Vallin, 2018), word for word, at the start of M1 and the end of M8. All 19 statements are required. See Module 1 in Part 5 for the statements.
 
 ---
 
@@ -179,6 +181,33 @@ Required items are marked (required); everything else can be skipped, and quick 
 **The thinking you practice:** Weigh competing answers. You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference.
 
 **Intro:** AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.   The "how an LLM works" section is adapted from the introduction to the course *Top 10 Things Students Should Know About Artificial Intelligence* (Columbus State Community College).
+
+### Thinking check: How you usually learn
+*Thinking check · about 5 min* (right after Welcome; added by the engine when a page sets `mai`)
+
+"Before the lessons, take about five minutes to say how you usually go about learning. You'll see the same 19 statements again at the end of Module 8, so the course can see whether anything changes. There are no right or wrong answers, and this isn't graded. Answer for how you actually learn, not how you think you should." Each answer is saved as a number from 1 to 5. Statements from the Metacognitive Awareness Inventory (Schraw & Dennison, 1994), 19-item version (Harrison & Vallin, 2018).
+
+- ◉ (required) 1. I think about what I really need to learn before I begin a task. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_06` (regulation)
+- ◉ (required) 2. I set specific goals before I begin a task. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_08` (regulation)
+- ◉ (required) 3. I know what kind of information is most important to learn. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_10` (knowledge)
+- ◉ (required) 4. I know what the teacher expects me to learn. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_16` (knowledge)
+- ◉ (required) 5. I have control over how well I learn. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_20` (knowledge)
+- ◉ (required) 6. I periodically review to help me understand important relationships. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_21` (regulation)
+- ◉ (required) 7. I summarize what I've learned after I finish. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_24` (regulation)
+- ◉ (required) 8. I can motivate myself to learn when I need to. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_26` (knowledge)
+- ◉ (required) 9. I am aware of what strategies I use when I study. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_27` (knowledge)
+- ◉ (required) 10. I am a good judge of how well I understand something. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_32` (knowledge)
+- ◉ (required) 11. I find myself using helpful learning strategies automatically. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_33` (knowledge)
+- ◉ (required) 12. I know when each strategy I use will be most effective. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_35` (knowledge)
+- ◉ (required) 13. I try to translate new information into my own words. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_39` (regulation)
+- ◉ (required) 14. I change strategies when I fail to understand. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_40` (regulation)
+- ◉ (required) 15. I use the organizational structure of the text to help me learn. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_41` (regulation)
+- ◉ (required) 16. I ask myself if what I'm reading is related to what I already know. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_43` (regulation)
+- ◉ (required) 17. I reevaluate my assumptions when I get confused. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_44` (regulation)
+- ◉ (required) 18. I ask myself if I learned as much as I could have once I finish a task. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_50` (regulation)
+- ◉ (required) 19. I stop and go back over new information that is not clear. [1 Not at all typical of me / 2 / 3 / 4 / 5 Very typical of me] `maiPre_51` (regulation)
+
+Scores sent with the row: `maiPreKC` (mean of the 8 knowledge items), `maiPreRC` (mean of the 11 regulation items), `maiPreAll` (mean of all 19), `maiPreAnswered`, `maiVersion`. A mean is left blank until every item in it is answered.
 
 ### 1. How an AI picks the next word
 *Learn · about 9 min* · Objectives: Thinking: Weigh competing answers; Explain how AI writes an answer
@@ -1932,6 +1961,11 @@ This is your case record. Someone reading it should be able to follow your decis
 
 Shows one earlier answer next to one later answer and asks everyone the same question: "Here is something you wrote earlier, and something you wrote later. Read them side by side. What, if anything, do you notice?" [They say the same thing / Something is different / I'm not sure] `shiftNoticed`, then "Say it in your own words." `shiftWords`. Pairs this page can show: `firstTry` → `decision`; `m1-thinking:changeMind` → `changeMind`; `priorKnow` → `decision`; `assume` → `decision`. A flagged pair is shown first; otherwise one is picked at random. Saved: `shiftPair`, `shiftFlag`.
 
+### Thinking check: How you learn now
+*Thinking check · about 5 min* (after Side by side, before "How the module worked")
+
+"You saw these statements at the start of Module 1. Don't try to remember what you chose then. Answer for how you go about learning now." The same 19 statements and answer scale as in Module 1, saved as `maiPost_06` … `maiPost_51`, with `maiPostKC`, `maiPostRC`, `maiPostAll`, `maiPostAnswered` and `maiVersion`.
+
 **After Submit: what a strong record looks like.** *"I planned next term's study schedule. My first outline put every subject on the same days; the AI suggested spacing them out, and I kept that because my notes from Module 4 said spacing helps me remember. I rejected its idea of studying at 6 a.m., because I work late. I checked the advice on spacing against my textbook's chapter on memory. I'm fairly confident it will work for my courses this term; if my work hours change, I'll have to redo it."* It shows the first attempt, what AI added, what was kept and rejected with reasons, what was checked, and when the plan would need revisiting.
 
 ## SPARK check-in
@@ -2080,7 +2114,8 @@ Reveal: Six statements: two wrong facts, two that are true but leave out somethi
 - **Sheet script v4:** paste it into the Sheet's Apps Script and redeploy as a new version of the existing deployment (steps are at the top of the script). It replaces v3. Until then, answers still only appear in the Sheet at Submit.
 - **Fact check:** the twelve planted statements and their reveals (Part 6), and the research findings named in practice reveals (M1, M5), were written from memory and should be verified before launch.
 - **Revisit snippets:** confirm the ten M8 snippets (Part 6).
-- **Before-and-after self-report:** pick an instrument (for example a short Metacognitive Awareness Inventory, or the MSLQ self-regulation scale), or skip it for now.
+- **Thinking check wording:** two of the 19 MAI statements are written for students ("what the teacher expects me to learn", "the organizational structure of the text"), and one says "when I study". They're kept word for word so scores compare with published results. Decide whether to reword them for workforce learners.
+- **Thinking check time:** the module times listed on the site (M1 60 min, M8 75 min) don't yet include the 5-minute check.
 - **Interactive explainers:** decide which of Kristy's existing interactive explainers fit inside module Learn steps.
 - **Consent wording:** confirm the Welcome-page consent question against the CSCC IRB protocol.
 - **Faculty Academy topics (Sessions 2–4):** decide whether SPARK gets a faculty track or these stay in the Academy.
@@ -2107,6 +2142,7 @@ Each change says what prompted it and whether it fixed something that worked aga
 | 10 Dec 2026 | Removed the M8 group that didn't see its own M5 record; everyone revisits their record | Keep the first cohort simple; a curriculum first, not an experiment | Convenience |
 | 10 Dec 2026 | Email sign-in replaces copying the SPARK code; answers sent after every lesson; objective tags spaced out and given equal weight | Kristy's first test: the code method was confusing, the Sheet showed only progress rows, the tags crowded the title | Fix |
 | 11 Dec 2026 | Only the measurement questions are required (before-AI answer, final answer, what was checked, where the main reason came from, planted marks and confidence in M1 and M5, the M8 revisit); quick checks and everything else optional | Kristy: too many required questions (21–34 per module) | Fix |
+| 11 Dec 2026 | Thinking check: the 19-item Metacognitive Awareness Inventory at the start of M1 and the end of M8, all 19 statements required, scored by subscale. Saved progress moves past the new page, and reviewer-comment columns keep their names | Kristy picked the 19-item MAI for the before-and-after self-report | Fix |
 
 ---
 

@@ -70,6 +70,34 @@ const KCREG = {};
    even where a page asks for it as required. Pages list theirs in M.required. */
 const REQ = new Set(["name","email","org","consent","cohort", ...(M.required||[])]);
 if(M.plantedSet){ for(let i=1;i<=6;i++) REQ.add(M.plantedSet.prefix+i); }
+/* Before-and-after thinking check (Kristy picked the 19-item MAI, 11 Dec): start of M1 (mai:"pre"), end of M8 (mai:"post").
+   Statements from the Metacognitive Awareness Inventory (Schraw & Dennison, 1994), in the 19-item version of
+   Harrison & Vallin (2018), word for word so scores can be compared with published results. Answers 1-5,
+   1 = not at all typical of me, 5 = very typical of me. kc = knowledge of cognition (8), rc = regulation of cognition (11). */
+const MAI19 = [
+  [6,"rc","I think about what I really need to learn before I begin a task."],
+  [8,"rc","I set specific goals before I begin a task."],
+  [10,"kc","I know what kind of information is most important to learn."],
+  [16,"kc","I know what the teacher expects me to learn."],
+  [20,"kc","I have control over how well I learn."],
+  [21,"rc","I periodically review to help me understand important relationships."],
+  [24,"rc","I summarize what I've learned after I finish."],
+  [26,"kc","I can motivate myself to learn when I need to."],
+  [27,"kc","I am aware of what strategies I use when I study."],
+  [32,"kc","I am a good judge of how well I understand something."],
+  [33,"kc","I find myself using helpful learning strategies automatically."],
+  [35,"kc","I know when each strategy I use will be most effective."],
+  [39,"rc","I try to translate new information into my own words."],
+  [40,"rc","I change strategies when I fail to understand."],
+  [41,"rc","I use the organizational structure of the text to help me learn."],
+  [43,"rc","I ask myself if what I'm reading is related to what I already know."],
+  [44,"rc","I reevaluate my assumptions when I get confused."],
+  [50,"rc","I ask myself if I learned as much as I could have once I finish a task."],
+  [51,"rc","I stop and go back over new information that is not clear."]];
+const MAI_ANCHOR = {1:"Not at all typical of me",5:"Very typical of me"};
+const MAI = (M.mai==="pre"||M.mai==="post") ? {when:M.mai, prefix:M.mai==="pre"?"maiPre_":"maiPost_", word:M.mai==="pre"?"before":"after"} : null;
+const maiKey = n => MAI.prefix+String(n).padStart(2,"0");
+if(MAI) MAI19.forEach(([n,,t])=>{ REQ.add(maiKey(n)); M.labels[maiKey(n)]="Thinking check ("+MAI.word+"), item "+n+": "+t; });
 const need = (key,req) => !!req && REQ.has(key);
 const CONF = ["Very","Somewhat","Not sure","Not very"];
 /* Planted cases: six statements each, two wrong facts, two missing context, two fine.
@@ -133,7 +161,7 @@ const WELCOME = { title:"Welcome", label:"Before you start", phase:"Get started"
   ${M.skill?`<div class="skill-box"><p class="skill-kicker">The thinking you practice</p><p class="skill-name">${esc(M.skill.name)}</p><p>${M.skill.why}</p></div>`:""}
   <p>AI is what you practice on. Your thinking is what you build. Every module asks you to work it out yourself first, then question what AI gives back, check what matters, and explain your decision.</p>
   ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
-  <p><strong>How this module works:</strong> ${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."} Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
+  <p><strong>How this module works:</strong> ${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."}${MAI?(MAI.when==="pre"?" It starts with a short thinking check (about 5 min).":" It ends with a short thinking check (about 5 min)."):""} Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
   ${H.note("Use made-up information only. Don't enter anything personal, no student, client or customer information, and no passwords or keys, in BoodleBox or on this page.")}
   ${H.tx("name","Your name","",true)}
   <div class="code-line">${H.tx("email","Sign in with your email","Use the same email in every module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
@@ -178,6 +206,16 @@ const FEEDBACK = { title:"How the module worked", label:"Last page · about 3 mi
   ${H.radio("learnLength","Was the Learn part the right length?",["Too short","About right","Too long"])}
   ${H.ta("broke","What broke or confused you?")}
   ${H.ta("otherGroup","Would this work for a different group than yours? What would you change?")}`};
+const MAISTEP = MAI && { mai:true, title:MAI.when==="pre"?"How you usually learn":"How you learn now", label:"Thinking check · about 5 min",
+  phase:MAI.when==="pre"?"Get started":"Wrap up", nav:{marker:"C",status:"Thinking check"}, body:()=>`
+  ${MAI.when==="pre"
+    ? "<p>Before the lessons, take about five minutes to say how you usually go about learning. You'll see the same 19 statements again at the end of Module 8, so the course can see whether anything changes.</p>"
+    : "<p>You saw these statements at the start of Module 1. Don't try to remember what you chose then. Answer for how you go about learning now.</p>"}
+  <p>There are no right or wrong answers, and this isn't graded. Answer for how you actually learn, not how you think you should.</p>
+  <p><strong>For each statement, choose how typical it is of you, from 1 (not at all typical of me) to 5 (very typical of me).</strong></p>
+  ${MAI19.map(([n,,t],i)=>{ const k=maiKey(n), v=A()[k];
+    return `<fieldset class="choice-fieldset mai-item"><legend class="q field-legend">${i+1}. ${esc(t)} *</legend><div class="choices" data-reqradio="${k}">${[1,2,3,4,5].map(x=>`<label><input type="radio" name="${k}" data-k="${k}" value="${x}" ${v===String(x)?"checked":""}> ${x}${MAI_ANCHOR[x]?" · "+MAI_ANCHOR[x]:""}</label>`).join("")}</div></fieldset>`; }).join("")}
+  <p class="hint">Statements from the Metacognitive Awareness Inventory (Schraw &amp; Dennison, 1994), 19-item version (Harrison &amp; Vallin, 2018).</p>`};
 const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
   <p>${S.sent==="ok"?"Your answers were sent. Thank you for testing this module!":"Thank you for testing this module!"}</p>
   ${M.example?`<div class="example-record"><p class="skill-kicker">What a strong record looks like</p>${M.example}<p class="hint">Hold your own record up against it. Is yours as specific about what you checked, what you kept and why?</p></div>`:""}
@@ -187,7 +225,11 @@ const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
   <p><a href="./">Back to all modules</a></p>
   <p class="hint">Starting over clears your answers from this browser.</p>
   <p><button class="secondary small" id="restart">Start over</button></p>`};
-const STEPS = [WELCOME, ...M.steps, ...(M.noSide?[]:[SIDE]), FEEDBACK, DONE];
+const STEPS = [WELCOME, ...(MAI&&MAI.when==="pre"?[MAISTEP]:[]), ...M.steps, ...(M.noSide?[]:[SIDE]), ...(MAI&&MAI.when==="post"?[MAISTEP]:[]), FEEDBACK, DONE];
+/* The thinking check adds a page. Move saved progress from before it was added, so a returning learner lands on the same page. */
+if(MAI && S.maiAt===undefined){ const at=STEPS.indexOf(MAISTEP);
+  if(S.step>=at && (S.step>0 || (S.completed||[]).length)) S.step++;
+  S.completed=(S.completed||[]).map(i=>i>=at?i+1:i); S.maiAt=at; }
 const LABELS = Object.assign({name:"Name",learnerCode:"SPARK code",org:"Organization",section:"Section",consent:"Research consent",cohort:"Group"}, M.labels, {minutes:"Minutes taken",clear:"Instructions clear?",learnLength:"Learn part length",broke:"What broke or confused me",otherGroup:"Would it work for another group?"});
 
 /* Course outline: group lessons by the first word of their label. */
@@ -196,19 +238,21 @@ const LESSONS = STEPS.length-1; // the thank-you page isn't a lesson
 const PHASES = [];
 for(let i=0;i<LESSONS;i++){ const p=phaseOf(STEPS[i]); let ph=PHASES.find(x=>x.title===p); if(!ph){ ph={title:p,steps:[]}; PHASES.push(ph); } ph.steps.push(i); }
 function navLabel(i){
+  if(STEPS[i].nav) return STEPS[i].nav;
   const p=phaseOf(STEPS[i]), ph=PHASES.find(x=>x.title===p), n=ph.steps.indexOf(i)+1, many=ph.steps.length>1;
   if(p==="Get started") return {marker:"i",status:"Start"};
   if(p==="Wrap up") return {marker:"F",status:"Feedback"};
   return {marker:p[0]+(many?n:""), status:p+(many?` ${n} of ${ph.steps.length}`:"")};
 }
 
-function reviewKey(i){ return "review_"+String(i).padStart(2,"0")+"_"+STEPS[i].title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
+/* Numbered without the thinking-check page, so existing Sheet columns keep their names. */
+function reviewKey(i){ const st=STEPS[i]; if(st.mai) return "review_mai_"+MAI.when; const n=STEPS.slice(0,i).filter(s=>!s.mai).length; return "review_"+String(n).padStart(2,"0")+"_"+st.title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
 function reviewBox(i){ const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
 function chips(st){ const a=st.obj||[]; if(!a.length && !M.skill) return ""; return `<div class="chips" aria-label="SPARK objectives"><span class="chipslabel">SPARK objectives:</span>${M.skill?`<span class="chip chip-skill">Thinking: ${esc(M.skill.name)}</span>`:""}${a.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`; }
 
 function notesPanel(){
   const a=A(), skip=new Set(["name","cohort"]);
-  const keys=Object.keys(M.labels).filter(k=>a[k] && !skip.has(k));
+  const keys=Object.keys(M.labels).filter(k=>a[k] && !skip.has(k) && !/^mai(Pre|Post)_/.test(k));
   if(!keys.length) return `<p class="empty">As you answer, your notes appear here so you can refer back to them.</p>`;
   return `<dl class="notes">${keys.map(k=>`<dt>${esc(LABELS[k])}</dt><dd>${esc(a[k])}</dd>`).join("")}</dl>`;
 }
@@ -290,6 +334,11 @@ function scoreRow(row, renderAll){
     c.items.forEach(([t,type],i)=>{ const v=A()[p+(i+1)]; if(v) ans++; if(v!=="Question it") return; if(type==="fact") f++; else if(type==="context") cx++; else fa++; });
     Object.assign(row,{plantedCase:A().plantedCase,plantedOrder:c.items.map(x=>x[1]).join(","),factFound:f,contextFound:cx,falseAlarms:fa,plantedAnswered:ans}); }
   ["shiftPair","shiftFlag","round","revisitVersion","m5Found"].forEach(k=>{ if(A()[k]!==undefined) row[k]=A()[k]; });
+  if(MAI){ const P=MAI.when==="pre"?"maiPre":"maiPost";
+    const got=f=>MAI19.filter(x=>!f||x[1]===f).map(x=>Number(A()[maiKey(x[0])])).filter(x=>x>=1&&x<=5);
+    const mean=(v,n)=>v.length===n ? Math.round(v.reduce((s,x)=>s+x,0)/n*100)/100 : "";
+    row[P+"Answered"]=got().length; row[P+"KC"]=mean(got("kc"),8); row[P+"RC"]=mean(got("rc"),11); row[P+"All"]=mean(got(),19);
+    row.maiVersion="MAI-19 (Harrison & Vallin 2018), 1-5"; }
   if(typeof M.score==="function"){ try{ M.score(row,A()); }catch(e){} }
   Object.entries(M.planted||{}).forEach(([name,items])=>{ let found=0,missed=0,falseAlarm=0;
     items.forEach(([k,isPlanted])=>{ const v=A()[k]; row[k]=v||""; if(isPlanted){ if(v==="Question it") found++; else missed++; } else if(v==="Question it") falseAlarm++; });
