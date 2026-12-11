@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m7-keeping-why", finalKey: "finalRank",
+  id: "m7-keeping-why", required: ["myRank", "finalRank", "checked", "reasonSource"], finalKey: "finalRank",
   pairs: [ {id:"rank", before:"myRank", after:"finalRank", kind:"rank", bw:"Your ranking before AI", aw:"Your final ranking"} ],
   example: `<p><em>"I kept cost as the top reason. The AI ranked academic preparation first, so I looked for evidence and found a national survey where students most often named cost and work hours. I moved family obligations up because the AI raised it and the survey backed it. I rejected 'lack of motivation' because nothing I found measured it. This ranking fits community college students; at a residential university the order may differ."</em></p><p>It says what was kept, what moved and why, what was rejected with a reason, and where the ranking stops applying.</p>`, skill: { name: "Justify a decision", why: "You rank, choose and explain your reasoning so that someone else can follow it, and you say what would change your mind." },
   title: "Module 7: Keeping the Why",

@@ -171,7 +171,7 @@ Sources: ODHE SPARK SOW (Initiative 1 certificate and course description), CSCC 
 
 ## 5. Every module, page by page
 
-Legend: ✍ = written answer, ◉ = choice, ✔ = correct quick-check answer, `key` = the Sheet column. Lines under "version differs" show content that changes for that group. The Welcome, "How the module worked" and Thank you pages are the same in every module (see Part 2). The "Side by side" page is added by the engine; each module lists the pairs it can show.
+Required items are marked (required); everything else can be skipped, and quick checks are optional. Legend: ✍ = written answer, ◉ = choice, ✔ = correct quick-check answer, `key` = the Sheet column. Lines under "version differs" show content that changes for that group. The Welcome, "How the module worked" and Thank you pages are the same in every module (see Part 2). The "Side by side" page is added by the engine; each module lists the pairs it can show.
 
 ## Module 1: Thinking with AI
 
@@ -265,15 +265,15 @@ Your group gets one question that people often have an opinion on. You think fir
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What have you already heard or read about this question, and where? `priorKnow`
+- ✍ **Write:** What have you already heard or read about this question, and where? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 - ✍ **Write (required):** 1. Before you open AI: write your own answer in two or three sentences. *Hint: Your own answer gives you something to compare against.* `myAnswer`
 
 
-- ◉ **Choose (required):** How confident are you in your answer? [Very / Somewhat / Not sure / Not very] `conf1`
+- ◉ **Choose:** How confident are you in your answer? [Very / Somewhat / Not sure / Not very] `conf1`
 
 
 
@@ -288,13 +288,13 @@ Your group gets one question that people often have an opinion on. You think fir
 
 
 
-- ✍ **Write (required):** Where do the two models agree? `agree`
+- ✍ **Write:** Where do the two models agree? `agree`
 
 
-- ✍ **Write (required):** Where do they disagree, or sound more or less sure? `disagree`
+- ✍ **Write:** Where do they disagree, or sound more or less sure? `disagree`
 
 
-- ◉ **Choose (required):** As far as you can tell, where does the main difference between the answers come from? [Different facts / Different sources / A different reading of the question / Can't tell yet / They didn't differ] `diffLocus`
+- ◉ **Choose:** As far as you can tell, where does the main difference between the answers come from? [Different facts / Different sources / A different reading of the question / Can't tell yet / They didn't differ] `diffLocus`
 
 
 - ✍ **Write:** What did one include that the other left out? What did you have that neither did? `leftout`
@@ -324,13 +324,13 @@ Your group gets one question that people often have an opinion on. You think fir
 - ✍ **Write (required):** Which answer would you use, yours, one model's or a mix, and why? `useWhich`
 
 
-- ◉ **Choose (required):** How confident are you now? [Very / Somewhat / Not sure / Not very] `conf2`
+- ◉ **Choose:** How confident are you now? [Very / Somewhat / Not sure / Not very] `conf2`
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What would you need to check before trusting any of these answers? `checked`
@@ -342,15 +342,15 @@ Your group gets one question that people often have an opinion on. You think fir
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment. *Hint: Example: "I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own."* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment. *Hint: Example: "I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own."* `ack`
 
 
 **What the research says about your question (open after you've written your record)**
@@ -509,8 +509,8 @@ Using AI also has costs you don't see in the chat window. Knowing them helps you
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What do you already believe happens to what you type into this tool? Where did that belief come from? `priorKnow`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** What do you already believe happens to what you type into this tool? Where did that belief come from? `priorKnow`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 - ✍ **Write (required):** 1. Without AI: sketch in words where your prompt goes after you press Enter, and where it could be kept. *Hint: For example: my phone → the app → the company's servers → …* `sketch`
@@ -529,7 +529,7 @@ Using AI also has costs you don't see in the chat window. Knowing them helps you
 
 
 
-- ✍ **Write (required):** How did BoodleBox describe the path? What did it add to your sketch? `aiPath`
+- ✍ **Write:** How did BoodleBox describe the path? What did it add to your sketch? `aiPath`
 
 
 - ✍ **Write:** What did it say might not be true for your tool? `mightBeWrong`
@@ -542,13 +542,13 @@ Using AI also has costs you don't see in the chat window. Knowing them helps you
 
 
 
-- ✍ **Write (required):** Which claim did you check, and what does the policy actually say? *Hint: Paste the link and quote one sentence.* `policy`
+- ✍ **Write:** Which claim did you check, and what does the policy actually say? *Hint: Paste the link and quote one sentence.* `policy`
 
 
-- ◉ **Choose (required):** Training on your chats: [I turned it off / It was already off / I couldn't find the setting / I don't use this tool] `optOut`
+- ◉ **Choose:** Training on your chats: [I turned it off / It was already off / I couldn't find the setting / I don't use this tool] `optOut`
 
 
-- ◉ **Choose (required):** Would you put a class or work document into this tool? [Yes / Only with changes / No] `decideDoc`
+- ◉ **Choose:** Would you put a class or work document into this tool? [Yes / Only with changes / No] `decideDoc`
 
 
 - ✍ **Write (required):** Why, and what changes would you make first? `decideWhy`
@@ -559,13 +559,13 @@ Using AI also has costs you don't see in the chat window. Knowing them helps you
 - *(Shows the learner's earlier answer: Your sketch before AI)*
 
 
-- ✍ **Write (required):** What will you keep out of AI tools from now on, and why? `keepOut`
+- ✍ **Write:** What will you keep out of AI tools from now on, and why? `keepOut`
 
 
-- ✍ **Write (required):** What did AI add to your understanding? `aiAdded`
+- ✍ **Write:** What did AI add to your understanding? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What did you check against the source, and did the AI get it right? `checked`
@@ -574,15 +574,15 @@ Using AI also has costs you don't see in the chat window. Knowing them helps you
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment. *Hint: Example: "I used BoodleBox to explain how my prompt is handled and checked one claim in the privacy policy myself."* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment. *Hint: Example: "I used BoodleBox to explain how my prompt is handled and checked one claim in the privacy policy myself."* `ack`
 
 ### 6. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -688,7 +688,7 @@ Once you know your goal, a framework helps you say it clearly.
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What do you already know about this kind of task, and how would you usually go about it? `priorKnow`
+- ✍ **Write:** What do you already know about this kind of task, and how would you usually go about it? `priorKnow`
 
 
 
@@ -699,7 +699,7 @@ Once you know your goal, a framework helps you say it clearly.
 
 
 
-- ✍ **Write (required):** In a sentence or two, what did you get? `searchResult`
+- ✍ **Write:** In a sentence or two, what did you get? `searchResult`
 
     **2. Now write your three goal lines** for this task. Make up any details you need.
 
@@ -707,10 +707,10 @@ Once you know your goal, a framework helps you say it clearly.
 - ✍ **Write (required):** My goal `goal`
 
 
-- ✍ **Write (required):** What a good answer looks like `good`
+- ✍ **Write:** What a good answer looks like `good`
 
 
-- ✍ **Write (required):** What I'm assuming `assume`
+- ✍ **Write:** What I'm assuming `assume`
 
 
 
@@ -723,10 +723,10 @@ Once you know your goal, a framework helps you say it clearly.
 
 
 
-- ✍ **Write (required):** Put the two answers side by side. What changed, and why? `compare`
+- ✍ **Write:** Put the two answers side by side. What changed, and why? `compare`
 
 
-- ✍ **Write (required):** Did the AI suggest a different problem? Do you agree? `rightQ`
+- ✍ **Write:** Did the AI suggest a different problem? Do you agree? `rightQ`
 
 
 
@@ -761,13 +761,13 @@ Once you know your goal, a framework helps you say it clearly.
 - *(Shows the learner's earlier answer: Your revised prompt)*
 
 
-- ✍ **Write (required):** How did your question change from start to finish? `questionChanged`
+- ✍ **Write:** How did your question change from start to finish? `questionChanged`
 
 
-- ✍ **Write (required):** Which prompt would you use next time, and why? `nextTime`
+- ✍ **Write:** Which prompt would you use next time, and why? `nextTime`
 
 
-- ✍ **Write (required):** What did your own thinking add that the AI couldn't? `iContributed`
+- ✍ **Write:** What did your own thinking add that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** Before using the final answer, what would you still check, and against what (the assignment, rubric, ticket or request)? `checked`
@@ -776,15 +776,15 @@ Once you know your goal, a framework helps you say it clearly.
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment. *Hint: Example: "I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own."* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment. *Hint: Example: "I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own."* `ack`
 
 **Faculty version differs:**
 > **Your first, search-style prompt**how to write clear assignment directions
@@ -841,7 +841,7 @@ Every setting has rules about AI. The safe default is that you don't use it unti
 - *Technical:* Check whether your team requires AI-written code to be flagged in reviews.
 
 
-- ✍ **Write (required):** What's the AI rule that applies to you, and where did you find it? *Hint: If you couldn't find one, say so. That's useful to know.* `myRule`
+- ✍ **Write:** What's the AI rule that applies to you, and where did you find it? *Hint: If you couldn't find one, say so. That's useful to know.* `myRule`
 
 
 - ✍ **Write:** Name one piece of toil you could hand to AI. `toil`
@@ -868,7 +868,7 @@ Ethics are the moral standards that help us decide what's right and wrong. They 
 | **The institution** | Whose reputation or promise rests on this work? |
 
 
-- ✍ **Write (required):** Fill in the four lenses for your case. Which harm is easiest to overlook? `lensMissed`
+- ✍ **Write:** Fill in the four lenses for your case. Which harm is easiest to overlook? `lensMissed`
 
 
 - ✍ **Write:** What could this person have used AI for that would have helped under time pressure, without handing over the thinking? `helpInstead`
@@ -941,7 +941,7 @@ These four prompts put AI in a role that makes *you* do the thinking. Struggle i
 
 **Before you start** (opening lines)
 - ✍ **Write (required):** Pick your topic now. What do you already know or think about it? `priorKnow`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 
@@ -953,13 +953,13 @@ These four prompts put AI in a role that makes *you* do the thinking. Struggle i
 
 
 
-- ◉ **Choose (required):** Which prompt did you use? [Socratic Tutor / Analogy Generator / Devil's Advocate / Study Guide Architect] `promptUsed`
+- ◉ **Choose:** Which prompt did you use? [Socratic Tutor / Analogy Generator / Devil's Advocate / Study Guide Architect] `promptUsed`
 
 
 - ✍ **Write (required):** In one sentence, what do you understand now that you didn't before? `learned`
 
 
-- ✍ **Write (required):** In one sentence, what did the AI get wrong, oversimplify or leave out? *Hint: If it got nothing wrong, say what you checked to be sure.* `aiWrong`
+- ✍ **Write:** In one sentence, what did the AI get wrong, oversimplify or leave out? *Hint: If it got nothing wrong, say what you checked to be sure.* `aiWrong`
 
 ### 4. Record your reasoning
 *Record · about 11 min* · Objectives: Thinking: Decide what stays yours; Record your reasoning; Acknowledge AI use
@@ -970,10 +970,10 @@ A reasoning record shows what you did and what the AI did. It's what you'd show 
 - *(Shows the learner's earlier answer: You learned)*
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What did you check, and how? `checked`
@@ -985,15 +985,15 @@ A reasoning record shows what you did and what the AI did. It's what you'd show 
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own." Your college or employer may have its own template; use it if so.* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own." Your college or employer may have its own template; use it if so.* `ack`
 
 ### 5. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -1071,7 +1071,7 @@ AI tools sometimes state false things with full confidence. This is called **hal
 | Technical | A package or API that doesn't exist, or a fix that doesn't work | That the package exists and is safe, and that tests pass |
 
 
-- ✍ **Write (required):** In your own work, what AI error would do the most harm, and who would it affect? `worstError`
+- ✍ **Write:** In your own work, what AI error would do the most harm, and who would it affect? `worstError`
 
 
 #### Spot the problems: compare with your starting point
@@ -1163,9 +1163,9 @@ Your group gets one fixed question. People often have an opinion on it, AI may r
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** Where have you come across this question before (a class, work, the news, a friend), and what did you take from it? `priorKnow`
+- ✍ **Write:** Where have you come across this question before (a class, work, the news, a friend), and what did you take from it? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 
@@ -1190,7 +1190,7 @@ Your group gets one fixed question. People often have an opinion on it, AI may r
 - ✍ **Write (required):** What did you expect the answer to be before you asked? `topic`
 
 
-- ✍ **Write (required):** List the three claims you picked. `claims`
+- ✍ **Write:** List the three claims you picked. `claims`
 
 
 - ✍ **Write:** What changed when you flipped the perspective? `flip`
@@ -1199,33 +1199,33 @@ Your group gets one fixed question. People often have an opinion on it, AI may r
 - ✍ **Write:** What did the first answer leave out? `omitted`
 
 
-- ✍ **Write (required):** Which sources did you check against? `sources`
+- ✍ **Write:** Which sources did you check against? `sources`
 
 
-- ✍ **Write (required):** Which claim did you trace to the original, and did the original say what the AI said? `traced`
+- ✍ **Write:** Which claim did you trace to the original, and did the original say what the AI said? `traced`
 
 
-- ✍ **Write (required):** Who made that original source, and why did they make it? *Hint: For example: researchers testing a question, a company promoting a product, a survey for a news story.* `sourceIntent`
+- ✍ **Write:** Who made that original source, and why did they make it? *Hint: For example: researchers testing a question, a company promoting a product, a survey for a news story.* `sourceIntent`
 
 
 - ✍ **Write (required):** Which claims held up, which didn't, and which couldn't you confirm? `verdict`
 
 
-- ◉ **Choose (required):** Where the AI answer and the original didn't match, where did the difference come from? [Different facts / Different sources / A different reading of the question / Can't tell yet / They matched] `diffLocus`
+- ◉ **Choose:** Where the AI answer and the original didn't match, where did the difference come from? [Different facts / Different sources / A different reading of the question / Can't tell yet / They matched] `diffLocus`
 
     **Flip one thing.** Your verdict rests on details you may not have noticed: who was studied, when, where, how it was measured. Pick one and imagine it were different.
 
 
-- ✍ **Write (required):** Which detail did you pick, and what if it were different? `flipAssume`
+- ✍ **Write:** Which detail did you pick, and what if it were different? `flipAssume`
 
 
-- ◉ **Choose (required):** Would your verdict still hold? [Yes / Only partly / No / I'm not sure] `flipResult`
+- ◉ **Choose:** Would your verdict still hold? [Yes / Only partly / No / I'm not sure] `flipResult`
 
 
 - ✍ **Write:** Why? `flipWhy`
 
 
-- ◉ **Choose (required):** How confident are you in your verdict on the claim you traced? [Very / Somewhat / Not sure / Not very] `verdictConf`
+- ◉ **Choose:** How confident are you in your verdict on the claim you traced? [Very / Somewhat / Not sure / Not very] `verdictConf`
 
 
 - ✍ **Write:** What makes you that confident, or not? *Hint: Confidence should match the evidence you found, not how sure the AI sounded.* `verdictConfWhy`
@@ -1236,10 +1236,10 @@ Your group gets one fixed question. People often have an opinion on it, AI may r
 - *(Shows the learner's earlier answer: What held up)*
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What did you check, and how? Would you trust this answer for real work now? `checked`
@@ -1251,15 +1251,15 @@ Your group gets one fixed question. People often have an opinion on it, AI may r
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used ChatGPT in BoodleBox to draft an overview of [topic]. I checked three claims against [sources] and corrected one."* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used ChatGPT in BoodleBox to draft an overview of [topic]. I checked three claims against [sources] and corrected one."* `ack`
 
 ### 5. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -1323,7 +1323,7 @@ AI makes scams more convincing and more personal. Anything posted publicly can b
 - *Technical:* Likely targets: phishing for credentials and API keys, and fake package maintainers.
 
 
-- ✍ **Write (required):** Write a one or two line verification rule you'd follow before sending money, data or a login. `verifyStep`
+- ✍ **Write:** Write a one or two line verification rule you'd follow before sending money, data or a login. `verifyStep`
 
 
 - ✍ **Write:** Who would you agree a code word with, and how would you set it up without writing it anywhere public? `codeWord`
@@ -1365,7 +1365,7 @@ AI makes scams more convincing and more personal. Anything posted publicly can b
   - *Feedback:* A made-up scenario gets you the same help without exposing anyone. A story about someone else is still their data.
 
 
-- ✍ **Write (required):** Name two kinds of information from your own work or studies you won't type into an AI tool. `privacyLine`
+- ✍ **Write:** Name two kinds of information from your own work or studies you won't type into an AI tool. `privacyLine`
 
 ### 3. Lock down your accounts and AI tools
 *Learn · about 8 min* · Objectives: Thinking: Slow down under pressure; Practice basic cybersecurity; Protect your own information
@@ -1432,9 +1432,9 @@ You'll use AI as a sparring partner to practice spotting scams. Use made-up name
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** Have you, or someone you know, received a message like this? What gave it away, or didn't? `priorKnow`
+- ✍ **Write:** Have you, or someone you know, received a message like this? What gave it away, or didn't? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 
@@ -1452,7 +1452,7 @@ You'll use AI as a sparring partner to practice spotting scams. Use made-up name
 
 
 
-- ✍ **Write (required):** Which scenario did you use? `scenario`
+- ✍ **Write:** Which scenario did you use? `scenario`
 
 
 - ✍ **Write (required):** Red flags you spotted before using AI `redFlags`
@@ -1466,10 +1466,10 @@ You'll use AI as a sparring partner to practice spotting scams. Use made-up name
 - *(Shows the learner's earlier answer: Your verification rule)*
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What did you check, and how? `checked`
@@ -1481,15 +1481,15 @@ You'll use AI as a sparring partner to practice spotting scams. Use made-up name
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used Claude in BoodleBox to generate a fictional scam message for practice. The red flags and verification rule are my own."* `ack`
+- ✍ **Write:** Write a one or two sentence AI acknowledgment for this work. *Hint: Example: "I used Claude in BoodleBox to generate a fictional scam message for practice. The red flags and verification rule are my own."* `ack`
 
 ### 6. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -1535,7 +1535,7 @@ When you hand in, send or ship work, you are saying it meets the standard. If AI
 | Technical | Merging and shipping code | Flag AI-written code in pull requests, and require human review before merge |
 
 
-- ✍ **Write (required):** Where do you "sign your name" in your own work or studies? `ownIt`
+- ✍ **Write:** Where do you "sign your name" in your own work or studies? `ownIt`
 
 
 - ✍ **Write:** Write one AI rule you'd want your group or team to agree on. `teamRule`
@@ -1591,9 +1591,9 @@ A list of reasons isn't a decision. Some reasons matter more than others, and ch
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What have you seen or experienced yourself that bears on this question? `priorKnow`
+- ✍ **Write:** What have you seen or experienced yourself that bears on this question? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 
@@ -1613,7 +1613,7 @@ A list of reasons isn't a decision. Some reasons matter more than others, and ch
 - ✍ **Write (required):** Your ranking, before using AI `myRank`
 
 
-- ✍ **Write (required):** The AI's ranking (top three is enough) `aiRank`
+- ✍ **Write:** The AI's ranking (top three is enough) `aiRank`
 
 
 - ✍ **Write (required):** Your final ranking. What did you keep, change or reject, and why? `finalRank`
@@ -1627,33 +1627,33 @@ This is the full reasoning record that every SPARK module ends with. Someone rea
 - *(Shows the learner's earlier answer: Your final ranking)*
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
 - ✍ **Write (required):** What did you check, and how? `checked`
 
 
-- ✍ **Write (required):** What did you reject, and why? `rejected`
+- ✍ **Write:** What did you reject, and why? `rejected`
 
 
-- ✍ **Write (required):** What would make you change your mind? `changeMind`
+- ✍ **Write:** What would make you change your mind? `changeMind`
 
 
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write your AI acknowledgment using the five fields. *Hint: Tool(s) used / Purpose / Prompts entered / How I verified the output / How I revised it* `ack`
+- ✍ **Write:** Write your AI acknowledgment using the five fields. *Hint: Tool(s) used / Purpose / Prompts entered / How I verified the output / How I revised it* `ack`
 
 ### 5. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -1747,7 +1747,7 @@ AI changes **tasks** before it changes whole jobs. McKinsey estimated in 2023 th
 - *Technical:* Think about which coding tasks AI speeds up, and which (design, review, security) need more human attention because of it.
 
 
-- ✍ **Write (required):** Name two tasks in your work or studies AI could change, and one it shouldn't. `myTasks`
+- ✍ **Write:** Name two tasks in your work or studies AI could change, and one it shouldn't. `myTasks`
 
 
 - ✍ **Write:** Name one safeguard you'll keep, since no law will do it for you. `safeguard`
@@ -1779,7 +1779,7 @@ Decisions don't stay finished. New information arrives, and part of the job is k
     Imagine the national data most often cited on this question is corrected. The agency explains it had counted some students twice, and the corrected share of students who change majors is very different from the number you saw.
 
 
-- ◉ **Choose (required):** With this new information, do your reasons still hold? [Yes / Partly / No] `stillHolds`
+- ◉ **Choose:** With this new information, do your reasons still hold? [Yes / Partly / No] `stillHolds`
 
 
 - ◉ **Choose (required):** What will you do with your Module 5 conclusion? [Keep my conclusion / Revise it / Start over] `reopenAction`
@@ -1824,28 +1824,28 @@ Bring a real task, and use made-up or substitute data wherever real data would b
 | Technical | A small feature or script built with AI that you can fully explain |
 
 
-- ✍ **Write (required):** 1. Describe your task. `task`
+- ✍ **Write:** 1. Describe your task. `task`
 
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What do you already know about this task, and what have you tried before? `priorKnow`
+- ✍ **Write:** What do you already know about this task, and what have you tried before? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
 
 
-- ✍ **Write (required):** 2. Goal line 1: my goal `goal`
+- ✍ **Write:** 2. Goal line 1: my goal `goal`
 
 
-- ✍ **Write (required):** Goal line 2: what a good answer looks like `good`
+- ✍ **Write:** Goal line 2: what a good answer looks like `good`
 
 
-- ✍ **Write (required):** Goal line 3: what I'm assuming `assume`
+- ✍ **Write:** Goal line 3: what I'm assuming `assume`
 
 
 - ✍ **Write (required):** 3. Before AI: your first attempt or outline *Hint: Even a few bullet points.* `firstTry`
 
 
-- ◉ **Choose (required):** 4. What role will AI play? [Tutor / Critic / Organizer / Drafter / Researcher / Something else] `role`
+- ◉ **Choose:** 4. What role will AI play? [Tutor / Critic / Organizer / Drafter / Researcher / Something else] `role`
 
 
 
@@ -1862,7 +1862,7 @@ Bring a real task, and use made-up or substitute data wherever real data would b
 
 
 
-- ✍ **Write (required):** Which two challenge prompts did you use, and what did they change? `challenges`
+- ✍ **Write:** Which two challenge prompts did you use, and what did they change? `challenges`
 
 
 - ✍ **Write (required):** What did you verify, and how? `verified`
@@ -1890,25 +1890,25 @@ This is your case record. Someone reading it should be able to follow your decis
 - *(Shows the learner's earlier answer: Your first attempt, before AI)*
 
 
-- ✍ **Write (required):** What did AI add? `aiAdded`
+- ✍ **Write:** What did AI add? `aiAdded`
 
 
-- ✍ **Write (required):** What did you contribute that the AI couldn't? `iContributed`
+- ✍ **Write:** What did you contribute that the AI couldn't? `iContributed`
 
 
-- ✍ **Write (required):** What did you reject, and why? `rejected`
+- ✍ **Write:** What did you reject, and why? `rejected`
 
 
-- ✍ **Write (required):** What would make you change your mind? `changeMind`
+- ✍ **Write:** What would make you change your mind? `changeMind`
 
 
-- ✍ **Write (required):** Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently. *Hint: Three sentences is enough.* `present`
+- ✍ **Write:** Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently. *Hint: Three sentences is enough.* `present`
 
 
-- ✍ **Write (required):** Did your goal or your question change along the way? What changed it? *Hint: If it didn't change, say what you checked to be sure it was the right question.* `reframe`
+- ✍ **Write:** Did your goal or your question change along the way? What changed it? *Hint: If it didn't change, say what you checked to be sure it was the right question.* `reframe`
 
 
-- ◉ **Choose (required):** How confident are you in your final work? [Very / Somewhat / Not sure / Not very] `confFinal`
+- ◉ **Choose:** How confident are you in your final work? [Very / Somewhat / Not sure / Not very] `confFinal`
 
 
 - ✍ **Write:** What is that confidence based on? *Hint: Point to what you checked, not how sure the AI sounded.* `confFinalWhy`
@@ -1917,15 +1917,15 @@ This is your case record. Someone reading it should be able to follow your decis
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
 - **The thinking you practiced** (module skill shown again)
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 - ◉ **Choose:** Could your partner explain your reasoning back to you? [Yes / Partly / No / Didn't compare] `partnerGotMine`
 - ◉ **Choose:** Could you explain theirs back to them? [Yes / Partly / No / Didn't compare] `iGotTheirs`
 
-- ✍ **Write (required):** Write your AI acknowledgment using the five fields. *Hint: Tool(s) used / Purpose / Prompts entered / How I verified the output / How I revised it* `ack`
+- ✍ **Write:** Write your AI acknowledgment using the five fields. *Hint: Tool(s) used / Purpose / Prompts entered / How I verified the output / How I revised it* `ack`
 
 ### 6. Side by side
 *Record · about 2 min* (added by the engine to every page)
@@ -1949,15 +1949,15 @@ Shows one earlier answer next to one later answer and asks everyone the same que
 
 
 **Before you start** (opening lines)
-- ✍ **Write (required):** What have you heard or read about this before, and where? `priorKnow`
+- ✍ **Write:** What have you heard or read about this before, and where? `priorKnow`
 - ✍ **Write:** If you acted on an AI answer to this, what would be at risk, and for whom? `stakesLine`
-- ✍ **Write (required):** Finish this sentence: I'm assuming… `assumeLine`
+- ✍ **Write:** Finish this sentence: I'm assuming… `assumeLine`
 
 
 - ✍ **Write (required):** 1. Before you open AI: write your own answer in two or three sentences. `myAnswer`
 
 
-- ◉ **Choose (required):** How confident are you in your answer? [Very / Somewhat / Not sure / Not very] `conf1`
+- ◉ **Choose:** How confident are you in your answer? [Very / Somewhat / Not sure / Not very] `conf1`
 
 
 
@@ -1976,7 +1976,7 @@ Shows one earlier answer next to one later answer and asks everyone the same que
 - ✍ **Write (required):** What's your answer now, and why? `decision`
 
 
-- ◉ **Choose (required):** How confident are you now? [Very / Somewhat / Not sure / Not very] `conf2`
+- ◉ **Choose:** How confident are you now? [Very / Somewhat / Not sure / Not very] `conf2`
 
 **Faculty version differs:**
 > **Your question**Do students learn more by rereading their notes or by testing themselves?
@@ -2000,9 +2000,9 @@ Shows one earlier answer next to one later answer and asks everyone the same que
 - ◉ **Choose (required):** Where did the main reason for your final answer come from? [My own thinking / AI's suggestion, which I checked and kept / AI's suggestion, which I kept without checking / A mix] `reasonSource`
 - ✍ **Write:** One AI suggestion you didn't use, and why. `rejected` (modules that already ask this keep their own wording)
 - *(Shows the learner's "I'm assuming…" line from the start of Practice)*
-- ✍ **Write (required):** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
-- ✍ **Write (required):** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
-- ✍ **Write (required):** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
+- ✍ **Write:** Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so. `hadAssumed`
+- ✍ **Write:** When would your conclusion not hold? Name a situation, a group of people or a condition. `scopeLimit`
+- ✍ **Write:** Point to one moment in this module where you did this kind of thinking. What did you notice or decide? `skillUse`
 - ✍ **Write:** Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why? `debrief`
 
 ### 3. Since you finished
@@ -2011,7 +2011,7 @@ Shows one earlier answer next to one later answer and asks everyone the same que
 - ◉ **Choose (required):** Since you finished SPARK, which habit have you used most? [Working it out first / Questioning what AI gives back / Checking what matters / Explaining my decision / None yet] `habitMost`
 
 
-- ✍ **Write (required):** Where did you use it? Describe one time, on what task. *Hint: If none yet, say what you've been using AI for, if anything.* `habitUse`
+- ✍ **Write:** Where did you use it? Describe one time, on what task. *Hint: If none yet, say what you've been using AI for, if anything.* `habitUse`
 
 
 - ✍ **Write:** What, if anything, got in the way of using these habits? `habitNot`
@@ -2106,6 +2106,7 @@ Each change says what prompted it and whether it fixed something that worked aga
 | 10 Dec 2026 | Header bar navy on all pages; module times updated | Kristy's style choice; longer Record steps | Polish |
 | 10 Dec 2026 | Removed the M8 group that didn't see its own M5 record; everyone revisits their record | Keep the first cohort simple; a curriculum first, not an experiment | Convenience |
 | 10 Dec 2026 | Email sign-in replaces copying the SPARK code; answers sent after every lesson; objective tags spaced out and given equal weight | Kristy's first test: the code method was confusing, the Sheet showed only progress rows, the tags crowded the title | Fix |
+| 11 Dec 2026 | Only the measurement questions are required (before-AI answer, final answer, what was checked, where the main reason came from, planted marks and confidence in M1 and M5, the M8 revisit); quick checks and everything else optional | Kristy: too many required questions (21–34 per module) | Fix |
 
 ---
 

@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m2-where-it-runs", finalKey: "decideWhy",
+  id: "m2-where-it-runs", required: ["sketch", "decideWhy", "checked", "reasonSource"], finalKey: "decideWhy",
   pairs: [ {id:"keepout", before:"kept", after:"keepOut", bw:"In the first lesson", aw:"In your record"} ],
   example: `<p><em>"I'd only put a class document in after removing names and grades. The privacy policy says chats on free accounts may be used for training unless you turn it off, and I quoted the line. BoodleBox's description of the path was right in general but didn't know my account type, so I checked the setting myself. This holds for this tool on a free account; a college-licensed version may have a different agreement."</em></p><p>It quotes what was checked, separates what the AI knew from what it couldn't, and says where the decision stops.</p>`, skill: { name: "Ask what's behind the interface", why: "You trace where your words go and check what a tool says about itself against its own policy, instead of taking the explanation on trust." },
   title: "Module 2: Where AI Runs",

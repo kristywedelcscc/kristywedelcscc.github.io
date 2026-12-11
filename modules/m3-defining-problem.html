@@ -35,7 +35,7 @@ const T = {
 };
 const t = () => T[H().cohort()] || T.student;
 window.MODULE = {
-  id: "m3-defining-problem", assumeKey: "assume", finalKey: "finalPrompt",
+  id: "m3-defining-problem", required: ["goal", "finalPrompt", "checked", "reasonSource"], assumeKey: "assume", finalKey: "finalPrompt",
   pairs: [ {id:"goal", before:"goal", after:"finalPrompt", bw:"Your goal line", aw:"Your revised prompt"} ],
   example: `<p><em>"My first prompt asked for 'tips on scheduling.' Writing the goal lines showed I really needed to decide which two meetings to cut. The AI suggested the real problem was too many recurring meetings, and I agreed, because that's what my calendar showed. My revised prompt names the role, the task and the format I need. It works when I have the calendar facts; without them, the AI just guesses."</em></p><p>It shows the question moving, says why the writer agreed with the AI's reframing, and says when the prompt stops working.</p>`, skill: { name: "Question the question", why: "You make sure you're solving the right problem before you ask for an answer. A polished answer to the wrong question is still wrong." },
   title: "Module 3: Defining the Problem",

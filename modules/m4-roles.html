@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m4-roles", finalKey: "learned",
+  id: "m4-roles", required: ["priorKnow", "learned", "checked", "reasonSource"], finalKey: "learned",
   pairs: [ {id:"rule", before:"myRule", after:"learned", bw:"In the first lesson", aw:"After practice"} ],
   example: `<p><em>"I used the Socratic Tutor on opportunity cost. I had to answer four questions before it gave me anything, and on the third I realized I'd been mixing up cost and price. It oversimplified one example, so I checked my textbook. My course allows AI for study help but not for graded work, so this stays on the study side. It wouldn't work for a topic I know nothing about, because I couldn't tell when it was wrong."</em></p><p>It says what the learner did, where the learning happened, what they checked, the rule they followed and where the approach stops.</p>`, skill: { name: "Decide what stays yours", why: "You choose a role for AI that keeps the hard thinking with you, and you weigh who a use affects, not just whether it's allowed." },
   title: "Module 4: Roles for AI, and the Rules Around Them",

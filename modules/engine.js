@@ -66,6 +66,11 @@ const cohort = () => A().cohort || "";
 
 /* ---------- helpers available to module pages ---------- */
 const KCREG = {};
+/* Required items: only what the measurement needs (Kristy, 11 Dec). Everything else on a page is optional,
+   even where a page asks for it as required. Pages list theirs in M.required. */
+const REQ = new Set(["name","email","org","consent","cohort", ...(M.required||[])]);
+if(M.plantedSet){ for(let i=1;i<=6;i++) REQ.add(M.plantedSet.prefix+i); }
+const need = (key,req) => !!req && REQ.has(key);
 const CONF = ["Very","Somewhat","Not sure","Not very"];
 /* Planted cases: six statements each, two wrong facts, two missing context, two fine.
    armCases decides which case a learner meets first (M1) and second (M5). */
@@ -81,9 +86,9 @@ const CASES = {
 function caseName(slot){ if(!S.a.plantedCase){ const first=arms().armCases==="water-first"; S.a.plantedCase = (slot==="first")===first ? "water" : "habit"; } return S.a.plantedCase; }
 const H = window.H = {
   esc, A, cohort, CONFIG, COHORTS,
-  ta(key,label,hint,req){ return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><textarea id="${key}" data-k="${key}" ${req?"data-req":""}>${esc(A()[key])}</textarea>`; },
-  tx(key,label,hint,req,type){ return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><input type="${type||"text"}" id="${key}" data-k="${key}" ${req?"data-req":""} value="${esc(A()[key])}">`; },
-  radio(key,label,opts,req){ return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="choices" ${req?`data-reqradio="${key}"`:""}>${opts.map(o=>`<label><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" ${A()[key]===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset>`; },
+  ta(key,label,hint,req){ req=need(key,req); return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><textarea id="${key}" data-k="${key}" ${req?"data-req":""}>${esc(A()[key])}</textarea>`; },
+  tx(key,label,hint,req,type){ req=need(key,req); return `<label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><input type="${type||"text"}" id="${key}" data-k="${key}" ${req?"data-req":""} value="${esc(A()[key])}">`; },
+  radio(key,label,opts,req){ req=need(key,req); return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="choices" ${req?`data-reqradio="${key}"`:""}>${opts.map(o=>`<label><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" ${A()[key]===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset>`; },
   note: t => `<div class="note">${t}</div>`,
   copy(text){ return `<div class="copyrow"><div class="quote">${esc(text)}</div><button class="secondary small" data-copy="${esc(text)}">Copy</button></div>`; },
   recall(label,key){ const v=A()[key]; return v ? `<div class="recall"><b>${esc(label)}</b>${esc(v)}</div>` : ""; },
@@ -95,7 +100,7 @@ const H = window.H = {
   /* Quick check, styled like Think First's: an answer is needed to continue, with instant feedback. */
   kc(key,q,opts,correct,why){ KCREG[key]=opts[correct]; const v=A()[key]; const i=opts.indexOf(v); const ok=i===correct;
     const fb = i<0 ? "" : (ok ? "Correct. "+why : "Not quite. "+why);
-    return `<section class="quick-check" data-kc-key="${key}" aria-labelledby="${key}-title"><h3 id="${key}-title" tabindex="-1">Quick check</h3><p>${esc(q)}</p><fieldset class="choice-fieldset"><legend class="q field-legend">Choose one answer</legend><div class="choices" style="flex-direction:column">${opts.map((o,j)=>`<label><input type="radio" name="${key}" data-k="${key}" data-kc="${j===correct?"1":"0"}" value="${esc(o)}" ${v===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset><p class="hint">This is practice, not a graded test. Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${i<0?"":(ok?"correct":"retry")}" id="${key}-feedback" role="status" aria-live="polite" data-why="${esc(why)}">${esc(fb)}</p></section>`; },
+    return `<section class="quick-check" data-kc-key="${key}" aria-labelledby="${key}-title"><h3 id="${key}-title" tabindex="-1">Quick check</h3><p>${esc(q)}</p><fieldset class="choice-fieldset"><legend class="q field-legend">Choose one answer</legend><div class="choices" style="flex-direction:column">${opts.map((o,j)=>`<label><input type="radio" name="${key}" data-k="${key}" data-kc="${j===correct?"1":"0"}" value="${esc(o)}" ${v===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset><p class="hint">This is practice, not a graded test. Choose an answer to see feedback.</p><p class="quick-check-feedback ${i<0?"":(ok?"correct":"retry")}" id="${key}-feedback" role="status" aria-live="polite" data-why="${esc(why)}">${esc(fb)}</p></section>`; },
   CONF, arms, readModule, meta,
   /* Planted case: o = {slot:"first"|"second", why, conf, after} ; item keys come from M.plantedSet.prefix */
   planted(o){ const c=CASES[caseName(o.slot)], p=M.plantedSet.prefix;
@@ -320,7 +325,7 @@ function valid(){
   document.querySelectorAll("#step [data-req]").forEach(el=>{ if(!String(el.value).trim()) missing.push(el); });
   document.querySelectorAll("#step [data-reqradio]").forEach(el=>{ if(!A()[el.dataset.reqradio]) missing.push(el); });
   const em=document.querySelector("#step #email"); if(em && String(em.value).trim() && !codeFromEmail(em.value)) missing.push(em);
-  const kcMissing=[...document.querySelectorAll("#step [data-kc-key]")].filter(el=>!A()[el.dataset.kcKey]);
+  const kcMissing=[]; // quick checks are optional
   const err=document.getElementById("err");
   if(missing.length||kcMissing.length){
     err.textContent = missing.length ? (missing[0].id==="email"&&String(missing[0].value).trim() ? "Please enter a full email address, like name@example.com." : "Please fill in the items marked with *.") : "Choose an answer in the quick check to see feedback before continuing.";

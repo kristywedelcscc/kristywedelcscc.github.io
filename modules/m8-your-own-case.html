@@ -49,7 +49,7 @@ const NEWINFO = {
               irrelevant:"Imagine an AI coding tool company announces that its newest assistant is \"built with security in mind\" and shares quotes from happy customers." }
 };
 window.MODULE = {
-  id: "m8-your-own-case", assumeKey: "assume", finalKey: "decision",
+  id: "m8-your-own-case", required: ["firstTry", "decision", "verified", "reasonSource", "reconstruct", "reopenAction"], assumeKey: "assume", finalKey: "decision",
   pairs: [ {id:"first", before:"firstTry", after:"decision", bw:"Your first attempt, before AI", aw:"Your final decision"},
            {id:"m1-mind", before:"m1-thinking:changeMind", after:"changeMind", bw:"In Module 1", aw:"Today", bq:"What would change your mind?", aq:"What would make you change your mind?"} ],
   score: (row,a) => { row.revisitCohort = a.revisitCohort||""; if(a.reopenAction){ const revised = a.reopenAction!=="Keep my conclusion"; row.reopenCorrect = ((a.revisitVersion==="undermines")===revised) ? 1 : 0; } },

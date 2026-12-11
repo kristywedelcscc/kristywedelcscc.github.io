@@ -37,7 +37,7 @@ const Q = {
 };
 const q = () => Q[H().cohort()] || Q.student;
 window.MODULE = {
-  id: "checkin", finalKey: "decision",
+  id: "checkin", required: ["myAnswer", "decision", "claimChecked", "reasonSource", "habitMost"], finalKey: "decision",
   how: "One short case (about 15 min), then a few questions about what you've used since (about 5 min).",
   pairs: [ {id:"answer", before:"myAnswer", after:"decision", bw:"Your answer before AI", aw:"Your decision"},
            {id:"confidence", before:"conf1", after:"conf2", kind:"conf", bw:"Before AI", aw:"At the end", bq:"How confident are you?", aq:"How confident are you?"} ],

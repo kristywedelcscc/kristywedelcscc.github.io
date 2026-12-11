@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m5-checking", plantedSet: { prefix: "pm5_" }, finalKey: "verdict",
+  id: "m5-checking", required: ["topic", "verdict", "checked", "reasonSource", "plantedConfM5"], plantedSet: { prefix: "pm5_" }, finalKey: "verdict",
   pairs: [ {id:"expected", before:"topic", after:"verdict", bw:"What you expected before asking", aw:"What held up"} ],
   example: `<p><em>"I traced the 30% figure to the national report. It was real, but it counted students over three years, not their whole time in college, which the AI left out. The report was made by a federal statistics agency to describe students, not to sell anything. Two of my three claims held up; I couldn't confirm the third. I'm fairly confident, because I read the original table. If the survey had only covered four-year colleges, my verdict wouldn't hold for community college students."</em></p><p>It names the source, who made it and why, what the AI left out, how sure the writer is and why, and where the verdict stops.</p>`, skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
   title: "Module 5: Checking AI for Errors and Bias",

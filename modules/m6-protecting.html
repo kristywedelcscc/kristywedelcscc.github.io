@@ -27,7 +27,7 @@
 (function(){
 const H = () => window.H;
 window.MODULE = {
-  id: "m6-protecting", finalKey: "aiMissed",
+  id: "m6-protecting", required: ["redFlags", "aiMissed", "checked", "reasonSource"], finalKey: "aiMissed",
   pairs: [ {id:"flags", before:"redFlags", after:"aiMissed", bw:"Red flags you spotted before AI", aw:"After comparing with AI"} ],
   example: `<p><em>"I spotted the urgency and the login link on my own. The AI added that the sender's address didn't match the college's domain, which I'd missed. It also called the greeting a red flag, which I don't agree with, since real offices use it too. My rule: I never use a link in the message; I go to the site myself. That wouldn't stop a scam that comes by phone, so for calls I hang up and call back on a number I already have."</em></p><p>It separates what the learner caught from what AI added, rejects one AI claim with a reason, and names the case the rule doesn't cover.</p>`, skill: { name: "Slow down under pressure", why: "You notice urgency, pressure and too-good-to-be-true offers, and you verify through a channel you already trust before you act." },
   title: "Module 6: Protecting Yourself and Others",
