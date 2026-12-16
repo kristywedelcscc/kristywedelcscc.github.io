@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 7 · <a class="header-link" href="./">All modules</a></span><h1>Keeping the Why</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -31,7 +31,9 @@ window.MODULE = {
   pairs: [ {id:"rank", before:"myRank", after:"finalRank", kind:"rank", bw:"Your ranking before AI", aw:"Your final ranking"} ],
   example: `<p><em>"I kept cost as the top reason. The AI ranked academic preparation first, so I looked for evidence and found a national survey where students most often named cost and work hours. I moved family obligations up because the AI raised it and the survey backed it. I rejected 'lack of motivation' because nothing I found measured it. This ranking fits community college students; at a residential university the order may differ."</em></p><p>It says what was kept, what moved and why, what was rejected with a reason, and where the ranking stops applying.</p>`, skill: { name: "Justify a decision", why: "You rank, choose and explain your reasoning so that someone else can follow it, and you say what would change your mind." },
   title: "Module 7: Keeping the Why",
-  intro: `<p>When you hand in, send or ship work, you're saying it meets the standard, even if AI helped. In this module you learn the Signed My Name rule and three habits that keep you in charge. Then you practice making a decision with AI and recording why you made it.</p>
+  introTitle: "Who owns the final decision?",
+  intro: `<p>When you put your name on work, you own more than the final words—you own the choices behind them. If AI helped, could you still explain what you kept, what you changed, and why?</p>
+  <p>Follow a decision from first judgment to final record, and see what it takes to remain accountable for the result.</p>
   <p class="credit">Adapted from Lesson 7 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
     ownIt: "Where I sign my name",
@@ -47,7 +49,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "The Signed My Name rule", label: "Learn · about 7 min", obj: ["Take responsibility for AI-assisted work"], body: () => `
+  { navTitle: "Take responsibility", title: "The Signed My Name rule", label: "Learn · about 7 min", obj: ["Take responsibility for AI-assisted work"], body: () => `
     <p>When you hand in, send or ship work, you are saying it meets the standard. If AI gave you broken code, a made-up citation, plagiarized wording, biased content or an image with no alt text, <strong>you own the mistake, not the AI</strong>. Think of AI as a fast but sometimes reckless intern: if the intern's error goes into your report, you answer for it.</p>
     <p><strong>You're more capable than the machine.</strong> Many AI shortcuts come from worry about not being good enough. Your instructor, manager or team wants <em>your</em> thinking, and mistakes are how skills grow. AI predicts the likely next word; you bring intent, creativity and lived experience.</p>
     <h3>Three habits</h3>
@@ -65,7 +67,7 @@ window.MODULE = {
     ${H().ta("ownIt","Where do you \"sign your name\" in your own work or studies?","",true)}
     ${H().ta("teamRule","Write one AI rule you'd want your group or team to agree on.","",false)}`},
 
-  { title: "Acknowledge and cite AI", label: "Learn · about 6 min", obj: ["Acknowledge AI use"], body: () => `
+  { navTitle: "Acknowledge AI", title: "Acknowledge and cite AI", label: "Learn · about 6 min", obj: ["Acknowledge AI use"], body: () => `
     <p>Your reasoning record shows you stayed in charge. End it with an acknowledgment line. Many colleges and employers are adopting templates like this one; Columbus State's AI Acknowledgment Statement is one example. If your organization has its own template, use it.</p>
     <div class="quote"><strong>AI acknowledgment:</strong> Tool(s) used: ___ | Purpose: ___ | Prompts entered: ___ | How I verified the output: ___ | How I revised it: ___</div>
     <p><strong>Citing AI.</strong> Use the style your instructor or field requires. The two most common:</p>
@@ -85,7 +87,7 @@ window.MODULE = {
       "Add an AI acknowledgment naming the tool and how it helped, and tell your group.",
       "Take your name off the outline section."],2,"Transparency covers everyone your work affects: the group that shares the grade and the person who receives the work.")}`},
 
-  { title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
+  { navTitle: "Make your decision", title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
     <p>A list of reasons isn't a decision. Some reasons matter more than others, and choosing which is your job.</p>
     ${H().forYou({
       student:H().copy("What are the main reasons college students leave before finishing a degree?"),
@@ -104,7 +106,7 @@ window.MODULE = {
     ${H().ta("aiRank","The AI's ranking (top three is enough)","",true)}
     ${H().ta("finalRank","Your final ranking. What did you keep, change or reject, and why?","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>This is the full reasoning record that every SPARK module ends with. Someone reading it should be able to follow your decision without asking you.</p>
     ${H().recall("Your final ranking","finalRank")}
     ${H().ta("aiAdded","What did AI add?","",true)}

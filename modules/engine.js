@@ -1,5 +1,5 @@
 /* Shared engine for SPARK module pages. Each page defines window.MODULE before loading this file.
-   MODULE = { id, title, intro, steps:[{title,label,body:()=>html, obj:[]}], labels:{key:"Label"} }
+   MODULE = { id, title, intro, introTitle, steps:[{title,navTitle,label,body:()=>html, obj:[]}], labels:{key:"Label"} }
    Step labels start with "Learn", "Practice" or "Record"; the course outline groups steps by that word.
    Look and behavior follow Think First (../index.html): course outline, lesson completion, save status,
    required quick checks with feedback, skip link and focus on the lesson heading. */
@@ -25,8 +25,10 @@ M.labels = Object.assign({}, M.labels, {
 if(M.plantedSet){ for(let i=1;i<=6;i++) M.labels[M.plantedSet.prefix+i]="Statement "+i+": question it?"; }
 document.body.classList.add("module-workspace");
 const KEY = "spark-"+M.id+"-v1";
+const REVIEW_MODE = new URLSearchParams(location.search).get("review")==="1";
 let storageAvailable = true;
 let S = load();
+let setupStarted = false;
 /* Learner profile shared by every module on this site: one private code links a learner's rows across modules. */
 const PKEY="spark-learner-v1", PFIELDS=["learnerCode","email","org","section","consent"];
 /* Sign-in without a password: the same email always makes the same SPARK code, on any device.
@@ -156,22 +158,41 @@ const H = window.H = {
 };
 
 /* ---------- standard pages ---------- */
-const WELCOME = { title:"Welcome", label:"Before you start", phase:"Get started", body:()=>`
-  ${M.intro}
-  ${M.skill?`<div class="skill-box"><p class="skill-kicker">The thinking you practice</p><p class="skill-name">${esc(M.skill.name)}</p><p>${M.skill.why}</p></div>`:""}
-  <p>AI is what you practice on. Your thinking is what you build. Every module asks you to work it out yourself first, then question what AI gives back, check what matters, and explain your decision.</p>
-  ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
-  <p><strong>How this module works:</strong> ${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."}${MAI?(MAI.when==="pre"?" It starts with a short thinking check (about 5 min).":" It ends with a short thinking check (about 5 min)."):""} Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
-  ${H.note("Use made-up information only. Don't enter anything personal, no student, client or customer information, and no passwords or keys, in BoodleBox or on this page.")}
-  ${H.tx("name","Your name","",true)}
-  <div class="code-line">${H.tx("email","Sign in with your email","Use the same email in every module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
-  <p class="hint">Your SPARK code: <strong class="code-value" id="code-value">${A().email&&codeFromEmail(A().email)?esc(A().learnerCode):"appears when you enter your email"}</strong>. This is the only ID we see.</p></div>
-  ${H.tx("org","Your college, school or organization","",true)}
-  ${H.tx("section","Class, section or cohort name, if you have one","",false)}
-  ${H.radio("consent","May we use your answers, without your name, to study and improve this course?",["Yes","No"],true)}
-  <p class="hint">Your answer doesn't change anything in the module. Your name is never included in research results.</p>
-  <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Examples and activities adjust to your group. Community learners: pick Student or Workforce, whichever examples fit your life better.</span></legend>
-  <div class="choices groups" data-reqradio="cohort">${Object.entries(COHORTS).map(([k,g])=>`<label><span><input type="radio" name="cohort" data-k="cohort" value="${k}" ${cohort()===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>`};
+const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Before you start", phase:"Get started", body:()=>`
+  <section class="module-introduction">${M.intro}</section>
+  <div class="welcome-references">
+    ${moduleObjectiveDetails()}
+    <details class="secondary-content"><summary>What you'll practice</summary>
+      ${M.skill?`<p><strong>${esc(M.skill.name)}.</strong> ${M.skill.why}</p>`:""}
+      <p>AI is what you practice on. Your thinking is what you build: work it out yourself first, question what AI gives back, check what matters, and explain your decision.</p>
+    </details>
+    <details class="secondary-content" id="before-ai"><summary>Before using AI</summary>
+      <p>Check your syllabus or ask your instructor before using AI for coursework. Follow your instructor's policy. Use made-up examples only; do not enter personal, student, client, customer, or confidential information, or passwords and keys.</p>
+      <p>${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."}${MAI?(MAI.when==="pre"?" It starts with a short thinking check (about 5 min).":" It ends with a short thinking check (about 5 min)."):""}</p>
+      <p>Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
+    </details>
+  </div>
+  <section class="activity-workspace welcome-setup" aria-label="Set up your activity">
+    <p class="activity-kicker">Before you begin</p>
+    <p>Choose the learning context that will shape the examples and question you explore.</p>
+    <details class="setup-panel" id="learner-setup" ${setupStarted?"open":""}>
+      <summary class="visually-hidden">Set up the activity</summary>
+      <div class="setup-content">
+        <p class="admin-meta">Set up your learning context</p>
+        ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
+        ${H.tx("name","Your name","",true)}
+        <div class="code-line">${H.tx("email","Sign in with your email","Use the same email in every module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
+        <p class="hint">Your SPARK code: <strong class="code-value" id="code-value">${A().email&&codeFromEmail(A().email)?esc(A().learnerCode):"appears when you enter your email"}</strong>. This is the only ID we see.</p></div>
+        ${H.tx("org","Your college, school or organization","",true)}
+        ${H.tx("section","Class, section or cohort name, if you have one","",false)}
+        ${H.radio("consent","May we use your answers, without your name, to study and improve this course?",["Yes","No"],true)}
+        <p class="hint">Your answer doesn't change anything in the module. Your name is never included in research results.</p>
+        <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Examples and activities adjust to your group. Community learners: pick Student or Workforce, whichever examples fit your life better.</span></legend>
+        <div class="choices groups" data-reqradio="cohort">${Object.entries(COHORTS).map(([k,g])=>`<label><span><input type="radio" name="cohort" data-k="cohort" value="${k}" ${cohort()===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>
+      </div>
+    </details>
+  </section>
+  <div class="welcome-next"><button type="button" class="primary welcome-start" data-start-course>${setupStarted?"Continue to first lesson":"Set up activity"} <span aria-hidden="true">→</span></button></div>`};
 /* Side by side: the page compares earlier and later answers on this device and shows one pair.
    Everyone gets the same neutral question, whether or not the rules flagged anything, and no feedback afterward. */
 function val(key){ if(key.includes(":")){ const [m,k]=key.split(":"); return readModule(m)[k]||""; } return A()[key]||""; }
@@ -247,14 +268,20 @@ function navLabel(i){
 
 /* Numbered without the thinking-check page, so existing Sheet columns keep their names. */
 function reviewKey(i){ const st=STEPS[i]; if(st.mai) return "review_mai_"+MAI.when; const n=STEPS.slice(0,i).filter(s=>!s.mai).length; return "review_"+String(n).padStart(2,"0")+"_"+st.title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
-function reviewBox(i){ const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
-function chips(st){ const a=st.obj||[]; if(!a.length && !M.skill) return ""; return `<div class="chips" aria-label="SPARK objectives"><span class="chipslabel">SPARK objectives:</span>${M.skill?`<span class="chip chip-skill">Thinking: ${esc(M.skill.name)}</span>`:""}${a.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>`; }
+function reviewBox(i){ if(!REVIEW_MODE) return ""; const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
+function reviewerModeHref(){ const url=new URL(location.href); if(REVIEW_MODE) url.searchParams.delete("review"); else url.searchParams.set("review","1"); return url.pathname+url.search+url.hash; }
+function moduleObjectiveDetails(){
+  const objectives=[...new Set((M.steps||[]).reduce((all,step)=>all.concat(step.obj||[]),[]))];
+  if(!objectives.length) return "";
+  return `<details class="secondary-content objectives"><summary>Learning objectives</summary><ul>${objectives.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></details>`;
+}
 
 function notesPanel(){
-  const a=A(), skip=new Set(["name","cohort"]);
+  const a=A(), skip=new Set(["name","learnerCode","email","org","section","consent","cohort"]);
   const keys=Object.keys(M.labels).filter(k=>a[k] && !skip.has(k) && !/^mai(Pre|Post)_/.test(k));
-  if(!keys.length) return `<p class="empty">As you answer, your notes appear here so you can refer back to them.</p>`;
-  return `<dl class="notes">${keys.map(k=>`<dt>${esc(LABELS[k])}</dt><dd>${esc(a[k])}</dd>`).join("")}</dl>`;
+  const structure=`<details class="reasoning-map"><summary>See the full reasoning structure</summary><ol>${M.steps.map(step=>`<li>${esc(step.navTitle||step.title)}</li>`).join("")}</ol></details>`;
+  if(!keys.length) return `<div class="reasoning-empty"><p><strong>Your thinking starts here.</strong><span>As you work, this space becomes your personal reasoning record.</span></p></div>${structure}`;
+  return `<dl class="notes">${keys.map(k=>`<dt>${esc(LABELS[k])}</dt><dd>${esc(a[k])}</dd>`).join("")}</dl>${structure}`;
 }
 function renderOutline(){
   const done=S.completed||[], active=S.step<LESSONS?S.step:null;
@@ -262,7 +289,8 @@ function renderOutline(){
   el.innerHTML=PHASES.map(ph=>{
     const n=ph.steps.filter(i=>done.includes(i)).length, isActive=ph.steps.includes(active);
     const items=ph.steps.map(i=>{ const L=navLabel(i), d=done.includes(i);
-      return `<button type="button" data-step="${i}" ${i>0&&!cohort()?"disabled":""} aria-current="${i===active?"step":"false"}" aria-label="${esc(ph.title)}, ${esc(L.status)}: ${esc(STEPS[i].title)}${d?", complete":""}"><span class="lesson-number">${d?"✓":esc(L.marker)}</span><span><span class="lesson-title">${esc(STEPS[i].title)}</span><br><span class="lesson-status">${d?"Complete":esc(L.status)}</span></span></button>`; }).join("");
+      const navTitle=STEPS[i].navTitle||STEPS[i].title;
+      return `<button type="button" data-step="${i}" ${i>0&&!cohort()?"disabled":""} aria-current="${i===active?"step":"false"}" aria-label="${esc(ph.title)}, ${esc(L.status)}: ${esc(navTitle)}${d?", complete":""}"><span class="lesson-number">${d?"✓":esc(L.marker)}</span><span><span class="lesson-title">${esc(navTitle)}</span><br><span class="lesson-status">${d?"Complete":esc(L.status)}</span></span></button>`; }).join("");
     return `<details class="course-phase ${isActive?"active":""}"><summary><span class="course-phase-title">${esc(ph.title)}</span><span class="course-phase-current">${isActive?esc(navLabel(active).status):""}</span><span class="course-phase-count">${n}/${ph.steps.length} complete</span></summary><div class="course-phase-items">${items}</div></details>`;
   }).join("");
   el.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>goTo(Number(b.dataset.step))));
@@ -280,7 +308,7 @@ function setupNavDisclosure(){
   if(label) disclosure.append(label);
   disclosure.append(list);
   nav.replaceChildren(disclosure);
-  const media=window.matchMedia("(min-width: 701px)");
+  const media=window.matchMedia("(min-width: 901px)");
   const syncLayout=()=>document.body.classList.toggle("module-nav-collapsed",!disclosure.open);
   disclosure.addEventListener("toggle",syncLayout);
   const syncBreakpoint=event=>{ disclosure.open=event.matches; syncLayout(); };
@@ -289,28 +317,35 @@ function setupNavDisclosure(){
   if(media.addEventListener) media.addEventListener("change",syncBreakpoint);
   else media.addListener(syncBreakpoint);
 }
-function syncPhases(){ const desk=window.matchMedia("(min-width: 701px)").matches; document.querySelectorAll(".course-phase").forEach(p=>{ p.open=desk; }); }
+function syncPhases(){ const desk=window.matchMedia("(min-width: 901px)").matches; document.querySelectorAll(".course-phase").forEach(p=>{ p.open=desk; }); }
 window.addEventListener("resize",syncPhases);
 
 function render(){
   const st=STEPS[S.step], last=STEPS.length-2;
   const c=cohort();
+  const body=st.body();
+  const hasActivity=S.step>0 && /data-k=|data-reqradio=/.test(body);
+  const content=st===WELCOME?body:hasActivity?`<section class="activity-workspace"><p class="activity-kicker">Your turn</p>${body}</section>`:`<div class="narrative-reading">${body}</div>`;
   document.getElementById("step").innerHTML =
+    `<div class="lesson-content">` +
     (c && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(M.title)}</div><div class="gmeta">Your group: <strong>${esc(COHORTS[c].name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") +
-    `<p class="steplabel">${esc(st.label)}</p><h2 tabindex="-1">${esc(st.title)}</h2>${chips(st)}${st.body()}<div id="err" class="error" role="alert"></div>` +
+    `<p class="steplabel">${esc(st.label)}</p><h1 tabindex="-1">${esc(st.headline||st.title)}</h1><div class="lesson-flow lesson-step-${S.step}">${content}</div><div id="err" class="error" role="alert"></div>` +
     (st.done ? "" : reviewBox(S.step)) +
-    (st.done ? "" : `<div class="nav">${S.step>0?`<button class="secondary" id="back">Back</button>`:"<span></span>"}<button class="primary" id="next">${S.step===last?"Submit":"Next"}</button></div>`);
+    (st.done||S.step===0 ? "" : `<div class="nav"><button class="secondary" id="back">Back</button><button class="primary" id="next">${S.step===last?"Submit":"Continue"}</button></div>`) +
+    `</div>`;
   document.getElementById("notes").innerHTML=notesPanel();
   const done=(S.completed||[]).length, pct=Math.round(done/LESSONS*100);
   document.getElementById("bar").style.width=pct+"%";
   const pb=document.querySelector(".progress"); if(pb){ pb.setAttribute("aria-valuenow",String(pct)); pb.setAttribute("aria-valuetext",`${done} of ${LESSONS} lessons complete`); }
-  const pl=document.getElementById("progress-label"); if(pl) pl.textContent=`${done} of ${LESSONS} lessons complete`;
+  const pl=document.getElementById("progress-label"); if(pl) pl.textContent="Course progress";
+  const pc=document.getElementById("progress-count"); if(pc) pc.textContent=`${done}/${LESSONS}`;
+  const reviewLink=document.getElementById("review-mode-link"); if(reviewLink){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
   if(storageAvailable) save(); // keep anything a lesson fixed while rendering (planted case, revisit version)
   setSaveStatus(storageAvailable);
   renderOutline();
   wire();
 }
-function focusHeading(){ const h=document.querySelector("#step h2"); if(h) h.focus({preventScroll:true}); }
+function focusHeading(){ const h=document.querySelector("#step h1"); if(h) h.focus({preventScroll:true}); }
 function goTo(i){ S.step=Math.max(0,Math.min(STEPS.length-1,i)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading(); }
 function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)){ S.completed.push(S.step); ping(S.step); } } goTo(S.step+d); }
 /* Each finished lesson sends a progress record (where learners stop) plus the answers so far,
@@ -350,6 +385,12 @@ function updateKc(el){
   fb.textContent=(ok?"Correct. ":"Not quite. ")+why; fb.classList.toggle("correct",ok); fb.classList.toggle("retry",!ok);
 }
 function wire(){
+  const start=document.querySelector("[data-start-course]");
+  if(start) start.onclick=()=>{
+    const setup=document.getElementById("learner-setup");
+    if(!setupStarted){ setupStarted=true; if(setup) setup.open=true; start.innerHTML="Continue to first lesson <span aria-hidden=\"true\">→</span>"; if(setup) setup.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+    if(valid()) go(1,true);
+  };
   document.querySelectorAll("#step [data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
     el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(el.dataset.k==="email"){ const c=codeFromEmail(el.value); if(c){ A().learnerCode=c; setProfile("codeSource","email"); save(); } const cv=document.getElementById("code-value"); if(cv) cv.textContent=c||"appears when you enter your email"; }

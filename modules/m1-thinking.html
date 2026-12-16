@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 1 · <a class="header-link" href="./">All modules</a></span><h1>Thinking with AI</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -47,7 +47,9 @@ window.MODULE = {
            {id:"confidence", before:"conf1", after:"conf2", kind:"conf", bw:"Before AI", aw:"At the end", bq:"How confident are you?", aq:"How confident are you?"} ],
   example: `<p><em>"I'd use a mix. Both models gave a precise number, but neither named where it came from, and my own answer had no number at all. The models disagreed on how sure to be, which told me where to look. Before using any figure I'd trace it to the original survey. If a study with a clear method showed a different share, I'd change my answer. This holds for job seekers in general, not for fields that hire mostly through formal postings."</em></p><p>It names the claim, says what's missing, says what evidence would change the decision, and says where the conclusion stops.</p>`, skill: { name: "Weigh competing answers", why: "You hold your own answer up against two AI models and decide what to trust, and why. Agreement and confidence aren't evidence; you learn to notice the difference." },
   title: "Module 1: Thinking with AI",
-  intro: `<p>AI tools write fluent, confident answers. In this module you learn how they produce those answers, why "likely" isn't the same as "true," and why two models can give different answers to the same question. Then you write your own answer first and compare two models in BoodleBox.</p>
+  introTitle: "What happens when AI doesn't agree with itself?",
+  intro: `<p>Two AI models can answer the same question and sound equally sure, even when they disagree. If confidence alone can't tell you which to trust, what can your own first answer reveal?</p>
+  <p>Follow that question from the way AI generates language to the evidence behind a claim—and see how your judgment changes the comparison.</p>
   <p class="credit">The "how an LLM works" section is adapted from the introduction to the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College).</p>`,
   labels: {
     guess: "My guess at the next words",
@@ -68,7 +70,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "How an AI picks the next word", label: "Learn · about 9 min", obj: ["Explain how AI writes an answer"], body: () => `
+  { navTitle: "How AI writes", title: "How an AI picks the next word", label: "Learn · about 9 min", obj: ["Explain how AI writes an answer"], body: () => `
     <p>A large language model (LLM) writes one <strong>token</strong> at a time. A token is a word, part of a word or a punctuation mark. For each one, the model scores every possible next token by how likely it is to follow the text so far, then picks one.</p>
     ${H().table(["After the text…","Likely next tokens (example)"],[
       ["\"I like\"","you (38%) · being (25%) · the (12%) · my (1%)"],
@@ -88,7 +90,7 @@ window.MODULE = {
       "Machine learning is a way of building AI from data, and generative AI is a kind of machine learning that creates new text, images or code.",
       "ChatGPT is a model, and GPT is the app you type into."],1,"AI is the broad field, machine learning is one way to build it, and generative AI is one kind of machine learning. ChatGPT is the app; GPT models are the models behind it.")}`},
 
-  { title: "Why models disagree", label: "Learn · about 12 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
+  { navTitle: "Model differences", title: "Why models disagree", label: "Learn · about 12 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
     <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
     <ul>
       <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
@@ -104,7 +106,7 @@ window.MODULE = {
     <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
     ${H().planted({slot:"first", why:"plantedM1", conf:"plantedConfM1", after:"However many you found, you'll try a similar case in Module 5 and see what you do differently."})}`},
 
-  { title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
+  { navTitle: "Compare models", title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
     <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
     <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
     ${H().startLines({prior:"What have you already heard or read about this question, and where?", stakes:true})}
@@ -120,7 +122,7 @@ window.MODULE = {
     ${H().radio("diffLocus","As far as you can tell, where does the main difference between the answers come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They didn't differ"],true)}
     ${H().ta("leftout","What did one include that the other left out? What did you have that neither did?","",false)}`},
 
-  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("Your answer before AI","myAnswer")}
     ${H().ta("useWhich","Which answer would you use, yours, one model's or a mix, and why?","",true)}
     ${H().radio("conf2","How confident are you now?",["Very","Somewhat","Not sure","Not very"],true)}

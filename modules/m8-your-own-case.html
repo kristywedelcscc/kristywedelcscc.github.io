@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 8 · <a class="header-link" href="./">All modules</a></span><h1>Your Own Case</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -55,7 +55,9 @@ window.MODULE = {
   score: (row,a) => { row.revisitCohort = a.revisitCohort||""; if(a.reopenAction){ const revised = a.reopenAction!=="Keep my conclusion"; row.reopenCorrect = ((a.revisitVersion==="undermines")===revised) ? 1 : 0; } },
   example: `<p><em>"I planned next term's study schedule. My first outline put every subject on the same days; the AI suggested spacing them out, and I kept that because my notes from Module 4 said spacing helps me remember. I rejected its idea of studying at 6 a.m., because I work late. I checked the advice on spacing against my textbook's chapter on memory. I'm fairly confident it will work for my courses this term; if my work hours change, I'll have to redo it."</em></p><p>It shows the first attempt, what AI added, what was kept and rejected with reasons, what was checked, and when the plan would need revisiting.</p>`, skill: { name: "Run the whole process on your own", why: "You use every habit together on a task that matters to you: work it out first, question what AI gives back, check what matters and explain your decision." },
   title: "Module 8: Your Own Case",
-  intro: `<p>This is where you put the whole method to work on a real task of your own. You'll warm up with a little play, look at how AI is changing work, then plan and run your own case in BoodleBox and record it so someone else can follow your decisions.</p>
+  introTitle: "Where could AI change your work?",
+  intro: `<p>A task that matters to you might become easier with AI—but speed isn't the only measure of a good result. What would you hand off, what would you keep, and how would you know the tool actually helped?</p>
+  <p>Bring the whole method to a real case of your own, then make a record someone else can follow.</p>
   <p class="credit">Adapted from Lessons 4 and 10 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
     reconstruct: "Why I concluded what I did in Module 5",
@@ -87,7 +89,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Play to build AI intuition", label: "Learn · about 8 min", obj: ["Build a feel for how AI behaves"], body: () => `
+  { navTitle: "Build intuition", title: "Play to build AI intuition", label: "Learn · about 8 min", obj: ["Build a feel for how AI behaves"], body: () => `
     <p>Play builds <strong>AI intuition</strong>: a feel for how AI behaves across different requests. When you see how it handles a goofy request with nothing at stake, it's easier to spot when it struggles with a serious one. Pick one warm-up and spend five minutes in BoodleBox.</p>
     <ul>
       <li><strong>Skills builder:</strong> ask AI to coach you on a hobby or life skill (guitar, travel planning, cooking). Check one tip against a source you trust.</li>
@@ -110,7 +112,7 @@ window.MODULE = {
       "It shows you how the AI behaves, so you notice sooner when it struggles on a real task.",
       "It replaces the need to check answers on serious work."],1,"Play builds your own intuition. It doesn't change the model, and checking still matters.")}`},
 
-  { title: "How AI is changing work", label: "Learn · about 6 min", obj: ["Understand how AI changes work", "Use AI responsibly"], body: () => `
+  { navTitle: "AI and work", title: "How AI is changing work", label: "Learn · about 6 min", obj: ["Understand how AI changes work", "Use AI responsibly"], body: () => `
     <p>AI changes <strong>tasks</strong> before it changes whole jobs. McKinsey estimated in 2023 that current AI and other technologies could, in principle, automate work activities that take up 60 to 70% of employees' time. Goldman Sachs estimated that the equivalent of about 300 million full-time jobs worldwide are exposed to some automation. "Exposed" doesn't mean "replaced": in most jobs, some tasks change and others become more important.</p>
     <p>The skills that grow in value are the ones this course practices: defining the problem, judging output, checking claims and owning the decision.</p>
     <p><strong>You are your own safeguard.</strong> In the U.S. there's no single federal AI law. The NIST AI Risk Management Framework is voluntary guidance, and states are passing their own rules. Your college or employer's policy may be the only rule that applies, and often the person catching an AI mistake is you.</p>
@@ -127,7 +129,7 @@ window.MODULE = {
       "AI mostly changes tasks within jobs, so judgment and checking matter more.",
       "Federal law already requires AI tools to be accurate."],1,"Estimates are about tasks and exposure, not whole jobs, and the U.S. has no single federal AI law.")}`},
 
-  { title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
+  { navTitle: "Revisit a decision", title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
     const h=H(), a=h.A(), m5=h.readModule("m5-checking");
     if(!a.revisitVersion){ const ar=h.arms(); a.revisitVersion=ar.armChange; a.m5Found=m5.verdict?"1":"0"; a.revisitCohort=m5.cohort||h.cohort()||"student"; }
     const c=NEWINFO[a.revisitCohort]?a.revisitCohort:"student", show=true;
@@ -145,7 +147,7 @@ window.MODULE = {
     ${h.ta("reopenWhy","Why?","",false)}
     <details><summary>What to look for (open after you've answered)</summary><div class="reveal"><p>Some new information undermines the <em>reasons</em> behind a conclusion: a corrected number, a flawed study, a source that measured something other than what it seemed to. Some only sounds relevant: an opinion, a company's claim, or a repeat of a source you already checked. Changing your mind for the second kind is as much a mistake as ignoring the first.</p><p class="hint">Keeping your reasons written down is what makes this possible. Without a record, you can only ask whether the conclusion still feels right.</p></div></details>`; } },
 
-  { title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
+  { navTitle: "Plan your case", title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
     <p>Bring a real task, and use made-up or substitute data wherever real data would be private. Start it here, and finish it over the week if it's a bigger job.</p>
     ${H().cohortTable(["A good case"],{
       student:["A real assignment or a task from a job you want"],
@@ -173,7 +175,7 @@ window.MODULE = {
       ${H().ta("agent","When would you trust this agent alone, when would you supervise it, and when wouldn't you use it?","",false)}
     </details>`},
 
-  { title: "Record your case", label: "Record · about 13 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record your case", title: "Record your case", label: "Record · about 13 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>This is your case record. Someone reading it should be able to follow your decisions without asking you.</p>
     ${H().recall("Your task","task")}
     ${H().recall("Your first attempt, before AI","firstTry")}

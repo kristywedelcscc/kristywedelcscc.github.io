@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 3 · <a class="header-link" href="./">All modules</a></span><h1>Defining the Problem</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -39,7 +39,9 @@ window.MODULE = {
   pairs: [ {id:"goal", before:"goal", after:"finalPrompt", bw:"Your goal line", aw:"Your revised prompt"} ],
   example: `<p><em>"My first prompt asked for 'tips on scheduling.' Writing the goal lines showed I really needed to decide which two meetings to cut. The AI suggested the real problem was too many recurring meetings, and I agreed, because that's what my calendar showed. My revised prompt names the role, the task and the format I need. It works when I have the calendar facts; without them, the AI just guesses."</em></p><p>It shows the question moving, says why the writer agreed with the AI's reframing, and says when the prompt stops working.</p>`, skill: { name: "Question the question", why: "You make sure you're solving the right problem before you ask for an answer. A polished answer to the wrong question is still wrong." },
   title: "Module 3: Defining the Problem",
-  intro: `<p>A well-written prompt for the wrong question still gets the wrong answer. In this module you learn to write three goal lines before you ask, then shape the prompt with a framework (RTF or CO-STAR). Then you try the same task twice, once like a search and once with your own thinking, and see what changes.</p>
+  introTitle: "How do you make a prompt useful?",
+  intro: `<p>A polished answer can still solve the wrong problem. What if the missing ingredient isn't a clever prompt, but a clearer account of what you need and why?</p>
+  <p>See how a question changes when you make its purpose, audience, and constraints visible before asking AI.</p>
   <p class="credit">Adapted from Lesson 9 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), by Mary Reiter.</p>`,
   labels: {
     wrongQ: "The question the manager should have asked",
@@ -59,7 +61,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Goal lines come first", label: "Learn · about 10 min", obj: ["Define the problem before you ask", "Catch the wrong question"], body: () => `
+  { navTitle: "Define the goal", title: "Goal lines come first", label: "Learn · about 10 min", obj: ["Define the problem before you ask", "Catch the wrong question"], body: () => `
     <p>Most weak AI answers come from weak questions. Before you open AI, write three short lines:</p>
     <ol>
       <li><strong>My goal:</strong> what you're actually trying to get done, and why.</li>
@@ -82,7 +84,7 @@ window.MODULE = {
       "It should have used a framework like RTF."],1,"The email is accurate and well written, and it still won't fix late timesheets if people are being logged out. Your goal line and your assumption line are where you catch this.")}
     ${H().ta("wrongQ","What question should the manager have asked first?","",false)}`},
 
-  { title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", obj: ["Write a structured prompt"], body: () => `
+  { navTitle: "Structure the prompt", title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", obj: ["Write a structured prompt"], body: () => `
     <p>Once you know your goal, a framework helps you say it clearly.</p>
     <p><strong>RTF: Role, Task, Format.</strong> Tell the AI who to act as, what to do, and how to give you the answer.</p>
     ${H().cohortTable(["Role","Task","Format"],{
@@ -99,7 +101,7 @@ window.MODULE = {
       "Decide whether you're asking the right question",
       "Say what form you want the answer in"],1,"Only you can decide what problem you're solving. That's what the goal lines are for.")}`},
 
-  { title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
+  { navTitle: "Compare prompts", title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
     <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>
     ${H().startLines({prior:"What do you already know about this kind of task, and how would you usually go about it?", noAssume:true})}
     <ol>
@@ -121,7 +123,7 @@ window.MODULE = {
     </ol>
     ${H().ta("finalPrompt","Your revised prompt","",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <div class="recall"><b>Your first, search-style prompt</b>${H().esc(t().search)}</div>
     ${H().recall("Your revised prompt","finalPrompt")}
     ${H().ta("questionChanged","How did your question change from start to finish?","",true)}

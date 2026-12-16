@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 4 · <a class="header-link" href="./">All modules</a></span><h1>Roles for AI, and the Rules Around Them</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -31,7 +31,9 @@ window.MODULE = {
   pairs: [ {id:"rule", before:"myRule", after:"learned", bw:"In the first lesson", aw:"After practice"} ],
   example: `<p><em>"I used the Socratic Tutor on opportunity cost. I had to answer four questions before it gave me anything, and on the third I realized I'd been mixing up cost and price. It oversimplified one example, so I checked my textbook. My course allows AI for study help but not for graded work, so this stays on the study side. It wouldn't work for a topic I know nothing about, because I couldn't tell when it was wrong."</em></p><p>It says what the learner did, where the learning happened, what they checked, the rule they followed and where the approach stops.</p>`, skill: { name: "Decide what stays yours", why: "You choose a role for AI that keeps the hard thinking with you, and you weigh who a use affects, not just whether it's allowed." },
   title: "Module 4: Roles for AI, and the Rules Around Them",
-  intro: `<p>In this module you decide what role AI plays in your work: tutor, explainer, critic or organizer. You'll also learn how to check the rules first and how to judge whether a use is fair to the people it affects.</p>
+  introTitle: "When should AI take a role—and who sets the rules?",
+  intro: `<p>AI can explain, coach, organize, or critique—but giving it a role also changes who does the thinking and who is affected by the result. Who should set those boundaries?</p>
+  <p>Explore the rules and responsibilities behind different roles, then decide where AI can help without taking over what matters.</p>
   <p class="credit">The ethics and learning-prompt sections are adapted from Lessons 4 and 6 of the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), written by Mary Reiter.</p>`,
   labels: {
     myRule: "The AI rule where I work or study",
@@ -49,7 +51,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Know the rules first", label: "Learn · about 5 min", obj: ["Use AI within the rules of your setting"], body: () => `
+  { navTitle: "Know the rules", title: "Know the rules first", label: "Learn · about 5 min", obj: ["Use AI within the rules of your setting"], body: () => `
     <p>Every setting has rules about AI. The safe default is that you don't use it until you know the rules allow it. Many colleges say you may not use generative AI for coursework unless the instructor explicitly allows it. Columbus State is one example.</p>
     <p>Many places also use a <strong>traffic-light model</strong>. In Columbus State's version, red means AI is prohibited. Yellow means AI is allowed only for the tasks the assignment names. Green means AI use is encouraged, as long as you document your use and check the output. Employers and school districts are adopting similar tiers.</p>
     <p><strong>Keep two ideas apart.</strong> The rules tell you what's <em>allowed</em>. Inside what's allowed, you still choose what to hand to AI: <em>offload the toil, not the thinking</em>.</p>
@@ -69,7 +71,7 @@ window.MODULE = {
     ${H().ta("toil","Name one piece of toil you could hand to AI.","",false)}
     ${H().ta("thinking","Name one piece of thinking you'd keep for yourself.","",false)}`},
 
-  { title: "Is it fair? The four lenses", label: "Learn · about 8 min", obj: ["Judge the ethics of an AI use"], body: () => {
+  { navTitle: "Ethical lenses", title: "Is it fair? The four lenses", label: "Learn · about 8 min", obj: ["Judge the ethics of an AI use"], body: () => {
     const c = H().cohort();
     const cases = {
       student:"Mark, a single father of three, has a psychology paper on attachment due and no time. A friend says ChatGPT wrote their essay. Mark has ChatGPT write his paper, pastes it in and submits it as his own. He gets an A.",
@@ -104,7 +106,7 @@ window.MODULE = {
       "\"Write a discussion post about this week's reading.\""],1,"Asking for problems without a rewrite keeps the fixing, and the learning, with you.")}
     ${H().note("<strong>Am I making excuses?</strong> If you're working hard to justify a use, that's a red flag that your conscience doesn't agree. When the rules are unclear, ask first.")}`; }},
 
-  { title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
+  { navTitle: "Use AI as a tutor", title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
     <p>These four prompts put AI in a role that makes <em>you</em> do the thinking. Struggle is part of how skills stick, so pick a prompt that keeps the hard part with you.</p>
     ${H().table(["Role","Prompt to adapt"],[
       ["<strong>Socratic Tutor</strong>",H().copy("I'm learning about [concept]. Don't give me the definition. Ask me questions, one at a time, to help me work it out.")],
@@ -127,7 +129,7 @@ window.MODULE = {
     ${H().ta("learned","In one sentence, what do you understand now that you didn't before?","",true)}
     ${H().ta("aiWrong","In one sentence, what did the AI get wrong, oversimplify or leave out?","If it got nothing wrong, say what you checked to be sure.",true)}`},
 
-  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     <p>A reasoning record shows what you did and what the AI did. It's what you'd show an instructor, manager or reviewer who asks how the work was made.</p>
     ${H().recall("You learned","learned")}
     ${H().ta("aiAdded","What did AI add?","",true)}

@@ -502,7 +502,7 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
   body.module-workspace .hright{flex:1 1 100%;gap:8px}
   body.module-workspace .progress-wrap{grid-template-columns:minmax(100px,1fr);max-width:none;flex:1}
   body.module-workspace .progress-label,body.module-workspace .save-status{font-size:.65rem}
-  body.module-workspace>.course-nav{position:static;max-height:none;padding:8px 14px;border-right:0;border-bottom:1px solid var(--line)}
+  body.module-workspace>.course-nav{position:static;align-self:stretch;width:auto;max-width:none;box-sizing:border-box;max-height:none;padding:8px 14px;border-right:0;border-bottom:1px solid var(--line)}
   body.module-workspace .module-nav-disclosure>summary{min-height:42px;margin:0;color:var(--brand);font-size:.72rem;writing-mode:horizontal-tb}
   body.module-workspace.module-nav-collapsed>.course-nav{padding:8px 14px}
   body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px}
@@ -728,3 +728,496 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .checkin-note{margin:18px 0 0;color:var(--muted);font-size:.95rem}
 .code-line .hint{margin-top:6px}
 .code-value{color:var(--brand);letter-spacing:.03em}
+
+/* Shared learning-workspace content system for every module lesson. */
+:root{
+  --workspace-content-width:1000px;
+  --workspace-pad:32px;
+  --workspace-title-size:28px;
+  --workspace-section-size:21px;
+  --workspace-control-height:42px;
+  --workspace-control-size:14px;
+}
+body.module-workspace>.site-header{min-height:64px;padding:6px 16px;border-bottom-width:2px}
+body.module-workspace>.site-header .wrap{
+  max-width:1600px;
+  margin:0 auto;
+  padding-left:230px;
+  align-items:center;
+  gap:12px 20px;
+}
+body.module-workspace .site-header h1{
+  font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+}
+body.module-workspace .site-header .eyebrow{font-size:.64rem}
+body.module-workspace .hright{gap:10px}
+body.module-workspace .progress-wrap{max-width:180px;grid-template-columns:minmax(120px,1fr)}
+body.module-workspace .progress-label,body.module-workspace .save-status{font-size:.68rem}
+body.module-workspace .resetbtn{padding:4px 8px;font-size:.75rem}
+body.module-workspace #step{
+  padding:var(--workspace-pad) clamp(24px,3vw,var(--workspace-pad)) 24px;
+  background:#fff;
+}
+body.module-workspace #step>.lesson-content{
+  width:min(100%,var(--workspace-content-width));
+  margin:0 auto;
+  color:var(--ink);
+  font-size:.9375rem;
+  line-height:1.55;
+}
+body.module-workspace #step .module-introduction{max-width:760px;margin:0 0 24px}
+body.module-workspace #step .module-introduction>p{max-width:760px}
+body.module-workspace #step .module-introduction .credit{font-size:.8125rem}
+body.module-workspace #step .editorial-section{margin:28px 0}
+body.module-workspace #step .narrative-eyebrow,
+body.module-workspace #step .activity-eyebrow{
+  margin:0 0 6px;
+  color:var(--accent);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+body.module-workspace #step .scenario-intro,
+body.module-workspace #step .activity-intro{max-width:760px;margin:0 0 20px}
+body.module-workspace #step .steplabel{
+  margin:0 0 6px;
+  color:var(--accent);
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.06em;
+}
+body.module-workspace #step .lesson-content>h1,
+body.module-workspace #step .lesson-content>h2{
+  margin:0 0 12px;
+  color:var(--spark);
+  font:600 clamp(26px,2.4vw,var(--workspace-title-size))/1.25 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+}
+body.module-workspace #step h3{
+  color:var(--spark);
+  font:600 clamp(20px,2vw,var(--workspace-section-size))/1.35 Georgia,"Times New Roman",serif;
+  letter-spacing:-.01em;
+}
+body.module-workspace #step .lesson-section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:24px 0 10px!important;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+body.module-workspace #step .lesson-section-title span{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 28px;
+  width:28px;
+  height:24px;
+  border-radius:4px;
+  background:var(--action-soft);
+  color:var(--accent);
+  font:700 12px/1 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+}
+body.module-workspace #step label.q,
+body.module-workspace #step .field-legend{
+  margin:14px 0 6px;
+  color:var(--ink);
+  font-size:var(--workspace-control-size);
+  font-weight:600;
+}
+body.module-workspace #step .hint{font-size:.8125rem;line-height:1.45}
+body.module-workspace #step textarea,
+body.module-workspace #step input[type="text"],
+body.module-workspace #step input[type="number"],
+body.module-workspace #step input[type="email"],
+body.module-workspace #step input[type="password"]{
+  width:100%;
+  min-height:var(--workspace-control-height);
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  box-shadow:none;
+  font-size:var(--workspace-control-size);
+}
+body.module-workspace #step textarea{min-height:96px}
+body.module-workspace #step .choices{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:6px;
+}
+body.module-workspace #step .choices label{
+  min-height:40px;
+  padding:7px 10px;
+  border-color:var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  font-size:var(--workspace-control-size);
+  line-height:1.4;
+}
+body.module-workspace #step .choices label:has(input:checked){background:var(--action-soft);border-color:var(--accent)}
+body.module-workspace #step .choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+body.module-workspace #step .groups{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+body.module-workspace #step .groups label{min-height:40px}
+body.module-workspace #step .note,
+body.module-workspace #step .cohort{
+  padding:10px 12px;
+  border:0;
+  border-left:3px solid var(--accent);
+  border-radius:0;
+  background:var(--action-soft);
+  color:var(--spark);
+  box-shadow:none;
+}
+body.module-workspace #step .side-by-side{gap:20px;margin:24px 0}
+body.module-workspace #step .side-by-side .side{
+  padding:12px 0;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+body.module-workspace #step .example-record{
+  padding:12px 14px;
+  border:0;
+  border-left:3px solid var(--accent);
+  border-radius:0;
+  background:var(--action-soft);
+}
+body.module-workspace #step .reveal{padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0}
+body.module-workspace #step .narrative-transition,
+body.module-workspace #step .module-synthesis{
+  margin:28px 0 0;
+  padding:18px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+body.module-workspace #step .nav{
+  position:sticky;
+  bottom:0;
+  z-index:4;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  margin:24px 0 0;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:rgba(255,255,255,.97);
+  box-shadow:none;
+  backdrop-filter:none;
+}
+body.module-workspace #step .nav button{
+  min-width:0;
+  min-height:36px;
+  padding:7px 12px;
+  font-size:.875rem;
+}
+body.module-workspace #step .nav button.primary{color:#fff}
+body.module-workspace #step .nav button.primary:disabled{
+  border-color:#55717a;
+  background:#55717a;
+  color:#fff;
+  opacity:1;
+}
+body.module-workspace #step .nav button:first-child:last-child{margin-left:auto}
+body.module-workspace #step .quote{font-size:1rem}
+body.module-workspace #step .review{border-color:var(--line);border-radius:var(--radius-sm);background:var(--surface-soft)}
+@media (min-width:901px){
+  body.module-workspace.module-nav-collapsed>.site-header .wrap{padding-left:56px}
+}
+@media (max-width:1100px){
+  body.module-workspace>.site-header .wrap{padding-left:205px}
+}
+@media (min-width:901px) and (max-width:1100px){
+  body.module-workspace.module-nav-collapsed>.site-header .wrap{padding-left:56px}
+}
+@media (max-width:900px){
+  body.module-workspace>.site-header .wrap{padding-left:0}
+  body.module-workspace{display:block;min-height:100vh}
+  body.module-workspace>.course-nav{position:static;max-height:none;padding:8px 14px;border-right:0;border-bottom:1px solid var(--line)}
+  body.module-workspace .module-nav-disclosure>summary{min-height:42px;margin:0;color:var(--brand);font-size:.72rem;writing-mode:horizontal-tb}
+  body.module-workspace.module-nav-collapsed>.course-nav{padding:8px 14px}
+  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px}
+  body.module-workspace .course-nav-label{display:none}
+  body.module-workspace .course-nav-list{display:block}
+  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px;width:100%;padding:0 6px;writing-mode:horizontal-tb}
+  body.module-workspace .course-phase{margin:0 0 6px;padding:0 8px}
+  body.module-workspace .course-phase summary{min-height:40px}
+  body.module-workspace .course-phase-items{grid-template-columns:1fr 1fr;gap:2px 8px;padding-bottom:8px}
+  body.module-workspace .course-nav button{min-height:48px;padding:5px 6px;font-size:.72rem}
+  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px;width:100%;padding:0 6px;writing-mode:horizontal-tb}
+  body.module-workspace main.wrap:not(.single){display:grid;grid-template-columns:minmax(0,1fr);padding:0}
+  body.module-workspace #step{min-height:0;padding:24px clamp(20px,4vw,32px)}
+  body.module-workspace main.wrap:not(.single)>aside{grid-column:1;padding:12px 20px;border-top:1px solid var(--line);border-left:0}
+  body.module-workspace main.wrap:not(.single)>aside .card{position:static;max-height:none}
+}
+@media (max-width:700px){
+  body.module-workspace #step{padding:24px 20px}
+  body.module-workspace #step>.lesson-content>h1,
+  body.module-workspace #step>.lesson-content>h2{font-size:26px}
+  body.module-workspace #step .nav button{flex:0 0 auto}
+  body.module-workspace .site-header h1{font-size:.95rem}
+}
+@media (max-width:640px){
+  body.module-workspace #step .lesson-section-title{gap:8px}
+  body.module-workspace #step .side-by-side{grid-template-columns:1fr}
+}
+body.module-workspace>.site-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  justify-self:stretch;
+  width:100%;
+  box-sizing:border-box;
+  max-width:1600px;
+  min-height:64px;
+  margin:8px auto 0;
+  padding:0 16px;
+  border:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  border-radius:8px 8px 0 0;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:none;
+}
+body.module-workspace>.site-header:after{display:none}
+body.module-workspace>.site-header .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:62px;
+  max-width:none;
+  margin:0;
+  padding:0;
+  flex-wrap:nowrap;
+}
+body.module-workspace .header-brand{display:flex;align-items:center;gap:14px;min-width:0}
+body.module-workspace .brand-mark{color:var(--brand);font-size:.98rem;font-weight:800;letter-spacing:.06em;text-decoration:none}
+body.module-workspace .brand-divider{width:1px;height:24px;background:var(--line);flex:0 0 1px}
+body.module-workspace .brand-tagline{color:#546a72;font-size:.78rem;white-space:nowrap}
+body.module-workspace .header-link{margin:0 0 0 8px;color:var(--accent);font-size:.72rem;text-decoration:none;white-space:nowrap}
+body.module-workspace .header-link:hover{text-decoration:underline;text-underline-offset:3px}
+body.module-workspace .hright{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto}
+body.module-workspace .progress-wrap{
+  display:grid;
+  grid-template-columns:minmax(100px,1fr) auto;
+  grid-template-areas:"label count" "bar bar";
+  align-items:center;
+  gap:4px 10px;
+  width:170px;
+  max-width:170px;
+  flex:0 1 170px;
+}
+body.module-workspace .progress-label{grid-area:label;grid-column:auto;margin:0;color:#536871;font-size:.65rem;line-height:1.2;text-align:left;white-space:nowrap}
+body.module-workspace #progress-count{grid-area:count;color:#435b64;font-size:.67rem;font-weight:600}
+body.module-workspace .progress{grid-area:bar;min-width:0;width:100%;height:3px;background:#dce6e9}
+body.module-workspace .progress span{background:var(--accent)}
+body.module-workspace .options{position:relative;flex:0 0 auto}
+body.module-workspace .options summary{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:5px;color:#425962;font-size:1.35rem;line-height:1;cursor:pointer}
+body.module-workspace .options summary:hover,
+body.module-workspace .options[open] summary{background:#edf3f4}
+body.module-workspace .options-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:25;min-width:190px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+body.module-workspace .options-menu .save-status{display:block;min-width:0;margin:0 0 6px;color:var(--muted);font-size:.75rem;white-space:normal}
+body.module-workspace .options-menu .save-status.unsaved{color:#8e3131}
+body.module-workspace .options-menu .backup-link{color:var(--accent);font-size:.75rem}
+body.module-workspace .options-menu .resetbtn{width:100%;padding:7px 8px;border:0;border-radius:5px;text-align:left;color:#425962;font-size:.8rem}
+body.module-workspace .options-menu .resetbtn:hover{background:#edf3f4}
+@media (max-width:600px){
+  body.module-workspace>.site-header .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 12px;padding:8px 0}
+  body.module-workspace .header-brand{gap:10px}
+  body.module-workspace .header-link{margin-left:2px}
+  body.module-workspace .hright{width:100%;justify-content:space-between}
+  body.module-workspace .progress-wrap{width:calc(100% - 46px);max-width:none;flex:1}
+}
+
+/* Shared narrative workspace and sidebar hierarchy */
+:root{--sidebar-label-size:.68rem;--sidebar-copy-size:.78rem}
+body.module-workspace>.site-header{
+  margin:0 auto;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+}
+body.module-workspace>.site-header .wrap{padding-left:0}
+body.module-workspace .course-nav-label,
+body.module-workspace .course-phase summary{font-size:var(--sidebar-label-size)}
+body.module-workspace .course-nav button{font-size:var(--sidebar-copy-size)}
+body.module-workspace main.wrap:not(.single)>aside .card h2{
+  color:var(--accent);
+  font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+}
+body.module-workspace .notes dt,
+body.module-workspace .reasoning-map summary{font-size:var(--sidebar-label-size)}
+body.module-workspace .notes dd{font-size:var(--sidebar-copy-size);line-height:1.45}
+body.module-workspace .module-nav-disclosure>summary{
+  color:var(--accent);
+  font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+  text-transform:none;
+}
+body.module-workspace .module-nav-disclosure{margin:0}
+body.module-workspace #step>.lesson-content{max-width:1000px}
+body.module-workspace #step .module-introduction,
+body.module-workspace #step .module-introduction>p{max-width:70ch}
+body.module-workspace #step .lesson-content>h1{max-width:30ch}
+body.module-workspace #step .lesson-flow>p:not(.activity-intro){max-width:70ch}
+body.module-workspace #step .lesson-section-title{
+  gap:0;
+  margin:28px 0 10px!important;
+  padding-top:0;
+  border-top:0;
+}
+body.module-workspace #step .lesson-section-title span{display:none}
+body.module-workspace #step .welcome-actions{max-width:760px;margin:0 0 18px}
+body.module-workspace #step .welcome-start{
+  min-height:40px;
+  padding:8px 13px;
+  font-size:.875rem;
+}
+body.module-workspace #step .welcome-actions .secondary-content{margin:0;padding:0;border:0}
+body.module-workspace #step .lesson-flow .welcome-actions .secondary-content{
+  padding:0;
+  border:0;
+}
+body.module-workspace #step .welcome-actions .secondary-content summary{
+  padding:10px 0;
+  color:#51666e;
+  font:600 .85rem/1.4 "Inter",Arial,Helvetica,sans-serif;
+}
+body.module-workspace #step .welcome-actions .secondary-content>p,
+body.module-workspace #step .welcome-actions .secondary-content>ul{max-width:70ch;font-size:.875rem}
+body.module-workspace #step .setup-panel:not([open]){display:none}
+body.module-workspace #step .setup-panel[open]{margin:18px 0 0;padding:0;border:0}
+body.module-workspace #step .setup-panel>.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+body.module-workspace #step .setup-panel[open] .setup-content{
+  max-width:760px;
+  padding:12px 16px 16px;
+  background:#f7f9fa;
+}
+body.module-workspace #step .admin-meta{margin:0;color:var(--muted);font-size:.72rem}
+body.module-workspace #step .safety-guidance .note{margin:12px 0 16px;font-size:.82rem}
+body.module-workspace #step .setup-content input[type="text"],
+body.module-workspace #step .setup-content input[type="email"],
+body.module-workspace #step .setup-content .choices{max-width:620px}
+body.module-workspace #step .nav{
+  position:static;
+  margin:24px 0 0;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+  background:transparent;
+}
+body.module-workspace #step .nav.welcome-nav-hidden{display:none}
+.reasoning-empty{margin:8px 0 18px}
+.reasoning-empty p{margin:0;color:var(--muted);font-size:.75rem;line-height:1.45}
+.reasoning-empty strong,.reasoning-empty span{display:block}
+.reasoning-empty strong{margin-bottom:3px;color:#425962;font-size:.78rem}
+.reasoning-map{margin:14px 0 0;padding:0;border:0}
+.reasoning-map summary{color:#607982;font-size:var(--sidebar-label-size)}
+.reasoning-map ol{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.72rem;line-height:1.4}
+body.module-workspace .save-status{margin-top:14px;padding-top:0;border-top:0}
+body.module-workspace #step .lesson-content.lesson-step-0 .quick-check{margin-top:24px;padding-top:0;border-top:0}
+@media (max-width:600px){
+  body.module-workspace #step .setup-panel[open] .setup-content{padding:10px 12px 14px}
+}
+
+/* Learning-space visual grammar shared by every module. */
+:root{--sidebar-canvas:#f5f7f8;--activity-canvas:#f2f5f6;--reading-measure:720px;--activity-measure:880px}
+body.module-workspace>.course-nav,
+body.module-workspace main.wrap:not(.single)>aside{background:var(--sidebar-canvas)}
+body.module-workspace #step{background:#fff}
+body.module-workspace #step>.lesson-content{width:min(100%,920px);max-width:920px;margin:0 auto}
+body.module-workspace #step .narrative-reading,
+body.module-workspace #step .module-introduction{max-width:var(--reading-measure)}
+body.module-workspace #step .narrative-reading>p,
+body.module-workspace #step .module-introduction>p{max-width:68ch}
+body.module-workspace #step .activity-workspace{
+  width:100%;
+  max-width:var(--activity-measure);
+  margin:24px auto;
+  padding:20px clamp(16px,2.4vw,24px);
+  border:0;
+  border-radius:8px;
+  background:var(--activity-canvas);
+}
+body.module-workspace #step .activity-workspace:has(.side-by-side,.paired-work,.comparison-studio,.model-compare,.research-findings){max-width:none}
+body.module-workspace #step .activity-kicker{
+  margin:0 0 10px;
+  color:var(--accent);
+  font:700 .68rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+body.module-workspace #step .activity-workspace>p:not(.activity-kicker){max-width:70ch}
+body.module-workspace #step .activity-workspace .field,
+body.module-workspace #step .activity-workspace textarea,
+body.module-workspace #step .activity-workspace input[type="text"],
+body.module-workspace #step .activity-workspace input[type="number"],
+body.module-workspace #step .activity-workspace input[type="email"],
+body.module-workspace #step .activity-workspace input[type="password"]{max-width:760px}
+body.module-workspace #step .activity-workspace .choices{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  width:100%;
+  max-width:680px;
+  gap:8px;
+}
+body.module-workspace #step .activity-workspace .choices:not(.groups)>label:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+body.module-workspace #step .activity-workspace .note{
+  padding:0 0 0 12px;
+  border:0;
+  border-left:2px solid var(--teal);
+  border-radius:0;
+  background:transparent;
+  color:#45616a;
+  box-shadow:none;
+}
+body.module-workspace #step .welcome-references{max-width:var(--reading-measure);margin:18px 0}
+body.module-workspace #step .welcome-references .secondary-content{margin:0;padding:0;border:0}
+body.module-workspace #step .welcome-references .secondary-content summary{
+  padding:9px 0;
+  color:#51666e;
+  font:600 .82rem/1.4 "Inter",Arial,Helvetica,sans-serif;
+}
+body.module-workspace #step .welcome-references .secondary-content>p,
+body.module-workspace #step .welcome-references .secondary-content>ul{max-width:70ch;font-size:.875rem}
+body.module-workspace #step .setup-panel:not([open]){display:none}
+body.module-workspace #step .setup-panel[open]{margin:0;padding:0;border:0}
+body.module-workspace #step .setup-panel[open] .setup-content{max-width:760px;padding:0;background:transparent}
+body.module-workspace #step .welcome-next{display:flex;justify-content:flex-end;max-width:var(--activity-measure);margin:16px auto 0}
+body.module-workspace #step .welcome-next .primary{min-width:132px;color:#fff}
+body.module-workspace #step .nav{
+  position:static;
+  width:100%;
+  max-width:var(--activity-measure);
+  margin:26px auto 0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+body.module-workspace #step .nav .primary{color:#fff}
+body.module-workspace #step .review{margin:18px auto 0;padding:0;border:0;background:transparent}
+body.module-workspace #step .review summary,
+body.module-workspace #step .review .hint{color:#74848a;font-size:.72rem}
+body.module-workspace .review-mode-link{display:block;padding:7px 8px;border-radius:4px;color:#51666e;font-size:.78rem;text-decoration:none}
+body.module-workspace .review-mode-link:hover{background:#edf3f4;color:var(--brand)}
+@media (max-width:600px){
+  body.module-workspace #step .activity-workspace{padding:16px}
+  body.module-workspace #step .welcome-next{justify-content:stretch}
+  body.module-workspace #step .welcome-next .primary{width:100%}
+}

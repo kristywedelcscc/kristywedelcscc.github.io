@@ -12,8 +12,8 @@
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header class="site-header"><div class="wrap">
-  <div><span class="eyebrow">SPARK · Module 5 · <a class="header-link" href="./">All modules</a></span><h1>Checking AI for Errors and Bias</h1></div>
-  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">0 lessons complete</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div>
+  <div class="header-brand"><a class="brand-mark" href="../" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="./">All modules</a></div>
+  <div class="hright"><div class="progress-wrap"><span class="progress-label" id="progress-label">Course progress</span><span id="progress-count">0</span><div class="progress" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div></div><details class="options"><summary aria-label="More module options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><span class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></span><button type="button" id="reset" class="resetbtn">Reset</button></div></details></div>
 </div></header>
 <nav class="course-nav" aria-label="Module outline">
   <p class="course-nav-label">Module outline · select a lesson</p>
@@ -21,7 +21,7 @@
 </nav>
 <main class="wrap">
   <section class="card" id="step" aria-live="polite"></section>
-  <aside><div class="card"><h2>Your notes so far</h2><div id="notes"></div></div></aside>
+  <aside><div class="card"><h2>Your reasoning</h2><div id="notes"></div></div></aside>
 </main>
 <script>
 (function(){
@@ -31,7 +31,9 @@ window.MODULE = {
   pairs: [ {id:"expected", before:"topic", after:"verdict", bw:"What you expected before asking", aw:"What held up"} ],
   example: `<p><em>"I traced the 30% figure to the national report. It was real, but it counted students over three years, not their whole time in college, which the AI left out. The report was made by a federal statistics agency to describe students, not to sell anything. Two of my three claims held up; I couldn't confirm the third. I'm fairly confident, because I read the original table. If the survey had only covered four-year colleges, my verdict wouldn't hold for community college students."</em></p><p>It names the source, who made it and why, what the AI left out, how sure the writer is and why, and where the verdict stops.</p>`, skill: { name: "Test claims against evidence", why: "You pull out the claims that matter, trace them to their source and ask whose view is missing, in proportion to the stakes." },
   title: "Module 5: Checking AI for Errors and Bias",
-  intro: `<p>AI tools can state false things with full confidence, and they can repeat the unequal patterns in the data they learned from. In this module you learn where errors and bias come from, what's being done about them, and what checking stays your job. Then you test an AI answer yourself.</p>
+  introTitle: "How can you tell when an AI answer is wrong?",
+  intro: `<p>A confident answer can be wrong, incomplete, or shaped by patterns that disadvantage someone. How do you know when a claim deserves a closer look—and what would count as a real check?</p>
+  <p>Follow one claim to its source and examine what the evidence supports, what it leaves out, and whose experience may be missing.</p>
   <p class="credit">The bias, evaluation and SIFT sections are adapted from the course <em>Top 10 Things Students Should Know About Artificial Intelligence</em> (Columbus State Community College), including lessons by Mary Reiter.</p>`,
   labels: {
     worstError: "The error that would hurt most in my work",
@@ -59,7 +61,7 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { title: "Hallucination: what's being done, what's yours", label: "Learn · about 14 min", obj: ["Check AI output against real sources", "Notice what to question"], body: () => `
+  { navTitle: "Hallucinations", title: "Hallucination: what's being done, what's yours", label: "Learn · about 14 min", obj: ["Check AI output against real sources", "Notice what to question"], body: () => `
     <p>AI tools sometimes state false things with full confidence. This is called <strong>hallucination</strong>. These models predict likely words rather than look facts up, so hallucination can be reduced but not removed. Checking stays your job, however good the tools get.</p>
     <h3>What is being done</h3>
     <ul>
@@ -95,7 +97,7 @@ window.MODULE = {
     ${H().planted({slot:"second", why:"plantedM5", conf:"plantedConfM5"})}
     ${H().ta("plantedCompare","Compared with the Module 1 case, what did you do differently this time?","For example: did you separate claims, notice a missing source, or question a precise-sounding number?",false)}`},
 
-  { title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
+  { navTitle: "Bias", title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
     <p>AI learns from data about the world, so it absorbs the world's unequal patterns, and it can make them worse. Bias can enter at every stage of a cycle:</p>
     ${H().table(["Stage","What happens"],[
       ["<strong>World</strong>","Society produces unequal patterns, for example in who gets hired or treated."],
@@ -128,7 +130,7 @@ window.MODULE = {
       workforce:["The customer's view; the front-line employee's view","Company data, industry reports, the original documents"],
       technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}`},
 
-  { title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
+  { navTitle: "Test an answer", title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
     <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>
     ${H().forYou({
       student:H().copy("What percentage of college students change their major?"),
@@ -160,7 +162,7 @@ window.MODULE = {
     ${H().radio("verdictConf","How confident are you in your verdict on the claim you traced?",["Very","Somewhat","Not sure","Not very"],true)}
     ${H().ta("verdictConfWhy","What makes you that confident, or not?","Confidence should match the evidence you found, not how sure the AI sounded.",false)}`},
 
-  { title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
     ${H().recall("What held up","verdict")}
     ${H().ta("aiAdded","What did AI add?","",true)}
     ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}

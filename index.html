@@ -32,7 +32,7 @@ h1,h2,h3{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",ser
 h1{font-weight:700}
 .quote,.recall{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",serif}
 .quote strong,.recall b{font-weight:600}
-header{position:sticky;top:0;z-index:10;padding:8px 16px;background:var(--brand);color:var(--brand-ink);border-bottom:4px solid var(--bar)}
+header{position:sticky;top:0;z-index:10;padding:10px clamp(16px,2.4vw,36px);background:var(--brand);color:var(--brand-ink);border-bottom:3px solid var(--bar)}
 .hright{display:flex;align-items:center;gap:12px;flex:1;justify-content:flex-end}
 .resetbtn{font:inherit;font-size:.85rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
 .resetbtn:hover{background:rgba(255,255,255,.12)}.resetbtn.arm{background:#fff;color:#003e52}
@@ -40,16 +40,20 @@ header{position:sticky;top:0;z-index:10;padding:8px 16px;background:var(--brand)
 .gq{font-family:"ITC Garamond","EB Garamond",Garamond,"Times New Roman",serif;font-weight:600;font-size:1.1rem;color:#003e52;flex:1 1 320px}
 .gmeta{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .groupbar button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
-.eyebrow{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
-header .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h1{font-size:1.2rem;margin:0;line-height:1.2}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.84;margin:0 0 3px}
+.header-link{color:inherit;text-decoration:none;border-left:1px solid rgba(255,255,255,.35);padding-left:10px}
+.header-link:hover,.header-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+header .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font:650 1.08rem/1.25 "Inter",Arial,Helvetica,sans-serif;letter-spacing:-.02em;margin:0}
 .header-brand{min-width:240px}
-.header-progress{display:grid;grid-template-columns:minmax(160px,260px) auto;align-items:center;gap:4px 10px;margin-left:auto}
-.progress-label{font-size:.72rem;line-height:1.2;opacity:.82}
+.header-progress{display:grid;grid-template-columns:minmax(150px,240px) auto;grid-template-areas:"label count" "bar bar";align-items:center;gap:4px 10px;margin-left:auto}
+.progress-label{grid-area:label;font-size:.7rem;line-height:1.2;opacity:.84}
 .progress{width:100%;height:7px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
 .progress span{display:block;height:100%;background:var(--bar);width:0;transition:width .3s}
+.header-progress .progress{grid-area:bar}
+.header-progress #progress-count{grid-area:count;font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}
 .options{position:relative}
-.options summary{list-style:none;color:var(--brand-ink);cursor:pointer;padding:6px 10px;border:1px solid rgba(255,255,255,.4);border-radius:6px;font-size:.82rem}
+.options summary{list-style:none;color:var(--brand-ink);cursor:pointer;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:5px;font-size:.78rem}
 .options summary::-webkit-details-marker{display:none}
 .options-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .options-menu .resetbtn{color:var(--brand);border-color:var(--line)}
@@ -87,10 +91,10 @@ h3{margin:20px 0 8px;font-size:1.05rem}
 p{margin:0 0 12px}
 ol,ul{margin:0 0 12px;padding-left:22px}
 li{margin-bottom:4px}
-label.q{display:block;font-weight:600;margin:18px 0 6px}
-.hint{color:var(--muted);font-size:.9rem;font-weight:400;display:block}
-textarea,input[type=text],input[type=number]{width:100%;font:inherit;color:#1f2a30;background:#ffffff;border:1px solid #a0acaa;box-shadow:inset 0 1px 2px rgba(0,0,0,.06);border-radius:8px;padding:10px}
-textarea{min-height:84px;resize:vertical}
+label.q{display:block;font-weight:600;margin:16px 0 6px}
+.hint{color:var(--muted);font-size:.85rem;font-weight:400;display:block}
+textarea,input[type=text],input[type=number]{width:100%;min-height:46px;font:inherit;color:#1f2a30;background:#ffffff;border:1px solid #a0acaa;box-shadow:none;border-radius:6px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
 textarea::placeholder,input::placeholder{color:#646569}
 textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:520px}
@@ -103,12 +107,19 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .scaleread{margin-top:6px;font-weight:600;min-height:1.5em}
 .scale input:focus-visible+.seg{outline:2px solid var(--accent);outline-offset:2px}
 .scaleends{display:flex;justify-content:space-between;max-width:520px;font-size:.8rem;color:var(--muted);margin-top:4px}
-.choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--bg)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+.choices label{display:flex;align-items:center;gap:8px;min-height:46px;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;background:var(--surface);font-size:.875rem;line-height:1.4}
 .choices input{accent-color:var(--accent)}
 .choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.groups label{flex-direction:column;align-items:flex-start}
+.choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.choices:not(.groups)>label:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 8px)/2)}
+.groups{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.groups label{grid-column:span 2;justify-content:flex-start;min-height:50px}
+.groups label:nth-child(4){grid-column:2/span 2}
+.groups label:nth-child(5){grid-column:4/span 2}
+.groups label>span{display:flex;align-items:center;gap:8px}
+.groups label strong{font-weight:600}
+.groups input{flex:0 0 auto;margin:0}
 .note{background:var(--warn);border:1px solid var(--warn-line);border-left:5px solid #003e52;border-radius:8px;color:#003e52;padding:12px 14px;margin:16px 0}
 .quote{font-size:1.2rem;background:#e3f4f9;color:#003e52;border-left:4px solid var(--bar);border-radius:6px;padding:12px 14px;margin:12px 0;white-space:pre-wrap}
 .recall{background:var(--soft);border:1px solid var(--softline);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
@@ -120,14 +131,15 @@ button{font:inherit;cursor:pointer;border-radius:8px;padding:10px 18px;border:1p
 .secondary{background:transparent;color:var(--accent)}
 .small{padding:6px 10px;font-size:.85rem}
 .nav{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px calc(-1 * clamp(20px,3vw,40px)) -28px;padding:12px clamp(20px,3vw,40px);flex-wrap:wrap;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,62,82,.06);backdrop-filter:blur(8px)}
-.nav button{min-width:110px;min-height:42px}
+.nav button{min-width:100px;min-height:38px;padding:8px 14px;font-size:.9rem}
 .nav button:disabled{opacity:.5}
 .error{color:#b3261e;font-weight:600;margin-top:12px}
 .video{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;margin:8px 0 12px;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 aside .card{padding:0;background:transparent}
 aside h2{font:700 .95rem/1.3 "Inter",Arial,sans-serif;color:#314e59;margin:0 0 4px}
-.reasoning-subtitle{display:block;margin:3px 0 14px;font-size:.72rem;color:var(--muted);font-weight:400}
+.course-menu>summary,.reasoning-drawer>summary{color:var(--accent);font:600 1rem/1.3 "Inter",Arial,sans-serif}
+.reasoning-drawer>summary strong{font:inherit}
 .reasoning-question{margin:0 0 14px;padding:8px 9px;background:#e6f2f4;border-radius:6px;color:#36545e;font-size:.72rem;line-height:1.4}
 .reasoning-question span{display:block;margin-bottom:3px;color:var(--accent);font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .reasoning-list{display:grid;gap:3px}
@@ -165,7 +177,7 @@ a{color:var(--accent)}
 .review{margin-top:28px;border:1px dashed var(--softline);border-radius:8px;padding:10px 14px;background:var(--bg)}
 .review summary{color:var(--accent)}
 .review textarea{margin-top:8px;min-height:70px}
-.objectives{margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.objectives{margin:0 0 16px;padding:0;border:0}
 .objectives summary{color:#607982;font:600 .7rem/1.3 "Inter",Arial,sans-serif}
 .objectives .chips{margin:8px 0 0}
 .reasoning-drawer>summary{list-style:none}
@@ -203,9 +215,15 @@ a{color:var(--accent)}
   .lesson-column{min-height:0}
   #step{padding:18px 16px 24px}
   .lesson-column h2{font-size:1.6rem}
+  .choices:not(.groups){grid-template-columns:1fr}
+  .choices:not(.groups)>label:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .groups label{grid-column:auto}
+  .groups label:nth-child(4),.groups label:nth-child(5){grid-column:auto}
+  .groups label:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 10px)/2)}
   .lesson-column .groupbar{margin-bottom:14px}
   .nav{margin:24px -16px -24px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-  .nav button{min-width:0;flex:1}
+  .nav button{min-width:0;flex:0 0 auto}
   .reasoning-sidebar{grid-column:auto;padding:12px 16px}
   .lesson-column .groupbar .gmeta{white-space:normal}
   .copyrow{align-items:center}
@@ -277,15 +295,23 @@ a{color:var(--accent)}
 .quick-check-feedback:not(:empty){padding:10px 12px;border-left:3px solid var(--teal);border-radius:0;background:var(--soft);color:var(--brand)}
 .quick-check-feedback.correct{background:var(--success-bg);color:var(--success)}
 .quick-check-feedback.retry{background:var(--retry-bg);color:var(--retry)}
-.welcome-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;margin:0 0 22px;padding:22px;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--surface) 0%,var(--surface-soft) 100%)}
+.welcome-content{max-width:900px}
+.welcome-lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;margin:0 0 20px;padding:8px 0 18px;border:0;border-bottom:1px solid var(--line);background:transparent}
 .welcome-lead-copy{min-width:0}
-.welcome-kicker{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.welcome-lead h3{margin:0 0 8px;font-size:1.55rem;letter-spacing:-.025em}
+.welcome-kicker{margin:0 0 5px;color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.welcome-lead h3{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.02em}
 .welcome-lead p:last-child{margin:0}
-.course-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.course-facts span{display:inline-flex;align-items:center;min-height:30px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:600}
-.welcome-action{min-width:190px}
-.welcome-action button{width:100%;min-height:48px}
+.course-facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;color:var(--muted);font-size:.72rem}
+.course-facts span+span:before{content:"·";margin-right:18px;color:var(--accent);font-weight:700}
+.welcome-action{min-width:0}
+.welcome-start-link{border:0;padding:4px 0;background:none;color:var(--accent);font-size:.83rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.welcome-start-link:hover{background:none;color:var(--brand)}
+.welcome-safety{margin:14px 0;padding:9px 12px;border-left-width:3px;border-radius:0;font-size:.82rem}
+.welcome-safety .note{margin:0;padding:0;border:0;background:transparent;color:var(--brand)}
+.welcome-principle{margin:0 0 7px;color:var(--brand);font:600 1.15rem/1.35 Georgia,"Times New Roman",serif}
+.welcome-video{margin:16px 0}
+.welcome-video summary{font-size:.86rem}
+.welcome-video .video{max-width:760px;margin-top:12px}
 .comparison-studio{max-width:760px}
 .comparison-intro{max-width:640px;margin:0 0 28px;color:var(--muted);font-size:1.0625rem}
 .comparison-intro strong{color:var(--brand)}
@@ -313,9 +339,12 @@ a{color:var(--accent)}
 .lesson-flow .note{border-left-color:#007298}
 .comparison-baseline{border-left-color:#007298}
 @media (max-width:700px){
-  .welcome-lead{grid-template-columns:1fr;padding:18px}
-  .welcome-lead h3{font-size:1.375rem}
+  .welcome-lead{grid-template-columns:1fr;gap:10px;padding:8px 0 16px}
+  .welcome-lead h3{font-size:1.25rem}
   .welcome-action{min-width:0}
+  .welcome-start-link{white-space:normal}
+  .course-facts{gap:4px 10px}
+  .course-facts span+span:before{margin-right:10px}
   .model-compare{grid-template-columns:1fr}
   .model-response,.model-response+.model-response{padding:14px 0}
   .model-response+.model-response{border-left:0;border-top:1px solid var(--line)}
@@ -343,9 +372,9 @@ a{color:var(--accent)}
 body{background:#fff;color:var(--ink)}
 h1,h2,h3,.gq,.quote,.recall{font-family:Georgia,"Times New Roman",serif}
 header{background:#003e52;border-bottom:4px solid #00a5b5}
-header h1{font:700 1.45rem/1.15 Georgia,"Times New Roman",serif;color:#fff}
+header h1{font:700 1.2rem/1.2 Georgia,"Times New Roman",serif;color:#fff;letter-spacing:-.01em}
 .header-link{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
-#step h2,.lesson-column h2{font:700 clamp(1.9rem,3.2vw,2.5rem)/1.12 Georgia,"Times New Roman",serif;color:#007298}
+#step h1,#step h2,.lesson-column h1,.lesson-column h2{font:700 clamp(1.9rem,3.2vw,2.5rem)/1.12 Georgia,"Times New Roman",serif;color:#007298}
 #step h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#646569}
 .lesson-flow h3{color:#646569}
 .quote,.lesson-flow .quote{font-family:"Inter",Arial,Helvetica,sans-serif}
@@ -364,14 +393,388 @@ header h1{font:700 1.45rem/1.15 Georgia,"Times New Roman",serif;color:#fff}
 .backup-link{display:none;margin-left:6px;color:var(--accent);text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .save-status.unsaved .backup-link{display:inline}
 
+/* Shared learning-workspace system: consistent content width, type and controls on every step. */
+:root{
+  --workspace-content-width:1000px;
+  --workspace-pad:32px;
+  --workspace-title-size:28px;
+  --workspace-section-size:21px;
+  --workspace-control-height:42px;
+  --workspace-control-size:14px;
+}
+header{min-height:64px;padding:6px 16px;background:var(--brand);border-bottom:2px solid var(--teal)}
+header .wrap{max-width:1600px;margin:0 auto;padding-left:230px;gap:12px 20px;align-items:center}
+header h1{font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;letter-spacing:0;color:#fff}
+.header-brand{min-width:0}
+.eyebrow{font-size:.64rem}
+.options summary{padding:5px 9px}
+.header-progress{max-width:240px}
+.progress{height:6px}
+.workspace-shell{background:#fff}
+.lesson-column #step{padding:var(--workspace-pad) clamp(24px,3vw,var(--workspace-pad)) 24px;background:#fff}
+#step>.lesson-content{width:min(100%,var(--workspace-content-width));margin:0 auto;color:var(--ink);font-size:.9375rem;line-height:1.55}
+#step .steplabel{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.06em}
+#step .lesson-content>h1,#step .lesson-content>h2{
+  margin:0 0 12px;
+  color:var(--brand);
+  font:600 clamp(26px,2.4vw,var(--workspace-title-size))/1.25 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+}
+#step h3{color:var(--brand);font:600 clamp(20px,2vw,var(--workspace-section-size))/1.35 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+#step .lesson-section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:24px 0 10px!important;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+#step .lesson-section-title span{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 28px;
+  width:28px;
+  height:24px;
+  border-radius:4px;
+  background:var(--soft);
+  color:var(--accent);
+  font:700 12px/1 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+}
+#step label.q,#step .field-legend{margin:14px 0 6px;color:var(--ink);font-size:var(--workspace-control-size);font-weight:600}
+#step .hint{font-size:.8125rem;line-height:1.45}
+#step textarea,#step input[type="text"],#step input[type="number"],#step input[type="email"],#step input[type="password"]{
+  width:100%;
+  min-height:var(--workspace-control-height);
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  box-shadow:none;
+  font-size:var(--workspace-control-size);
+}
+#step textarea{min-height:96px}
+#step .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#step .choices label{
+  min-height:40px;
+  padding:7px 10px;
+  border-color:var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  font-size:var(--workspace-control-size);
+  line-height:1.4;
+}
+#step .choices label:has(input:checked){background:var(--soft);border-color:var(--accent)}
+#step .choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#step .groups{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+#step .groups label{min-height:40px;grid-column:auto}
+#step .groups label:nth-child(4),#step .groups label:nth-child(5){grid-column:auto}
+#step .groups label:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+#step .note{
+  padding:10px 12px;
+  border:0;
+  border-left:3px solid var(--accent);
+  border-radius:0;
+  background:var(--soft);
+  color:var(--brand);
+  box-shadow:none;
+}
+#step .lesson-flow,#step .comparison-studio{max-width:none}
+#step .lesson-flow>p{max-width:760px}
+#step .welcome-principle{font:600 1rem/1.4 Georgia,"Times New Roman",serif;color:var(--brand)}
+#step .quick-check{border-top-color:var(--line);background:transparent}
+#step .nav{
+  position:sticky;
+  bottom:0;
+  z-index:4;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  margin:24px 0 0;
+  padding:10px 0;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.97);
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#step .nav button{min-width:0;min-height:36px;padding:7px 12px;font-size:.875rem}
+#step .nav button.primary{color:#fff}
+#step .nav button.primary:disabled{border-color:#55717a;background:#55717a;color:#fff;opacity:1}
+#step .nav button:first-child:last-child{margin-left:auto}
+@media (max-width:1100px){header .wrap{padding-left:205px}}
+@media (max-width:900px){
+  header .wrap{max-width:none;padding-left:0}
+  .workspace-shell{display:flex;flex-direction:column}
+  .course-sidebar{position:static;align-self:stretch;width:auto;max-width:none;box-sizing:border-box;max-height:none;padding:0 18px;border-right:0;border-bottom:1px solid var(--line)}
+  .course-menu>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none}
+  .course-menu>summary::-webkit-details-marker{display:none}
+  .course-menu>summary:after{content:"+"}
+  .course-menu[open]>summary:after{content:"−"}
+  .course-menu .course-nav-list{grid-template-columns:1fr 1fr}
+  .course-menu .course-phase{margin:0 0 8px}
+  .course-sidebar button{min-height:40px}
+  .lesson-column{min-height:0}
+  .lesson-column #step{padding:24px clamp(20px,4vw,32px)}
+  .reasoning-sidebar{position:static;align-self:stretch;width:auto;max-width:none;box-sizing:border-box;max-height:none;border:0;border-top:1px solid var(--line);padding:12px 20px}
+}
+@media (max-width:700px){
+  .lesson-column #step{padding:24px 20px}
+  #step .lesson-content>h1,#step .lesson-content>h2{font-size:26px}
+  #step .lesson-section-title{gap:8px}
+  #step .nav button{flex:0 0 auto}
+}
+@media (max-width:600px){
+  header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+  .header-brand{grid-column:1/-1}
+  .header-progress{grid-column:1;grid-template-columns:minmax(0,1fr) auto;max-width:none;width:100%;margin:0}
+  .options{grid-column:2;justify-self:end}
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  max-width:1600px;
+  min-height:64px;
+  margin:8px auto 0;
+  padding:0 16px;
+  border:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  border-radius:8px 8px 0 0;
+  background:#fff;
+  color:var(--ink);
+}
+header .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:62px;
+  max-width:none;
+  margin:0;
+  padding:0;
+  flex-wrap:nowrap;
+}
+.header-brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{color:var(--brand);font-size:.98rem;font-weight:800;letter-spacing:.06em;text-decoration:none}
+.brand-divider{width:1px;height:24px;background:var(--line);flex:0 0 1px}
+.brand-tagline{color:#546a72;font-size:.78rem;white-space:nowrap}
+.header-link{margin:0 0 0 8px;color:var(--accent);font-size:.72rem;text-decoration:none;white-space:nowrap}
+.header-link:hover{text-decoration:underline;text-underline-offset:3px}
+.header-progress{grid-template-columns:minmax(110px,1fr) auto;grid-template-areas:"label count" "bar bar";gap:4px 10px;width:170px;max-width:170px;margin:0}
+.header-progress .progress-label{grid-area:label;font-size:.65rem;line-height:1.2;color:#536871}
+.header-progress .progress{grid-area:bar;height:3px;background:#dce6e9}
+.header-progress .progress span{background:var(--accent)}
+.header-progress #progress-count{grid-area:count;font-size:.67rem;font-weight:600;color:#435b64}
+.options{position:relative;flex:0 0 auto}
+.options summary{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:5px;color:#425962;font-size:1.35rem;line-height:1;cursor:pointer}
+.options summary:hover,.options[open] summary{background:#edf3f4}
+.options-menu{z-index:25;min-width:150px;background:#fff}
+.options-menu .resetbtn{width:100%;padding:7px 10px;border:0;text-align:left;color:#425962;font-size:.8rem}
+.options-menu .resetbtn:hover{background:#edf3f4}
+.review-mode-link{display:block;padding:7px 10px;color:#51666e;font-size:.78rem;text-decoration:none;white-space:nowrap}
+.review-mode-link:hover{background:#edf3f4;color:var(--brand)}
+.workspace-shell{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
+@media (max-width:600px){
+  header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand brand" "progress options";min-height:84px;gap:8px 12px}
+  .header-brand{gap:10px}
+  .header-brand{grid-area:brand}
+  .header-link{margin-left:2px}
+  .header-progress{grid-area:progress;width:100%;max-width:none}
+  .options{grid-area:options;justify-self:end}
+}
+
+/* Shared course workspace refinements */
+:root{--sidebar-label-size:.68rem;--sidebar-copy-size:.78rem}
+header{
+  margin:0 auto;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+.header-progress{width:190px;max-width:190px;margin:0}
+.course-sidebar button{font-size:var(--sidebar-copy-size)}
+.course-phase-title,.sidebar-heading{font-size:var(--sidebar-label-size)}
+.course-menu>summary,.reasoning-drawer>summary{
+  color:var(--accent);
+  font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:0;
+  text-transform:none;
+}
+.reasoning-entry dt{font-size:var(--sidebar-label-size)}
+.reasoning-entry dd{font-size:var(--sidebar-copy-size)}
+.reasoning-stage summary{font-size:var(--sidebar-copy-size)}
+.reasoning-drawer:not([open]) #notes{display:none}
+#step .lesson-flow>p:not(.activity-intro){max-width:70ch}
+#step .lesson-section-title{gap:0;margin:28px 0 10px!important;padding-top:0;border-top:0}
+#step .lesson-section-title span{display:none}
+#step .welcome-lead{grid-template-columns:1fr;margin-bottom:14px;padding:4px 0 12px;border:0}
+#step .welcome-lead p{max-width:70ch;font-size:1rem}
+#step .welcome-action{display:block;min-width:0}
+#step .welcome-start{
+  min-height:40px;
+  padding:8px 13px;
+  font-size:.875rem;
+}
+#step .welcome-actions{max-width:760px;margin:0 0 18px}
+#step .lesson-flow .secondary-content{margin:0;padding:0;border:0}
+#step .lesson-flow .secondary-content summary{
+  padding:9px 0;
+  color:#51666e;
+  font:600 .85rem/1.4 "Inter",Arial,sans-serif;
+}
+#step .welcome-actions .secondary-content summary{
+  padding:10px 0;
+  color:#51666e;
+  font-size:.8rem;
+}
+#step .welcome-actions .secondary-content>p,
+#step .welcome-actions .secondary-content>ul{max-width:70ch;font-size:.875rem}
+#step .lesson-flow .setup-panel:not([open]){display:none}
+#step .lesson-flow .setup-panel[open]{margin:18px 0 0;padding:0;border:0}
+#step .setup-panel>.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+#step .setup-panel[open] .setup-content{
+  max-width:760px;
+  padding:12px 16px 16px;
+  background:#f7f9fa;
+}
+#step .admin-meta{margin:0;color:var(--muted);font-size:.72rem}
+#step .setup-title{margin:16px 0 8px;font:600 1.15rem/1.3 "Inter",Arial,sans-serif}
+#step .safety-guidance .note{margin:12px 0 16px;padding:9px 11px;font-size:.82rem}
+#step .setup-content textarea,#step .setup-content input[type="text"],#step .setup-content input[type="email"]{max-width:620px}
+#step .setup-content .choices{max-width:620px}
+#step .nav{position:static;margin:24px 0 0;padding:10px 0;border-top:1px solid var(--line);background:transparent}
+#step .nav.welcome-nav-hidden{display:none}
+.reasoning-empty{margin:8px 0 18px}
+.reasoning-empty p{margin:0;color:var(--muted);font-size:.75rem;line-height:1.45}
+.reasoning-empty strong,.reasoning-empty span{display:block}
+.reasoning-empty strong{margin-bottom:3px;color:#425962;font-size:.78rem}
+.reasoning-map{margin:14px 0 0;padding:0;border:0}
+.reasoning-map summary{color:#607982;font-size:var(--sidebar-label-size)}
+.reasoning-map ol{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.72rem;line-height:1.4}
+.save-status{margin-top:14px;padding-top:0;border-top:0}
+#step .lesson-content.lesson-step-0 .quick-check{margin-top:24px;padding-top:0;border-top:0}
+@media (max-width:900px){
+  header .wrap{grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px}
+  .header-brand{min-width:0}
+}
+@media (max-width:600px){
+  header .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand brand" "progress options"}
+  .header-progress{width:100%;max-width:none}
+  #step .setup-panel[open] .setup-content{padding:10px 12px 14px}
+}
+
+/* Learning-space visual grammar: read, do, reference, then advance. */
+:root{--sidebar-canvas:#f5f7f8;--activity-canvas:#f2f5f6;--reading-measure:720px;--activity-measure:880px}
+.workspace-shell{background:#fff}
+.course-sidebar,.reasoning-sidebar{background:var(--sidebar-canvas)}
+.lesson-column #step{background:#fff}
+#step>.lesson-content{width:min(100%,920px);max-width:920px;margin:0 auto}
+#step .narrative-reading{max-width:var(--reading-measure)}
+#step .narrative-reading>p{max-width:68ch}
+#step .narrative-question{margin:18px 0;color:var(--brand);font:600 1.15rem/1.4 Georgia,"Times New Roman",serif}
+#step .activity-workspace{
+  width:100%;
+  max-width:var(--activity-measure);
+  margin:26px auto;
+  padding:20px clamp(16px,2.4vw,24px);
+  border:0;
+  border-radius:8px;
+  background:var(--activity-canvas);
+}
+#step .activity-workspace:has(.comparison-studio,.model-compare,.side-by-side,.paired-work,.research-findings){max-width:none}
+#step .activity-kicker{
+  margin:0 0 10px;
+  color:var(--accent);
+  font:700 .68rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+#step .activity-workspace>p:not(.activity-kicker){max-width:70ch}
+#step .activity-workspace .quick-check{margin:18px 0 0;padding:0;border:0;background:transparent}
+#step .activity-workspace .quick-check h3{margin:0 0 6px;color:var(--brand);font:600 1rem/1.35 "Inter",Arial,Helvetica,sans-serif}
+#step .activity-workspace .choices{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  width:100%;
+  max-width:680px;
+  gap:8px;
+}
+#step .activity-workspace .choices:not(.groups)>label:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+#step .activity-workspace textarea,
+#step .activity-workspace input[type="text"],
+#step .activity-workspace input[type="number"],
+#step .activity-workspace input[type="email"],
+#step .activity-workspace input[type="password"]{max-width:760px}
+#step .activity-workspace .field{max-width:760px}
+#step .activity-workspace .note,
+#step .safety-guidance .note{
+  padding:0 0 0 12px;
+  border:0;
+  border-left:2px solid var(--teal);
+  border-radius:0;
+  background:transparent;
+  color:#45616a;
+  box-shadow:none;
+}
+#step .objectives{margin:18px 0;padding:0;border:0}
+#step .objectives summary,
+#step .supplemental-content summary,
+#step .secondary-content summary{color:#51666e;font:600 .82rem/1.4 "Inter",Arial,Helvetica,sans-serif}
+#step .objectives ul{max-width:70ch}
+#step .setup-panel:not([open]){display:none}
+#step .setup-panel[open]{
+  width:100%;
+  max-width:var(--activity-measure);
+  margin:22px auto 0;
+  padding:20px clamp(16px,2.4vw,24px);
+  border:0;
+  border-radius:8px;
+  background:var(--activity-canvas);
+}
+#step .setup-panel[open] .setup-content{max-width:760px;padding:0;background:transparent}
+#step .welcome-next{display:flex;justify-content:flex-end;max-width:var(--activity-measure);margin:18px auto 0}
+#step .welcome-next .primary{min-width:132px;color:#fff}
+#step .nav{
+  position:static;
+  width:100%;
+  max-width:var(--activity-measure);
+  margin:26px auto 0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+#step .nav .primary{color:#fff}
+#step .review{margin:18px auto 0;padding:0;border:0;background:transparent}
+#step .review summary{color:#74848a;font-size:.72rem}
+#step .review .hint{font-size:.72rem}
+.review-mode-link{border-radius:4px}
+@media (max-width:600px){
+  #step .activity-workspace,#step .setup-panel[open]{padding:16px}
+  #step .welcome-next{justify-content:stretch}
+  #step .welcome-next .primary{width:100%}
+}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#step">Skip to lesson content</a>
 <header><div class="wrap">
-  <div class="header-brand"><span class="eyebrow">SPARK · Learning with AI pilot · <a class="header-link" href="modules/">All modules</a></span><h1>Try It: See Models Disagree</h1></div>
+  <div class="header-brand"><a class="brand-mark" href="./" aria-label="SPARK home">SPARK</a><span class="brand-divider" aria-hidden="true"></span><span class="brand-tagline">Learning with AI</span><a class="header-link" href="modules/">All modules</a></div>
   <div class="header-progress"><span class="progress-label" id="progress-label">Course progress · 0 of 11 lessons complete</span><div class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar"></span></div><span id="progress-count">0/11</span></div>
-  <details class="options"><summary aria-label="More course options">Options</summary><div class="options-menu"><button type="button" id="reset" class="resetbtn">Reset course</button></div></details>
+  <details class="options"><summary aria-label="More course options"><span aria-hidden="true">⋮</span></summary><div class="options-menu"><a class="review-mode-link" id="review-mode-link"></a><button type="button" id="reset" class="resetbtn">Reset course</button></div></details>
 </div></header>
 <div class="workspace-shell">
   <nav class="course-sidebar" aria-label="Course content">
@@ -382,7 +785,7 @@ header h1{font:700 1.45rem/1.15 Georgia,"Times New Roman",serif;color:#fff}
   </main>
   <aside class="reasoning-sidebar">
     <details class="reasoning-drawer" id="reasoning-drawer" open>
-      <summary><span><strong>Your reasoning</strong><small class="reasoning-subtitle">Built as you work</small></span></summary>
+      <summary><strong>Your reasoning</strong></summary>
       <div id="notes"></div>
       <p class="save-status" id="save-status" role="status" aria-live="polite">Checking save status… <button class="backup-link" id="backup-download" type="button">Download backup</button></p>
     </details>
@@ -447,7 +850,7 @@ const COURSE_PHASES = [
   {title:"Wrap up",steps:[10]}
 ];
 const CHECKS = [
-  {key:"check_welcome",title:"Quick check",prompt:"Which example is safe to enter in an AI chat?",options:["A made-up example with no personal details","A real student's assignment and name"],answer:"A made-up example with no personal details",right:"Exactly. Keep personal, student, customer, and confidential information out of AI tools.",retry:"Choose the fictional example. Don't put real personal or confidential details into an AI tool."},
+  {key:"check_welcome",title:"Choose a safe example",prompt:"Which example could you share with an AI tool?",options:["A made-up example with no personal details","A real student's assignment and name"],answer:"A made-up example with no personal details",right:"Exactly. Keep personal, student, customer, and confidential information out of AI tools.",retry:"Choose the fictional example. Don't put real personal or confidential details into an AI tool."},
   {key:"check_own_first",title:"Before you ask AI",prompt:"Why write your own answer before opening BoodleBox?",options:["It gives you a baseline to compare with the models","It helps the models agree with you"],answer:"It gives you a baseline to compare with the models",right:"Right. Your first answer gives you a reference point for noticing what AI adds, misses, or changes.",retry:"The goal is comparison, not steering the models. Write first so you have your own baseline."},
   {key:"check_first_prompt",title:"Keep the comparison fair",prompt:"How can you make the first comparison useful?",options:["Give both models the same question in separate fresh chats","Let the second model read the first model's answer"],answer:"Give both models the same question in separate fresh chats",right:"Right. The same prompt and fresh chats make it easier to notice how the models answer independently.",retry:"Use the same question in separate fresh chats so one model does not inherit the other's answer."},
   {key:"check_context",title:"What context helps?",prompt:"What should you add when you ask again with context?",options:["Your goal, what a good answer needs, and your assumption","Only the first model's response"],answer:"Your goal, what a good answer needs, and your assumption",right:"Exactly. That context makes your needs and starting assumption visible, so you can see how the response changes.",retry:"Add your goal, what would make an answer useful, and your starting assumption—not just another model's answer."},
@@ -482,6 +885,7 @@ const LABELS = {
   check_wrapup:"Wrap-up knowledge check"
 };
 const KEY = "smd-v1";
+const REVIEW_MODE = new URLSearchParams(location.search).get("review")==="1";
 let S = load();
 let storageAvailable=true;
 function load(){ try{ const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : {step:0,a:{}} }catch(e){ storageAvailable=false; return {step:0,a:{}} } }
@@ -514,7 +918,7 @@ function ta(key, label, hint, req){ return `<div class="field"><label class="q" 
 function tx(key, label, hint, req, type){ return `<div class="field"><label class="q" for="${key}">${esc(label)}${req?" *":""}${hint?`<span class="hint">${hint}</span>`:""}</label><input type="${type||"text"}" id="${key}" data-k="${key}" ${req?"data-req":""} value="${esc(A()[key])}"></div>`; }
 function scale(key,label,req){ const v=A()[key]; const order=[...CONF].reverse(); const vi=order.indexOf(v); return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="scale" ${req?`data-reqradio="${key}"`:""}>${order.map((o,i)=>`<label class="${vi>=0&&i<=vi?"on":""}" title="${esc(o)}"><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" aria-label="${esc(o)}" ${v===o?"checked":""}><span class="seg">${i+1}</span></label>`).join("")}</div><div class="scaleends"><span>Not at all confident</span><span>Extremely confident</span></div><div class="scaleread" aria-live="polite">${v?esc(v):""}</div></fieldset>`; }
 function radio(key, label, opts, req){ return `<fieldset class="choice-fieldset"><legend class="q field-legend">${esc(label)}${req?" *":""}</legend><div class="choices" ${req?`data-reqradio="${key}"`:""}>${opts.map(o=>`<label><input type="radio" name="${key}" data-k="${key}" value="${esc(o)}" ${A()[key]===o?"checked":""}> ${esc(o)}</label>`).join("")}</div></fieldset>`; }
-function checkBlock(check){ const value=A()[check.key]; const correct=value===check.answer; const feedback=value?(correct?check.right:check.retry):""; return `<section class="quick-check" aria-labelledby="${check.key}-title"><h3 id="${check.key}-title" tabindex="-1">${esc(check.title)}</h3><p>${esc(check.prompt)}</p>${radio(check.key,"Choose one answer",check.options)}<p class="hint">This is practice, not a graded test. Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${value?(correct?"correct":"retry"):""}" id="${check.key}-feedback" role="status" aria-live="polite">${esc(feedback)}</p></section>`; }
+function checkBlock(check){ const value=A()[check.key]; const correct=value===check.answer; const feedback=value?(correct?check.right:check.retry):""; return `<section class="quick-check" aria-labelledby="${check.key}-title"><h3 id="${check.key}-title" tabindex="-1">${esc(check.title)}</h3><p>${esc(check.prompt)}</p>${radio(check.key,"Choose one answer",check.options)}<p class="hint">Choose an answer to see feedback before continuing.</p><p class="quick-check-feedback ${value?(correct?"correct":"retry"):""}" id="${check.key}-feedback" role="status" aria-live="polite">${esc(feedback)}</p></section>`; }
 function updateCheckFeedback(key,value){ const check=CHECKS.find(item=>item.key===key); if(!check) return; const feedback=document.getElementById(`${key}-feedback`); if(feedback){ const correct=value===check.answer; feedback.textContent=correct?check.right:check.retry; feedback.classList.toggle("correct",correct); feedback.classList.toggle("retry",!correct); } }
 function lessonNavLabel(i){ if(i===0) return {marker:"i",status:"Start"}; if(i<=7) return {marker:String(i),status:`Step ${i} of 7`}; if(i===8) return {marker:"R1",status:"Reasoning record"}; if(i===9) return {marker:"R2",status:"Research debrief"}; return {marker:"F",status:"Feedback"}; }
 function recall(label, key){ const v=A()[key]; return v ? `<div class="recall"><b>${esc(label)}</b>${esc(v)}</div>` : ""; }
@@ -523,35 +927,39 @@ function shot(src, cap){ return `<figure class="shot"><img src="${src}" alt="${e
 const note = t => `<div class="note">${t}</div>`;
 
 const STEPS = [
-  { title:"Welcome", label:"Before you start", body:()=>`
-    <div class="welcome-lead">
-      <div class="welcome-lead-copy">
-        <p class="welcome-kicker">A 40-minute guided activity</p>
-        <h3>Keep your own thinking in the driver's seat.</h3>
-        <p>Compare two AI models with your own reasoning, then check one of their claims against a real source.</p>
-        <div class="course-facts"><span>7 guided steps</span><span>Progress saves on this device</span><span>No AI experience needed</span></div>
-      </div>
-      <div class="welcome-action"><button type="button" class="primary" data-start-course>Choose your learner group</button></div>
+  { title:"Welcome", navTitle:"Welcome", headline:"What happens when AI disagrees with itself?", label:"Guided experience · about 40 minutes", body:()=>`
+    <div class="narrative-reading welcome-narrative">
+      <p>Ask two AI models the same question. You might get two very different answers, each sounding equally convincing.</p>
+      <p class="narrative-question">Which one would you trust?</p>
+      <p>Over the next 40 minutes, you'll find out how your own thinking can help you decide.</p>
     </div>
-    <p><strong>You think first. AI comes second.</strong></p>
-    <p class="hint">In a real course, check your syllabus or ask your instructor before using AI. At many colleges, including Columbus State, the default is no AI for coursework unless the instructor allows it. This exercise allows it.</p>
-    ${note("Use made-up information only. Don't enter anything personal, no student or customer information, and no passwords or keys, in BoodleBox or on this page.")}
-    <h3 class="lesson-section-title"><span>01</span>Watch the overview</h3>
-    <p>Learn the basics of BoodleBox.</p>
-    <div class="video"><iframe src="https://www.youtube.com/embed/${CONFIG.VIDEO_ID}?rel=0" title="A Quick Overview of BoodleBox" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-    <p class="hint">Video not playing? <a href="https://www.youtube.com/watch?v=${CONFIG.VIDEO_ID}" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
-    <h3 class="lesson-section-title"><span>02</span>Open BoodleBox in another tab</h3>
-    <p>${CONFIG.BOODLEBOX_LINK?`<a href="${esc(CONFIG.BOODLEBOX_LINK)}" target="_blank" rel="noopener">Open BoodleBox</a>`:"Open your college's BoodleBox in another tab."} Don't ask it anything yet.</p>
-    <h3 class="lesson-section-title" id="learner-setup"><span>03</span>Tell us who you are</h3>
+    <section class="activity-workspace welcome-safety" aria-label="Before we begin">
+      <p class="activity-kicker">Before we begin</p>
+      <p>Check your instructor's policy before using AI for coursework. This exercise is designed for AI use. Keep it fictional: don't share personal, student, customer, or confidential information, or passwords and keys.</p>
+      ${checkBlock(CHECKS[0])}
+    </section>
+    ${objectiveDetails()}
+    <details class="setup-panel" id="learner-setup">
+      <summary class="visually-hidden">Set up the activity</summary>
+      <div class="setup-content">
+        <p class="admin-meta">About 40 minutes · 7 guided steps · No AI experience needed</p>
+        <details class="supplemental-content"><summary>Optional BoodleBox overview</summary>
+          <div class="video"><iframe loading="lazy" src="https://www.youtube.com/embed/${CONFIG.VIDEO_ID}?rel=0" title="A Quick Overview of BoodleBox" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          <p class="hint">Video not playing? <a href="https://www.youtube.com/watch?v=${CONFIG.VIDEO_ID}" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
+        </details>
+        <h2 class="setup-title">Tell us about your learning context</h2>
     ${tx("name","Your name","",true)}
     ${tx("email","Sign in with your email","Use the same email here and in every SPARK module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
     <p class="hint">Your SPARK code: <strong id="code-value">${codeFromEmail(A().email)||"appears when you enter your email"}</strong>. This is the only ID we see.</p>
     ${loadProfile().isTest?note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
     <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Your group decides your question.</span></legend>
     <div class="choices groups" data-reqradio="group">${Object.entries(GROUPS).map(([k,g])=>`<label><span><input type="radio" name="group" data-k="group" value="${k}" ${A().group===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>
-    <p class="hint save-hint">Your answers save in this browser as you go, so you can close the tab and come back.</p>`},
+    <p class="hint save-hint">Your answers save in this browser as you go, so you can close the tab and come back.</p>
+      </div>
+    </details>
+    <div class="welcome-next"><button type="button" class="primary welcome-start" data-start-course>Set up activity <span aria-hidden="true">→</span></button></div>`},
 
-  { title:"Write first, no AI", label:"Step 1 of 7 · about 4 min", body:()=>`
+  { title:"Write first, no AI", navTitle:"Think first", label:"Step 1 of 7 · about 4 min", body:()=>`
     <p class="hint">START WITH YOUR OWN REASONING · BoodleBox stays closed for this step</p>
     <p>Begin with the question your group will investigate:</p>
     <div class="quote"><strong>${esc(G().question)}</strong></div>
@@ -568,7 +976,8 @@ const STEPS = [
     ${ta("answer","My own answer","Two or three sentences, or your best guess if it's a number.",true)}
     ${scale("conf1","How confident are you in your answer?",true)}`},
 
-  { title:"Ask with no context", label:"Step 2 of 7 · about 3 min", body:()=>`
+  { title:"Ask with no context", navTitle:"Ask AI", label:"Step 2 of 7 · about 3 min", body:()=>`
+    <p class="activity-intro">Now bring your question to two independent AI models. Open your college's BoodleBox in another tab and keep your own answer nearby.</p>
     <h3 class="lesson-section-title"><span>01</span>First independent answer</h3>
     <ol><li>In BoodleBox, pick a model from the menu under the message box (for example, ChatGPT).</li></ol>
     ${shot("img/pick-model.png","The model menu sits under the message box. Click it to choose a model.")}
@@ -581,7 +990,7 @@ const STEPS = [
     ${ta("model1","Model 1: name and response","For example, \"ChatGPT: ...\". Paste the response, or its main point in one or two lines.")}
     ${ta("model2","Model 2: name and response","For example, \"Claude: ...\".")}`},
 
-  { title:"Ask again with your thinking", label:"Step 3 of 7 · about 3 min", body:()=>`
+  { title:"Ask again with your thinking", navTitle:"Add context", label:"Step 3 of 7 · about 3 min", body:()=>`
     <p class="hint">THE SECOND READ · Your goal and assumptions enter the conversation</p>
     <p>Give both models the context you wrote in Step 1. We've filled it in for you. Copy the same prompt into each chat, then compare what changes. Switch between them in the <strong>Chats</strong> list in the left panel.</p>
     ${copyBox(`My goal: ${A().goal||"___"}. A good answer would include: ${A().good||"___"}. I'm assuming: ${A().assume||"___"}. With that in mind: ${G().question}`)}
@@ -589,7 +998,7 @@ const STEPS = [
     ${ta("changed","Did either answer change once you added your context? How?")}
     ${ta("questioned","Did either model question your assumption, or did both go along with it?")}`},
 
-  { title:"Compare", label:"Step 4 of 7 · about 4 min", body:()=>`
+  { title:"Compare", navTitle:"Compare", label:"Step 4 of 7 · about 4 min", body:()=>`
     <div class="comparison-studio">
       <p class="comparison-intro">Treat this like a close reading, not a vote. <strong>Two answers can sound convincing and still share the same blind spot.</strong></p>
       <div class="comparison-baseline"><span class="comparison-label">Your starting point · before AI</span><blockquote>${esc(A().answer||"Your first answer will appear here after you complete Step 1.")}</blockquote></div>
@@ -609,7 +1018,7 @@ const STEPS = [
       <p class="comparison-takeaway">Agreement is a clue about what to investigate—not proof that a claim is true.</p>
     </div>`},
 
-  { title:"Rank", label:"Step 5 of 7 · about 2 min", body:()=>`
+  { title:"Rank", navTitle:"Rank", label:"Step 5 of 7 · about 2 min", body:()=>`
     <p class="hint">MAKE A CHOICE BEFORE YOU SEE THEIRS</p>
     <p class="quote"><strong>${esc(G().rank)}</strong></p>
     <p>A ranking makes your priorities visible. Record yours first; then use the same question with both models.</p>
@@ -618,7 +1027,7 @@ const STEPS = [
       <section><span class="route-step">Model read · second</span><h3>Compare their priorities</h3>${copyBox("Which of these matters most, and why?")}${ta("modelRank","Did the models match you, or each other?")}</section>
     </div>`},
 
-  { title:"Check one claim with a real source", label:"Step 6 of 7 · about 5 min", body:()=>`
+  { title:"Check one claim with a real source", navTitle:"Verify a claim", label:"Step 6 of 7 · about 5 min", body:()=>`
     <p class="lesson-lede">Follow one important claim all the way back to its evidence. A citation is a trail to inspect—not a stamp of approval.</p>
     <div class="guided-route" aria-label="Three steps to verify a claim">
       <article><span>01 · Select</span><strong>Choose a consequential claim</strong><p>A number or study is a useful place to start.</p></article>
@@ -633,7 +1042,7 @@ const STEPS = [
     ${ta("sourceSaid","What did the source actually say?")}
     ${note("Asking another model doesn't count as checking. The source is the check.")}`},
 
-  { title:"Reflect", label:"Step 7 of 7 · about 1 min", body:()=>`
+  { title:"Reflect", navTitle:"Reflect", label:"Step 7 of 7 · about 1 min", body:()=>`
     <p class="lesson-lede">Return to your starting point. The goal isn't to feel more certain—it's to know what your confidence rests on.</p>
     <div class="reflection-pair">${recall("Your answer before using AI","answer")}${recall("Your confidence before","conf1")}</div>
     <div class="reflect-list">
@@ -642,7 +1051,7 @@ const STEPS = [
     </div>
     ${scale("conf2","After checking the claim, how confident are you now?")}`},
 
-  { title:"Your reasoning record", label:"About 3 min", body:()=>`
+  { title:"Your reasoning record", navTitle:"Reasoning record", label:"About 3 min", body:()=>`
     <p class="lesson-lede">A useful record shows both the tool's contribution and yours. Pull your notes together in one or two sentences each; your earlier answers remain in the panel${window.innerWidth<860?" below":" on the right"}.</p>
     <div class="reflect-list">
       <div class="reflect-item">${ta("aiAdded","What did the AI add?")}</div>
@@ -650,14 +1059,14 @@ const STEPS = [
       <div class="reflect-item">${ta("changeMind","What evidence would change your mind?")}</div>
     </div>`},
 
-  { title:"What each question teaches", label:"About 2 min", body:()=>`
+  { title:"What each question teaches", navTitle:"Transfer", label:"About 2 min", body:()=>`
     <p class="lesson-lede">The same habit—checking the evidence—looks different for different claims. Find your group's example, then notice the distinct skill each one practices.</p>
     <div class="research-findings">${REVEAL.map(([k,t,txt,skill])=>`<article class="research-finding ${A().group===k?"mine":""}"><span class="research-finding-label">${esc(GROUPS[k].name)}${A().group===k?" · YOUR EXAMPLE":""}</span><div><h3>${esc(t)}</h3><p>${esc(txt)}</p><p class="research-skill"><strong>Practice:</strong> ${esc(skill)}</p></div></article>`).join("")}</div>
     <p><strong>Evidence checking is a set of moves:</strong> trace the number, inspect the research, see what held up, ask what was measured, and compare studies that disagree.</p>
     ${recall("The source you checked","source")}
     ${ta("nextTime","Did your source match what the research shows here? What will you check first next time?")}`},
 
-  { title:"How the exercise worked", label:"Last page · about 3 min", body:()=>`
+  { title:"How the exercise worked", navTitle:"Feedback", label:"Last page · about 3 min", body:()=>`
     <div class="closing-panel"><p class="hint">HELP SHAPE THE NEXT VERSION</p><h3>What should we keep, change, or clarify?</h3><p>Thank you for testing this. Honest answers help most.</p></div>
     ${tx("minutes","About how long did the whole exercise take, in minutes?","",false,"number")}
     ${radio("switchEasy","Was switching models in BoodleBox easy?",["Yes","No","Couldn't find it"])}
@@ -666,7 +1075,7 @@ const STEPS = [
     ${ta("broke","What broke or confused you?")}
     ${ta("otherGroup","Would this work for a different group than yours? Which one, and what would you change?")}`},
 
-  { title:"Thank you", label:"Done", done:true, body:()=>`
+  { title:"Thank you", navTitle:"Thank you", label:"Done", done:true, body:()=>`
     <div class="closing-panel"><p class="hint">YOU COMPLETED THE EXERCISE</p><h3>${S.sent==="ok"?"Your response has been sent.":"Thank you for testing this exercise."}</h3><p>Keep a copy of your notes for the debrief.</p></div>
     ${S.sent==="fail"?note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and email the file to the person who invited you."):""}
     <p><button class="secondary" id="download">Download my answers</button></p>
@@ -675,9 +1084,13 @@ const STEPS = [
 ];
 
 function reviewKey(i){ return "review_"+String(i).padStart(2,"0")+"_"+STEPS[i].title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
-function reviewBox(i){ const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
+function reviewBox(i){ if(!REVIEW_MODE) return ""; const k=reviewKey(i); const has=A()[k]; return `<details class="review" ${has?"open":""}><summary>Reviewer comment on this page (optional)</summary><span class="hint">Anything unclear, too long, broken or missing on this page? This goes to the course designer, not into your notes.</span><textarea data-k="${k}" aria-label="Reviewer comment on this page">${esc(has)}</textarea></details>`; }
+function reviewerModeHref(){ const url=new URL(location.href); if(REVIEW_MODE) url.searchParams.delete("review"); else url.searchParams.set("review","1"); return url.pathname+url.search+url.hash; }
 
-function chips(i){ const a=ALIGN[i]||[]; if(!a.length) return ""; return `<details class="objectives"><summary>Learning objectives · ${a.length}</summary><div class="chips" aria-label="SPARK objectives">${a.map(k=>`<span class="chip" title="${esc(OBJ[k][1])}">${esc(OBJ[k][0])}</span>`).join("")}</div></details>`; }
+function objectiveDetails(){
+  const keys=[...new Set(ALIGN.flat())];
+  return `<details class="secondary-content objectives"><summary>Learning objectives</summary><ul>${keys.map(k=>`<li>${esc(OBJ[k][0])}</li>`).join("")}</ul></details>`;
+}
 
 function notesPanel(){
   const stages=[
@@ -688,21 +1101,24 @@ function notesPanel(){
     {title:"Evidence & verification",step:6,keys:["claim","source","heldUp","sourceSaid","nextTime"]},
     {title:"Final reflection",step:7,keys:["surprised","unexpected","conf2","aiAdded","iContributed","changeMind"]}
   ];
-  return `${G()?`<p class="reasoning-question"><span>Your question</span>${esc(G().question)}</p>`:"<p class=\"empty\">Choose your group to begin. Your notes will collect here.</p>"}<div class="reasoning-list">${stages.map((stage,index)=>{
-    const entries=stage.keys.filter(key=>A()[key]).map(key=>`<dl class="reasoning-entry"><dt>${esc(LABELS[key])}</dt><dd>${esc(A()[key])}</dd></dl>`).join("");
-    const active=S.step===stage.step;
-    const status=entries?"Saved":active?"In progress":"Not started";
-    return `<details class="reasoning-stage ${active?"active":""}" ${active?"open":""}><summary><span>${esc(stage.title)}<span class="reasoning-stage-status">${status}</span></span></summary><div class="reasoning-stage-body">${entries||`<p class="empty">${active?"Your response will appear here as you work.":"No response yet."}</p>`}<button type="button" class="reasoning-view" data-jump="${stage.step}">View response</button></div></details>`;
-  }).join("")}</div>`;
+  const populated=stages.map(stage=>({stage,entries:stage.keys.filter(key=>A()[key])})).filter(item=>item.entries.length);
+  const question=G()?`<p class="reasoning-question"><span>Your question</span>${esc(G().question)}</p>`:"";
+  const structure=`<details class="reasoning-map"><summary>See the full reasoning structure</summary><ol>${stages.map(stage=>`<li>${esc(stage.title)}</li>`).join("")}</ol></details>`;
+  if(!populated.length) return `${question}<div class="reasoning-empty"><p><strong>Your thinking starts here.</strong><span>As you work, this space becomes your personal reasoning record.</span></p></div>${structure}`;
+  return `${question}<div class="reasoning-list">${populated.map(({stage,entries})=>`<details class="reasoning-stage" ${S.step===stage.step?"open":""}><summary>${esc(stage.title)}</summary><div class="reasoning-stage-body">${entries.map(key=>`<dl class="reasoning-entry"><dt>${esc(LABELS[key])}</dt><dd>${esc(A()[key])}</dd></dl>`).join("")}<button type="button" class="reasoning-view" data-jump="${stage.step}">View response</button></div></details>`).join("")}</div>${structure}`;
 }
 
 function render(){
   const st=STEPS[S.step];
   const last=STEPS.length-2; // feedback page index
+  const body=st.body();
+  const hasActivity=S.step>0 && /data-k=|data-reqradio=/.test(body);
+  const content=S.step===0?body:hasActivity?`<section class="activity-workspace"><p class="activity-kicker">Your turn</p>${body}</section>`:`<div class="narrative-reading">${body}</div>`;
   document.getElementById("step").innerHTML =
-    (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq"><span class="comparison-label">Your question</span>${esc(G().question)}</div><div class="gmeta">${esc(G().name)} <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h2 tabindex="-1">${esc(st.title)}</h2>${chips(S.step)}<div class="lesson-flow lesson-step-${S.step}">${st.body()}</div>${CHECKS[S.step]?checkBlock(CHECKS[S.step]):""}<div id="err" class="error" role="alert"></div>` +
+    `<div class="lesson-content lesson-step-${S.step}">` +
+    (G() && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq"><span class="comparison-label">Your question</span>${esc(G().question)}</div><div class="gmeta">${esc(G().name)} <button type="button" id="chgroup">Change</button></div></div>` : "") + `<p class="steplabel">${esc(st.label)}</p><h1 tabindex="-1">${esc(st.headline||st.title)}</h1><div class="lesson-flow lesson-step-${S.step}">${content}</div>${S.step>0&&CHECKS[S.step]?`<section class="activity-workspace"><p class="activity-kicker">Your turn</p>${checkBlock(CHECKS[S.step])}</section>`:""}<div id="err" class="error" role="alert"></div>` +
     (st.done ? "" : reviewBox(S.step)) +
-    (st.done ? "" : `<div class="nav">${S.step>0?`<button class="secondary" id="back">← Back</button>`:"<span></span>"}<button class="primary" id="next">${S.step===last?"Submit response":"Save & continue →"}</button></div>`);
+    (st.done||S.step===0 ? "" : `<div class="nav"><button class="secondary" id="back">← Back</button><button class="primary" id="next">${S.step===last?"Submit response":"Continue →"}</button></div>`) + `</div>`;
   document.getElementById("notes").innerHTML=notesPanel();
   const completed=(S.completed||[]).length,totalLessons=STEPS.length-1,progress=Math.round(completed/totalLessons*100);
   document.getElementById("bar").style.width=progress+"%";
@@ -710,10 +1126,11 @@ function render(){
   document.querySelector(".progress").setAttribute("aria-valuetext",`${completed} of ${totalLessons} lessons complete`);
   document.getElementById("progress-label").textContent="Course progress";
   document.getElementById("progress-count").textContent=`${completed}/${totalLessons}`;
+  const reviewLink=document.getElementById("review-mode-link"); if(reviewLink){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
   const outline=document.getElementById("course-nav-list");
   outline.innerHTML=COURSE_PHASES.map(phase=>`<section class="course-phase"><h2 class="course-phase-title">${esc(phase.title)}</h2><div class="course-nav-list">${phase.steps.map(i=>{
     const done=(S.completed||[]).includes(i),current=i===S.step,marker=done?"✓":i>0&&i<8?String(i):"";
-    return `<button type="button" data-step="${i}" ${i>0&&!G()?"disabled":""} aria-current="${current?"step":"false"}"><span class="lesson-marker ${done?"complete":""}">${marker}</span><span>${esc(STEPS[i].title)}</span></button>`;
+    return `<button type="button" data-step="${i}" ${i>0&&!G()?"disabled":""} aria-current="${current?"step":"false"}"><span class="lesson-marker ${done?"complete":""}">${marker}</span><span>${esc(STEPS[i].navTitle||STEPS[i].title)}</span></button>`;
   }).join("")}</div></section>`).join("");
   outline.querySelectorAll("[data-step]").forEach(button=>button.addEventListener("click",()=>goTo(Number(button.dataset.step))));
   outline.querySelectorAll("button:disabled").forEach(button=>button.title="Choose your learner group first");
@@ -728,7 +1145,7 @@ function syncWorkspaceDetails(){
   const tablet=window.matchMedia("(max-width:900px)").matches;
   const courseMenu=document.getElementById("course-menu"),reasoning=document.getElementById("reasoning-drawer");
   const layout=mobile?"mobile":tablet?"tablet":"desktop";
-  if(layout!==workspaceLayout){ courseMenu.open=!mobile; reasoning.open=!mobile; workspaceLayout=layout; }
+  if(layout!==workspaceLayout){ courseMenu.open=!tablet; reasoning.open=!mobile; workspaceLayout=layout; }
   document.querySelector(".reasoning-sidebar").classList.toggle("mobile-sidebar",tablet);
 }
 let workspaceLayout;
@@ -741,7 +1158,11 @@ document.getElementById("reset").onclick=function(){
 
 function wire(){
   const start=document.querySelector("[data-start-course]");
-  if(start) start.onclick=()=>{ const name=document.getElementById("name"); name.scrollIntoView({behavior:"smooth",block:"center"}); name.focus({preventScroll:true}); };
+  if(start) start.onclick=()=>{
+    const setup=document.getElementById("learner-setup");
+    if(setup&&!setup.open){ setup.open=true; start.innerHTML="Continue to first step <span aria-hidden=\"true\">→</span>"; setup.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+    if(valid()) go(1,true);
+  };
   document.querySelectorAll("[data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
     el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(el.dataset.k==="email"){ const c=codeFromEmail(el.value); if(c) setProfileFields({email:String(el.value).trim(),learnerCode:c,codeSource:"email"}); const cv=document.getElementById("code-value"); if(cv) cv.textContent=c||"appears when you enter your email"; } const sc=el.closest(".scale"); if(sc){ let hit=false; sc.querySelectorAll("label").forEach(l=>{ if(!hit) l.classList.add("on"); else l.classList.remove("on"); if(l.contains(el)) hit=true; }); const rd=sc.parentNode.querySelector(".scaleread"); if(rd) rd.textContent=el.value; } if(el.dataset.k==="group"){ document.querySelectorAll(".course-sidebar [data-step]").forEach(button=>button.disabled=Number(button.dataset.step)>0&&!G()); } if(CHECKS.some(check=>check.key===el.dataset.k)) updateCheckFeedback(el.dataset.k,el.value); document.getElementById("notes").innerHTML=notesPanel(); });
@@ -754,7 +1175,7 @@ function wire(){
   const back=document.getElementById("back"); if(back) back.onclick=()=>go(-1);
   const next=document.getElementById("next"); if(next) next.onclick=()=>{ if(valid()) { S.step===STEPS.length-2 ? submit() : go(1,true); } };
   const dl=document.getElementById("download"); if(dl) dl.onclick=download;
-  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; save(); render(); window.scrollTo(0,0); document.querySelector("#step h2").focus({preventScroll:true}); };
+  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; save(); render(); window.scrollTo(0,0); document.querySelector("#step h1").focus({preventScroll:true}); };
 }
 function fallbackCopy(t,done){ const x=document.createElement("textarea"); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand("copy"); done();}catch(e){} x.remove(); }
 
@@ -770,7 +1191,7 @@ function valid(){
   err.textContent=""; return true;
 }
 function go(d,completeCurrent=false){ if(completeCurrent && S.step<STEPS.length-1){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)) S.completed.push(S.step); } goTo(Math.max(0,Math.min(STEPS.length-1,S.step+d))); }
-function goTo(step){ S.step=step; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); document.querySelector("#step h2").focus({preventScroll:true}); }
+function goTo(step){ S.step=step; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); document.querySelector("#step h1").focus({preventScroll:true}); }
 
 async function submit(){
   const firstMissing=[["name",0],["email",0],["group",0],["assume",1],["answer",1],["conf1",1]].find(([key])=>!String(A()[key]||"").trim());
