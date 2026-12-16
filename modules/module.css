@@ -1357,6 +1357,7 @@ body.module-workspace #step .context-choices strong{display:block}
 body.module-workspace #step .context-choices span{margin-bottom:4px;color:#657981;font-size:.75rem}
 body.module-workspace #step .context-choices strong{color:var(--spark);font-weight:600}
 body.module-workspace #step .lesson-activity{margin:28px 0 20px}
+body.module-workspace #step .lesson-activity .quick-check{margin:0;padding:0;border:0}
 body.module-workspace #step .activity-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body.module-workspace #step .activity-heading>span{color:#657981;font-size:.75rem}
 body.module-workspace #step .lesson-activity h2{

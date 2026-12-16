@@ -117,6 +117,7 @@ window.MODULE = {
         <p class="activity-prompt">“The best part of my day is...”</p>
         ${H().tx("guess","Your prediction","No right answer.",false)}
         <p>Now ask ${H().boodle()} to continue the same text three times. Notice how the endings differ.</p>
+        <p>Want a guided version? The <a href="https://box.boodle.ai/a/@spark-m1-guide" target="_blank" rel="noopener">SPARK Module 1 Guide</a> walks you through this warm-up in a BoodleBox chat. You'll need a BoodleBox account.</p>
         <p class="reasoning-save-note">Your prediction is saved to your reasoning record.</p>
       </section>
 
@@ -135,21 +136,33 @@ window.MODULE = {
       <p class="reference-link">New to the vocabulary? The <a href="glossary.html" target="_blank" rel="noopener">SPARK glossary</a> explains the terms used in every module.</p>
     </div>`},
 
-  { navTitle: "Model differences", title: "Why models disagree", label: "Learn · about 12 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
-    <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
-    <ul>
-      <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
-      <li><strong>Different defaults.</strong> Some give long lists, some short answers. Some hedge, some sound sure.</li>
-      <li><strong>Chance.</strong> As you just saw, each answer is one path through the probabilities.</li>
-    </ul>
-    ${H().note("<strong>Agreement is a clue, not proof.</strong> Two models can repeat the same popular mistake, because they learned from the same popular sources. Disagreement is useful: it shows you exactly where to look harder.")}
-    ${H().kc("kcAgree","Two models give the same answer to your question. What does that tell you?",[
-      "The answer is verified.",
-      "They agree, but the claim still needs evidence from a real source.",
-      "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}
-    <h3>Spot the problems: a starting point</h3>
-    <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
-    ${H().planted({slot:"first", why:"plantedM1", conf:"plantedConfM1", after:"However many you found, you'll try a similar case in Module 5 and see what you do differently."})}`},
+  { navTitle: "Model differences", title: "Why models disagree", label: "Learn · about 12 min", layout: "editorial", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Why models disagree">
+        <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
+        <ul>
+          <li><strong>Different training.</strong> Each model learned from different data, with different tuning and safety rules.</li>
+          <li><strong>Different defaults.</strong> Some give long lists, some short answers. Some hedge, some sound sure.</li>
+          <li><strong>Chance.</strong> As you just saw, each answer is one path through the probabilities.</li>
+        </ul>
+        <aside class="concept-insight">
+          <h2>Agreement is a clue, not proof.</h2>
+          <p>Two models can repeat the same popular mistake, because they learned from the same popular sources. Disagreement is useful: it shows you exactly where to look harder.</p>
+        </aside>
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcAgree","Two models give the same answer to your question. What does that tell you?",[
+          "The answer is verified.",
+          "They agree, but the claim still needs evidence from a real source.",
+          "You no longer need your own answer."],1,"Agreement helps you spot a shared claim; it doesn't check it. Module 5 shows how.")}
+      </div>
+      <section class="activity-workspace lesson-activity" aria-labelledby="m1-starting-point-title">
+        <p class="activity-kicker">Try it</p>
+        <h2 id="m1-starting-point-title">Spot the problems: a starting point</h2>
+        <p>Here is an AI-style answer. Some of it is right and some isn't. Before you learn any checking methods, mark what you'd question. This gives you a starting point to compare with Module 5.</p>
+        ${H().planted({slot:"first", why:"plantedM1", conf:"plantedConfM1", after:"However many you found, you'll try a similar case in Module 5 and see what you do differently."})}
+      </section>
+    </div>`},
 
   { navTitle: "Compare models", title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
     <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>

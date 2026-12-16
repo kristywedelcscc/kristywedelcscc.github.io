@@ -424,7 +424,9 @@ function valid(){
   if(missing.length||kcMissing.length){
     err.textContent = missing.length ? (missing[0].id==="email"&&String(missing[0].value).trim() ? "Please enter a full email address, like name@example.com." : "Please fill in the items marked with *.") : "Choose an answer in the quick check to see feedback before continuing.";
     const first=missing[0]||kcMissing[0].querySelector("h3");
-    first.scrollIntoView({behavior:"smooth",block:"center"}); if(first.focus) first.focus({preventScroll:true});
+    first.scrollIntoView({behavior:"smooth",block:"center"});
+    const focusTarget=first.matches("input,textarea,select,button,[tabindex]") ? first : first.querySelector("input,textarea,select,button,[tabindex]");
+    if(focusTarget) focusTarget.focus({preventScroll:true});
     return false;
   }
   err.textContent=""; return true;
