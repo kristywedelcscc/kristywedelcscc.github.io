@@ -1143,7 +1143,10 @@ body.module-workspace main.wrap:not(.single)>aside{background:var(--sidebar-canv
 body.module-workspace #step{background:#fff}
 body.module-workspace #step>.lesson-content{width:min(100%,920px);max-width:920px;margin:0 auto}
 body.module-workspace #step .narrative-reading,
-body.module-workspace #step .module-introduction{max-width:var(--reading-measure)}
+body.module-workspace #step .module-introduction{
+  max-width:var(--reading-measure);
+  margin-inline:auto;
+}
 body.module-workspace #step .narrative-reading>p,
 body.module-workspace #step .module-introduction>p{max-width:68ch}
 body.module-workspace #step .activity-workspace{
@@ -1187,7 +1190,7 @@ body.module-workspace #step .activity-workspace .note{
   color:#45616a;
   box-shadow:none;
 }
-body.module-workspace #step .welcome-references{max-width:var(--reading-measure);margin:18px 0}
+body.module-workspace #step .welcome-references{max-width:var(--reading-measure);margin:18px auto}
 body.module-workspace #step .welcome-references .secondary-content{margin:0;padding:0;border:0}
 body.module-workspace #step .welcome-references .secondary-content summary{
   padding:9px 0;
@@ -1225,6 +1228,8 @@ body.module-workspace .review-mode-link:hover{background:#edf3f4;color:var(--bra
 /* Editorial lessons distinguish explanation, examples, insight, and participation. */
 body.module-workspace #step{display:flex;justify-content:center}
 body.module-workspace #step>.lesson-content{flex:0 1 920px;width:100%;max-width:920px;margin:0 auto}
+body.module-workspace #step .lesson-flow{width:100%;max-width:none;margin:0 auto}
+body.module-workspace #step .welcome-setup{margin:24px auto}
 body.module-workspace #step .lesson-meta{
   display:flex;
   align-items:center;
@@ -1248,12 +1253,12 @@ body.module-workspace #step .lesson-meta-group button{
   text-decoration:underline;
   text-underline-offset:2px;
 }
-body.module-workspace #step .editorial-lesson{max-width:880px}
-body.module-workspace #step .editorial-reading{max-width:70ch}
+body.module-workspace #step .editorial-lesson{max-width:880px;margin-inline:auto}
+body.module-workspace #step .editorial-reading{max-width:70ch;margin-inline:auto}
 body.module-workspace #step .editorial-reading p{margin:0 0 12px}
 body.module-workspace #step .token-example{
   max-width:760px;
-  margin:20px 0 28px;
+  margin:20px auto 28px;
   padding:18px 16px 14px;
   border-radius:8px;
   background:var(--activity-canvas);
@@ -1309,7 +1314,7 @@ body.module-workspace #step .token-caption{
 body.module-workspace #step .token-caption{margin-top:7px}
 body.module-workspace #step .concept-insight{
   max-width:70ch;
-  margin:28px 0;
+  margin:28px auto;
   padding-left:14px;
   border-left:3px solid #9ccfd3;
 }
@@ -1319,7 +1324,7 @@ body.module-workspace #step .concept-insight h2{
   font:700 1rem/1.4 "Inter",Arial,Helvetica,sans-serif;
 }
 body.module-workspace #step .concept-insight p{margin:0}
-body.module-workspace #step .context-example{max-width:760px;margin:28px 0}
+body.module-workspace #step .context-example{max-width:760px;margin:28px auto}
 body.module-workspace #step .context-example h2{
   margin:0 0 8px;
   color:var(--spark);
@@ -1367,14 +1372,27 @@ body.module-workspace #step .lesson-activity .activity-prompt{
 body.module-workspace #step .lesson-activity input[type="text"]{max-width:540px}
 body.module-workspace #step .lesson-activity>p:not(.activity-kicker){max-width:70ch}
 body.module-workspace #step .reasoning-save-note{margin-top:14px;color:#657981;font-size:.76rem}
-body.module-workspace #step .knowledge-checks{max-width:760px;margin:22px 0;border:0;padding:0}
+body.module-workspace #step .knowledge-checks{max-width:760px;margin:22px auto;border:0;padding:0}
 body.module-workspace #step .knowledge-checks>summary{
   padding:9px 0;
   color:#526a73;
   font:600 .85rem/1.4 "Inter",Arial,Helvetica,sans-serif;
 }
 body.module-workspace #step .knowledge-checks .quick-check{margin-top:12px}
-body.module-workspace #step .reference-link{max-width:70ch;margin:18px 0;color:#657981;font-size:.8rem}
+body.module-workspace #step .reference-link{max-width:70ch;margin:18px auto;color:#657981;font-size:.8rem}
+body.module-workspace #step .welcome-content-section{max-width:70ch}
+body.module-workspace #step .welcome-content-section+.welcome-content-section{margin-top:20px}
+body.module-workspace #step .welcome-content-section h2{
+  margin:0 0 6px;
+  color:var(--spark);
+  font:600 .98rem/1.4 "Inter",Arial,Helvetica,sans-serif;
+}
+body.module-workspace #step .welcome-content-section p,
+body.module-workspace #step .welcome-content-section li{font-size:.875rem;line-height:1.55}
+body.module-workspace #step .welcome-content-section ul{margin:0;padding-left:20px}
+body.module-workspace #step .welcome-content-section .welcome-meta{margin:8px 0 0;color:#657981;font-size:.75rem}
+body.module-workspace #step .welcome-content-section.safety-guidance{padding-left:14px;border-left:3px solid #9ccfd3}
+body.module-workspace #step .welcome-content-section.safety-guidance h2{color:var(--spark)}
 @media (max-width:600px){
   body.module-workspace #step .lesson-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
   body.module-workspace #step .lesson-meta-group{grid-column:1/-1;margin-left:0}

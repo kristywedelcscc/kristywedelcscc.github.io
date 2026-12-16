@@ -162,15 +162,17 @@ const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Befo
   <section class="module-introduction">${M.intro}</section>
   <div class="welcome-references">
     ${moduleObjectiveDetails()}
-    <details class="secondary-content"><summary>What you'll practice</summary>
+    <section class="welcome-content-section practice-section">
+      <h2>What you'll practice</h2>
       ${M.skill?`<p><strong>${esc(M.skill.name)}.</strong> ${M.skill.why}</p>`:""}
       <p>AI is what you practice on. Your thinking is what you build: work it out yourself first, question what AI gives back, check what matters, and explain your decision.</p>
-    </details>
-    <details class="secondary-content" id="before-ai"><summary>Before using AI</summary>
+    </section>
+    <section class="welcome-content-section safety-guidance" id="before-ai">
+      <h2>Before using AI</h2>
       <p>Check your syllabus or ask your instructor before using AI for coursework. Follow your instructor's policy. Use made-up examples only; do not enter personal, student, client, customer, or confidential information, or passwords and keys.</p>
-      <p>${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."}${MAI?(MAI.when==="pre"?" It starts with a short thinking check (about 5 min).":" It ends with a short thinking check (about 5 min)."):""}</p>
-      <p>Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
-    </details>
+      <p class="welcome-meta">${M.how||"Learn (about 15–20 min), Practice in BoodleBox (about 30–40 min), then Record your reasoning (about 10 min)."}${MAI?(MAI.when==="pre"?" It starts with a short thinking check (about 5 min).":" It ends with a short thinking check (about 5 min)."):""}</p>
+      <p class="welcome-meta">Your answers save in this browser, and each lesson's answers are sent to the course when you finish it.</p>
+    </section>
   </div>
   <section class="activity-workspace welcome-setup" aria-label="Set up your activity">
     <p class="activity-kicker">Before you begin</p>
@@ -273,7 +275,7 @@ function reviewerModeHref(){ const url=new URL(location.href); if(REVIEW_MODE) u
 function moduleObjectiveDetails(){
   const objectives=[...new Set((M.steps||[]).reduce((all,step)=>all.concat(step.obj||[]),[]))];
   if(!objectives.length) return "";
-  return `<details class="secondary-content objectives"><summary>Learning objectives</summary><ul>${objectives.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></details>`;
+  return `<section class="welcome-content-section objectives" aria-labelledby="objectives-title"><h2 id="objectives-title">Learning objectives</h2><ul>${objectives.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></section>`;
 }
 
 function notesPanel(){
