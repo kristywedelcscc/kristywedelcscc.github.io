@@ -325,11 +325,13 @@ function render(){
   const c=cohort();
   const body=st.body();
   const hasActivity=S.step>0 && /data-k=|data-reqradio=/.test(body);
-  const content=st===WELCOME?body:hasActivity?`<section class="activity-workspace"><p class="activity-kicker">Your turn</p>${body}</section>`:`<div class="narrative-reading">${body}</div>`;
+  const content=st===WELCOME||st.layout==="editorial"?body:hasActivity?`<section class="activity-workspace"><p class="activity-kicker">Your turn</p>${body}</section>`:`<div class="narrative-reading">${body}</div>`;
+  const lessonMeta=S.step>0&&!st.done
+    ? `<div class="lesson-meta"><span class="lesson-meta-module">${esc(M.title.replace(": "," / "))}</span><span class="lesson-meta-label">${esc(st.label)}</span>${c?`<span class="lesson-meta-group">Your group: <strong>${esc(COHORTS[c].name)}</strong> <button type="button" id="chgroup">Change</button></span>`:""}</div>`
+    : `<p class="steplabel">${esc(st.label)}</p>`;
   document.getElementById("step").innerHTML =
     `<div class="lesson-content">` +
-    (c && S.step>0 && !st.done ? `<div class="groupbar"><div class="gq">${esc(M.title)}</div><div class="gmeta">Your group: <strong>${esc(COHORTS[c].name)}</strong> <button type="button" id="chgroup">Change</button></div></div>` : "") +
-    `<p class="steplabel">${esc(st.label)}</p><h1 tabindex="-1">${esc(st.headline||st.title)}</h1><div class="lesson-flow lesson-step-${S.step}">${content}</div><div id="err" class="error" role="alert"></div>` +
+    `${lessonMeta}<h1 tabindex="-1">${esc(st.headline||st.title)}</h1><div class="lesson-flow lesson-step-${S.step}">${content}</div><div id="err" class="error" role="alert"></div>` +
     (st.done ? "" : reviewBox(S.step)) +
     (st.done||S.step===0 ? "" : `<div class="nav"><button class="secondary" id="back">Back</button><button class="primary" id="next">${S.step===last?"Submit":"Continue"}</button></div>`) +
     `</div>`;

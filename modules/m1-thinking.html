@@ -70,25 +70,70 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "How AI writes", title: "How an AI picks the next word", label: "Learn · about 9 min", obj: ["Explain how AI writes an answer"], body: () => `
-    <p>A large language model (LLM) writes one <strong>token</strong> at a time. A token is a word, part of a word or a punctuation mark. For each one, the model scores every possible next token by how likely it is to follow the text so far, then picks one.</p>
-    ${H().table(["After the text…","Likely next tokens (example)"],[
-      ["\"I like\"","you (38%) · being (25%) · the (12%) · my (1%)"],
-      ["\"I like you\"","a period (55%) · and (10%) · too (8%)"]])}
-    <ul>
-      <li><strong>Likely isn't the same as true.</strong> The model picks what usually comes next, not what has been checked. That's where made-up facts ("hallucinations") come from. Module 5 covers how to check.</li>
-      <li><strong>Context changes the odds.</strong> After "We finish each other's…" the likeliest word is "sentences," but a <em>Frozen</em> fan expects "sandwiches." Give the model your context and the odds shift. Module 3 shows how to use this when you ask.</li>
-    </ul>
-    ${H().tx("guess","Try it: what two words would you expect to come after \"The best part of my day is\"?","No right answer. Then ask BoodleBox to continue the same text three times and see how the endings differ.",false)}
-    ${H().kc("kcSame","Why can the same prompt give a different answer each time?",[
-      "The model looks up a different website each time.",
-      "The model picks from likely next words, so it can take a different path each time.",
-      "The model remembers that you asked before and changes its mind."],1,"The model samples from probabilities, so the same start can lead to different continuations.")}
-    <p>New to the vocabulary? The <a href="glossary.html" target="_blank" rel="noopener">SPARK glossary</a> explains the terms used in every module.</p>
-    ${H().kc("kcTerms","Which statement uses these terms correctly?",[
-      "Generative AI and machine learning are two names for the same thing.",
-      "Machine learning is a way of building AI from data, and generative AI is a kind of machine learning that creates new text, images or code.",
-      "ChatGPT is a model, and GPT is the app you type into."],1,"AI is the broad field, machine learning is one way to build it, and generative AI is one kind of machine learning. ChatGPT is the app; GPT models are the models behind it.")}`},
+  { navTitle: "How AI writes", title: "How an AI picks the next word", label: "Learn · about 9 min", layout: "editorial", obj: ["Explain how AI writes an answer"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="How a language model writes">
+        <p>A large language model writes one <strong>token</strong> at a time. A token can be a word, part of a word, or punctuation.</p>
+        <p>For each new token, the model evaluates what could come next.</p>
+      </section>
+
+      <figure class="token-example">
+        <figcaption>
+          <span>Imagine the model has received these two words.</span>
+          <strong>I like ...</strong>
+        </figcaption>
+        <ul class="token-probabilities" aria-label="Example next-token probabilities">
+          <li><span class="token-name">you</span><span class="token-track" aria-hidden="true"><span style="width:38%"></span></span><span class="token-value">38%</span></li>
+          <li><span class="token-name">being</span><span class="token-track" aria-hidden="true"><span style="width:25%"></span></span><span class="token-value">25%</span></li>
+          <li><span class="token-name">the</span><span class="token-track" aria-hidden="true"><span style="width:12%"></span></span><span class="token-value">12%</span></li>
+          <li><span class="token-name">my</span><span class="token-track" aria-hidden="true"><span style="width:1%"></span></span><span class="token-value">1%</span></li>
+          <li><span class="token-name">Other possibilities</span><span class="token-track" aria-hidden="true"><span style="width:24%"></span></span><span class="token-value">24%</span></li>
+        </ul>
+        <p class="token-followup">After <q>I like you</q>: a period (55%) · and (10%) · too (8%).</p>
+        <p class="token-caption">Illustrative probabilities, not actual model output.</p>
+      </figure>
+
+      <aside class="concept-insight">
+        <h2>Likely doesn't mean true.</h2>
+        <p>Predicting a plausible continuation isn't the same as checking whether it is factually correct. That's one reason AI can produce convincing but inaccurate information. <a href="m5-checking.html">Module 5</a> explores how to check a claim against evidence.</p>
+      </aside>
+
+      <section class="context-example">
+        <h2>Context changes the odds.</h2>
+        <p>Think about how you would finish this sentence:</p>
+        <div class="context-demo">
+          <p class="context-prompt">“We finish each other's...”</p>
+          <div class="context-choices">
+            <div><span>Everyday conversation</span><strong>sentences.</strong></div>
+            <div><span>A conversation about <em>Frozen</em></span><strong>sandwiches.</strong></div>
+          </div>
+        </div>
+        <p>The added context changes which continuation makes sense. <a href="m3-defining-problem.html">Module 3</a> shows how to use this when you ask.</p>
+      </section>
+
+      <section class="activity-workspace lesson-activity" aria-labelledby="prediction-title">
+        <div class="activity-heading"><p class="activity-kicker">Your turn</p><span>2 minutes</span></div>
+        <h2 id="prediction-title">What would you expect to come next?</h2>
+        <p class="activity-prompt">“The best part of my day is...”</p>
+        ${H().tx("guess","Your prediction","No right answer.",false)}
+        <p>Now ask ${H().boodle()} to continue the same text three times. Notice how the endings differ.</p>
+        <p class="reasoning-save-note">Your prediction is saved to your reasoning record.</p>
+      </section>
+
+      <details class="knowledge-checks">
+        <summary>Check your understanding</summary>
+        ${H().kc("kcSame","Why can the same prompt give a different answer each time?",[
+          "The model looks up a different website each time.",
+          "The model picks from likely next words, so it can take a different path each time.",
+          "The model remembers that you asked before and changes its mind."],1,"The model samples from probabilities, so the same start can lead to different continuations.")}
+        ${H().kc("kcTerms","Which statement uses these terms correctly?",[
+          "Generative AI and machine learning are two names for the same thing.",
+          "Machine learning is a way of building AI from data, and generative AI is a kind of machine learning that creates new text, images or code.",
+          "ChatGPT is a model, and GPT is the app you type into."],1,"AI is the broad field, machine learning is one way to build it, and generative AI is one kind of machine learning. ChatGPT is the app; GPT models are the models behind it.")}
+      </details>
+
+      <p class="reference-link">New to the vocabulary? The <a href="glossary.html" target="_blank" rel="noopener">SPARK glossary</a> explains the terms used in every module.</p>
+    </div>`},
 
   { navTitle: "Model differences", title: "Why models disagree", label: "Learn · about 12 min", obj: ["Explain why models disagree", "Notice what to question"], body: () => `
     <p>BoodleBox lets you switch between models from different companies, such as ChatGPT, Claude and Gemini. They don't always agree, for three reasons:</p>
