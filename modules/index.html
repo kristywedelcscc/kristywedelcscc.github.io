@@ -46,34 +46,15 @@
           <li>No technical background needed</li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg class="hero-orbit" viewBox="0 0 480 400" fill="none">
-          <path id="hero-orbit-one" class="orbit-track" d="M385 200A145 86 0 1 1 95 200A145 86 0 1 1 385 200" transform="rotate(-23 240 200)" />
-          <path id="hero-orbit-two" class="orbit-track orbit-track-secondary" d="M405 200A165 98 0 1 1 75 200A165 98 0 1 1 405 200" transform="rotate(42 240 200)" />
-          <g class="orbit-motion">
-            <circle class="orbit-planet" r="7">
-              <animateMotion dur="12s" repeatCount="indefinite" rotate="auto">
-                <mpath href="#hero-orbit-one" />
-              </animateMotion>
-            </circle>
-            <circle class="orbit-planet orbit-planet-secondary" r="6">
-              <animateMotion dur="17s" begin="-4s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
-                <mpath href="#hero-orbit-two" />
-              </animateMotion>
-            </circle>
-          </g>
-          <g class="orbit-still">
-            <circle class="orbit-planet" cx="385" cy="200" r="7" />
-            <circle class="orbit-planet orbit-planet-secondary" cx="75" cy="200" r="6" />
-          </g>
-        </svg>
-        <div class="hero-center"><span>AI</span><small>the tool</small></div>
-        <div class="hero-node hero-node-one"><span class="hero-node-icon">01</span><span>Find information</span></div>
-        <div class="hero-node hero-node-two"><span class="hero-node-icon">02</span><span>Solve problems</span></div>
-        <div class="hero-node hero-node-three"><span class="hero-node-icon">03</span><span>Create &amp; communicate</span></div>
-        <div class="hero-node hero-node-four"><span class="hero-node-icon">04</span><span>Make decisions</span></div>
-        <p class="hero-caption">New possibilities.<br><strong>Your judgment stays central.</strong></p>
-      </div>
+      <figure class="hero-visual hero-flow" aria-labelledby="hero-flow-caption">
+        <ol class="hero-steps" aria-label="How each module works">
+          <li class="hero-step hero-step-you"><span class="hero-step-num" aria-hidden="true">1</span><span class="hero-step-body"><strong>Think</strong><small>Write your own answer first</small></span><span class="hero-step-who">You</span></li>
+          <li class="hero-step hero-step-ai"><span class="hero-step-num" aria-hidden="true">2</span><span class="hero-step-body"><strong>Ask</strong><small>Put the question to more than one model</small></span><span class="hero-step-who">AI</span></li>
+          <li class="hero-step hero-step-ai"><span class="hero-step-num" aria-hidden="true">3</span><span class="hero-step-body"><strong>Check</strong><small>Trace the claims that carry weight</small></span><span class="hero-step-who">AI + you</span></li>
+          <li class="hero-step hero-step-you"><span class="hero-step-num" aria-hidden="true">4</span><span class="hero-step-body"><strong>Decide</strong><small>Make the call and say why</small></span><span class="hero-step-who">You</span></li>
+        </ol>
+        <figcaption id="hero-flow-caption" class="hero-caption">You start. You finish.<br><strong>AI helps in between.</strong></figcaption>
+      </figure>
     </div>
   </section>
 

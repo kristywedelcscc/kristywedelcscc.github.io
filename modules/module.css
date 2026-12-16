@@ -547,26 +547,33 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .landing-text-link{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .landing-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.8rem}
 .landing-facts li:before{content:"✓";margin-right:7px;color:var(--accent);font-weight:800}
-.hero-visual{position:relative;min-height:390px;isolation:isolate}
-.hero-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.orbit-track{stroke:#b7d7df;stroke-width:1.3}
-.orbit-track-secondary{stroke:#c8e1e7}
-.orbit-planet{fill:var(--accent)}
-.orbit-planet-secondary{fill:var(--teal)}
-.orbit-still{display:none}
-.hero-center{position:absolute;top:50%;left:50%;display:grid;place-content:center;width:108px;height:108px;transform:translate(-50%,-50%);border:1px solid #9bcbd7;border-radius:50%;background:#fff;box-shadow:0 0 0 12px rgba(0,114,152,.06),0 12px 30px rgba(0,62,82,.12);text-align:center;animation:center-breathe 4s ease-in-out infinite}
-.hero-center span{color:var(--brand);font:700 2.25rem/1 Georgia,"Times New Roman",serif}
-.hero-center small{margin-top:5px;color:var(--muted);font-size:.67rem;text-transform:uppercase;letter-spacing:.08em}
-.hero-node{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #c9e3ea;border-radius:8px;background:#fff;box-shadow:0 6px 16px rgba(0,62,82,.08);color:var(--brand);font-size:.76rem;font-weight:600;animation:node-float 5s ease-in-out infinite}
-.hero-node-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:.65rem;font-weight:800}
-.hero-node-one{top:13%;left:7%;animation-delay:-.5s}
-.hero-node-two{top:25%;right:0;animation-delay:-1.6s}
-.hero-node-three{bottom:22%;left:0;animation-delay:-2.3s}
-.hero-node-four{right:7%;bottom:9%;animation-delay:-3.2s}
-.hero-caption{position:absolute;right:4%;bottom:-1%;margin:0;color:var(--muted);font-size:.72rem;text-align:right}
+.hero-visual{position:relative;margin:0}
+/* Hero: Think, Ask, Check, Decide. The learner's steps (solid navy) bracket the AI steps (dashed teal). */
+.hero-flow{justify-self:center;width:min(100%,400px);padding:8px 0}
+.hero-steps{position:relative;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.hero-steps:before{position:absolute;top:28px;bottom:28px;left:27px;z-index:0;border-left:2px dashed #9bcbd7;content:""}
+.hero-step{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(0,62,82,.08)}
+.hero-step-you{border-left:5px solid var(--spark)}
+.hero-step-ai{margin-left:30px;border:1.5px dashed var(--teal);background:#f2fafb;box-shadow:none}
+.hero-step-num{display:grid;flex:0 0 auto;place-items:center;width:26px;height:26px;border-radius:50%;font-size:.78rem;font-weight:800}
+.hero-step-you .hero-step-num{background:var(--spark);color:#fff}
+.hero-step-ai .hero-step-num{border:1.5px solid var(--teal);background:#fff;color:var(--accent)}
+.hero-step-body{display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-width:0}
+.hero-step-body strong{color:var(--spark);font:700 1.35rem/1.1 Georgia,"Times New Roman",serif}
+.hero-step-body small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.hero-step-who{flex:0 0 auto;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero-step-you .hero-step-who{background:var(--spark);color:#fff}
+.hero-step-ai .hero-step-who{background:#dff2f5;color:#00566b}
+.hero-caption{margin:18px 4px 0;color:var(--muted);font-size:.8rem;line-height:1.4}
 .hero-caption strong{color:var(--brand)}
-@keyframes center-breathe{0%,100%{box-shadow:0 0 0 12px rgba(0,114,152,.05),0 12px 30px rgba(0,62,82,.1)}50%{box-shadow:0 0 0 20px rgba(0,114,152,.09),0 12px 30px rgba(0,62,82,.12)}}
-@keyframes node-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-step,.hero-caption{opacity:0;transform:translateY(8px);animation:hero-step-in .6s ease-out forwards}
+  .hero-step:nth-child(2){animation-delay:.2s}
+  .hero-step:nth-child(3){animation-delay:.4s}
+  .hero-step:nth-child(4){animation-delay:.6s}
+  .hero-caption{animation-delay:.8s}
+}
+@keyframes hero-step-in{to{opacity:1;transform:none}}
 .landing-section{max-width:1200px;margin:0 auto;padding:76px 28px}
 .landing-section-heading{max-width:720px;margin-bottom:28px}
 .landing-section h2,.landing-preview h2,.workshop-takeaway h2{margin:0 0 12px;color:var(--brand);font:700 clamp(2rem,3.6vw,3rem)/1.12 Georgia,"Times New Roman",serif}
@@ -643,7 +650,6 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .workshop-back{padding:24px 28px;text-align:center}
 @media (max-width:900px){
   .landing-hero-inner{grid-template-columns:1fr minmax(260px,.75fr);gap:18px;padding:44px 20px}
-  .hero-visual{min-height:330px}
   .module-outcome-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .question-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .format-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -657,12 +663,9 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
   .landing-brand{align-items:flex-start;flex-direction:column;gap:3px}
   .landing-hero-inner{grid-template-columns:1fr;padding:44px 18px 28px}
   .landing-hero h1,.workshop-hero h1{font-size:clamp(2.4rem,11vw,3.35rem)}
-  .hero-visual{width:min(100%,440px);min-height:320px;margin:0 auto}
-  .hero-node{font-size:.67rem;padding:7px 8px}
-  .hero-node-one{left:0}
-  .hero-node-two{right:0}
-  .hero-node-three{left:0;bottom:20%}
-  .hero-node-four{right:0}
+  .hero-flow{width:min(100%,440px)}
+  .hero-step-ai{margin-left:18px}
+  .hero-step-body strong{font-size:1.2rem}
   .landing-section{padding:54px 18px}
   .question-grid,.module-outcome-grid,.audience-grid,.workshop-topic-grid{grid-template-columns:1fr}
   .module-outcome{min-height:245px}
@@ -675,9 +678,6 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
   .workshop-takeaway ul{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  .orbit-motion{display:none}
-  .orbit-still{display:block}
-  .hero-center,.hero-node{animation:none!important}
   .module-outcome,.landing-button{transition:none!important}
 }
 
