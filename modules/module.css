@@ -537,7 +537,7 @@ body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{
 .landing-hero-copy{max-width:680px}
 .landing-kicker{margin:0 0 10px;color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .landing-hero h1,.workshop-hero h1{margin:0 0 20px;color:var(--brand);font:700 clamp(2.6rem,5.2vw,4.5rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
-.landing-hero h1 span,.workshop-hero h1 span{color:var(--accent)}
+.landing-hero h1 span,.workshop-hero h1 span{display:block;margin-top:.3em;color:var(--accent);font-size:.6em;line-height:1.12;letter-spacing:-.015em}
 .landing-lead{max-width:680px;font-size:1.13rem;line-height:1.6}
 .landing-support{margin:18px 0 8px;font-weight:700}
 .landing-promise{max-width:600px;color:var(--brand);font-size:1.02rem}
