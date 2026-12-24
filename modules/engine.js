@@ -397,6 +397,8 @@ function goTo(i){
   S.step=Math.max(0,Math.min(STEPS.length-1,i));
   const navDisc=document.querySelector(".module-nav-disclosure");
   if(navDisc && window.matchMedia("(max-width: 900px)").matches) navDisc.open=false;
+  const opt=document.querySelector(".options[open]");
+  if(opt) opt.open=false;
   save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading();
 }
 function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)){ S.completed.push(S.step); ping(S.step); } } goTo(S.step+d); }
@@ -497,9 +499,10 @@ function download(){
 }
 let resetTimer;
 document.getElementById("reset").onclick=function(){
-  if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset"; },4000); return; }
-  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{}}; setupEditing=!hasSavedSetup(); save(); this.classList.remove("arm"); this.textContent="Reset"; render(); window.scrollTo(0,0); focusHeading();
+  if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset"; },6000); return; }
+  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{}}; setupEditing=!hasSavedSetup(); save(); this.classList.remove("arm"); this.textContent="Reset"; const opt=document.querySelector(".options[open]"); if(opt) opt.open=false; render(); window.scrollTo(0,0); focusHeading();
 };
+document.addEventListener("click",e=>{ const opt=document.querySelector(".options[open]"); if(opt && !opt.contains(e.target)) opt.open=false; });
 const bk=document.getElementById("backup-download"); if(bk) bk.onclick=download;
 if(S.step>0 && !cohort()) S.step=0;
 setupNavDisclosure();
