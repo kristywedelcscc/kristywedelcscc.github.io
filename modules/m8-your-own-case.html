@@ -153,65 +153,105 @@ window.MODULE = {
       </div>
     </div>`},
 
-  { navTitle: "Revisit a decision", title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
+  { navTitle: "Revisit a decision", title: "Revisit a decision", label: "Practice · about 10 min", layout: "editorial", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
     const h=H(), a=h.A(), m5=h.readModule("m5-checking");
     if(!a.revisitVersion){ const ar=h.arms(); a.revisitVersion=ar.armChange; a.m5Found=m5.verdict?"1":"0"; a.revisitCohort=m5.cohort||h.cohort()||"student"; }
     const c=NEWINFO[a.revisitCohort]?a.revisitCohort:"student", show=true;
     const rec = !show ? "" : (m5.verdict
       ? `<div class="recall"><b>Your Module 5 record, from this device</b><strong>What held up and what didn't:</strong> ${h.esc(m5.verdict)}${m5.changeMind?`<br><strong>What changed your mind:</strong> ${h.esc(m5.changeMind)}`:""}</div>`
       : h.note("We couldn't find your Module 5 record on this device. In the first box below, summarize what you concluded, from memory."));
-    return `<p>Decisions don't stay finished. New information arrives, and part of the job is knowing when it should change your mind and when it shouldn't.</p>
-    <div class="cohort"><b>The question you researched in Module 5</b>${h.esc(RQ[c])}</div>
-    ${rec}
-    ${h.ta("reconstruct","Why did you conclude what you did in Module 5? Give your main reasons.",show&&m5.verdict?"Use your record above and your own memory.":"From memory is fine. If you didn't do Module 5, say what you'd expect the answer to be, and why.",true)}
-    <p><strong>New information, after you finished Module 5:</strong></p>
-    <div class="quote">${h.esc(NEWINFO[c][a.revisitVersion])}</div>
-    ${h.radio("stillHolds","With this new information, do your reasons still hold?",["Yes","Partly","No"],true)}
-    ${h.radio("reopenAction","What will you do with your Module 5 conclusion?",["Keep my conclusion","Revise it","Start over"],true)}
-    ${h.ta("reopenWhy","Why?","",false)}
-    <details><summary>What to look for (open after you've answered)</summary><div class="reveal"><p>Some new information undermines the <em>reasons</em> behind a conclusion: a corrected number, a flawed study, a source that measured something other than what it seemed to. Some only sounds relevant: an opinion, a company's claim, or a repeat of a source you already checked. Changing your mind for the second kind is as much a mistake as ignoring the first.</p><p class="hint">Keeping your reasons written down is what makes this possible. Without a record, you can only ask whether the conclusion still feels right.</p></div></details>`; } },
+    return `<div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Module 5 question">
+        <p>Decisions don't stay finished. New information arrives, and part of the job is knowing when it should change your mind and when it shouldn't.</p>
+        <div class="cohort"><b>The question you researched in Module 5</b>${h.esc(RQ[c])}</div>
+        ${rec}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reconstruct your reasons">
+        <p class="activity-kicker">Step 1 · Your earlier reasons</p>
+        ${h.ta("reconstruct","Why did you conclude what you did in Module 5? Give your main reasons.",show&&m5.verdict?"Use your record above and your own memory.":"From memory is fine. If you didn't do Module 5, say what you'd expect the answer to be, and why.",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Weigh new information">
+        <p class="activity-kicker">Step 2 · New information</p>
+        <p><strong>New information, after you finished Module 5:</strong></p>
+        <div class="quote">${h.esc(NEWINFO[c][a.revisitVersion])}</div>
+        ${h.radio("stillHolds","With this new information, do your reasons still hold?",["Yes","Partly","No"],true)}
+        ${h.radio("reopenAction","What will you do with your Module 5 conclusion?",["Keep my conclusion","Revise it","Start over"],true)}
+        ${h.ta("reopenWhy","Why?","",false)}
+        <details><summary>What to look for (open after you've answered)</summary><div class="reveal"><p>Some new information undermines the <em>reasons</em> behind a conclusion: a corrected number, a flawed study, a source that measured something other than what it seemed to. Some only sounds relevant: an opinion, a company's claim, or a repeat of a source you already checked. Changing your mind for the second kind is as much a mistake as ignoring the first.</p><p class="hint">Keeping your reasons written down is what makes this possible. Without a record, you can only ask whether the conclusion still feels right.</p></div></details>
+      </section>
+    </div>`; } },
 
-  { navTitle: "Plan your case", title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
-    <p>Bring a real task, and use made-up or substitute data wherever real data would be private. Start it here, and finish it over the week if it's a bigger job.</p>
-    ${H().cohortTable(["A good case"],{
-      student:["A real assignment or a task from a job you want"],
-      faculty:["Redesigning one assignment or activity for your course"],
-      k12:["An AI activity for your students, built with no student data"],
-      workforce:["A real work task, with safe substitute data"],
-      technical:["A small feature or script built with AI that you can fully explain"]})}
-    ${H().ta("task","1. Describe your task.","",true)}
-    ${H().startLines({prior:"What do you already know about this task, and what have you tried before?", stakes:true, noAssume:true})}
-    ${H().ta("goal","2. Goal line 1: my goal","",true)}
-    ${H().ta("good","Goal line 2: what a good answer looks like","",true)}
-    ${H().ta("assume","Goal line 3: what I'm assuming","",true)}
-    ${H().ta("firstTry","3. Before AI: your first attempt or outline","Even a few bullet points.",true)}
-    ${H().radio("role","4. What role will AI play?",["Tutor","Critic","Organizer","Drafter","Researcher","Something else"],true)}
-    <ol start="5">
-      <li>${H().boodle()} and do the work with AI in that role. Keep the chat.</li>
-      <li>Use at least two challenge prompts, for example:${H().copy("What's the weakest part of this, and why?")}${H().copy("What would someone who disagrees say?")}</li>
-      <li>Check the claims that matter, in proportion to the stakes. You can use <strong>@semanticscholar</strong> for research claims.</li>
-    </ol>
-    ${H().ta("challenges","Which two challenge prompts did you use, and what did they change?","",true)}
-    ${H().ta("verified","What did you verify, and how?","",true)}
-    ${H().ta("decision","What did you decide, and what's the final work in your own words?","",true)}
-    <details><summary>Optional: put an agent on a leash</summary>
-      <p>If your BoodleBox has an agent or multi-step tool, give it one part of your task (for example research, draft and format). Review every step it took, not just the result. Find the step where it assumed something you wouldn't have.</p>
-      ${H().ta("agent","When would you trust this agent alone, when would you supervise it, and when wouldn't you use it?","",false)}
-    </details>`},
+  { navTitle: "Plan your case", title: "Practice: plan and run your own case", label: "Practice in BoodleBox · about 35 min to start", layout: "editorial", obj: ["Apply the full method on a real task", "Stay in charge of the decision"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Choose a real task">
+        <p>Bring a real task, and use made-up or substitute data wherever real data would be private. Start it here, and finish it over the week if it's a bigger job.</p>
+        ${H().cohortTable(["A good case"],{
+          student:["A real assignment or a task from a job you want"],
+          faculty:["Redesigning one assignment or activity for your course"],
+          k12:["An AI activity for your students, built with no student data"],
+          workforce:["A real work task, with safe substitute data"],
+          technical:["A small feature or script built with AI that you can fully explain"]})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Define your task and goal lines">
+        <p class="activity-kicker">Step 1 · Define your task & goal lines</p>
+        ${H().ta("task","1. Describe your task.","",true)}
+        ${H().startLines({prior:"What do you already know about this task, and what have you tried before?", stakes:true, noAssume:true})}
+        ${H().ta("goal","2. Goal line 1: my goal","",true)}
+        ${H().ta("good","Goal line 2: what a good answer looks like","",true)}
+        ${H().ta("assume","Goal line 3: what I'm assuming","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="First attempt and AI role">
+        <p class="activity-kicker">Step 2 · First attempt & AI role</p>
+        ${H().ta("firstTry","3. Before AI: your first attempt or outline","Even a few bullet points.",true)}
+        ${H().radio("role","4. What role will AI play?",["Tutor","Critic","Organizer","Drafter","Researcher","Something else"],true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Work, challenge, verify, and decide">
+        <p class="activity-kicker">Step 3 · Challenge, verify & decide</p>
+        <ol start="5">
+          <li>${H().boodle()} and do the work with AI in that role. Keep the chat.</li>
+          <li>Use at least two challenge prompts, for example:${H().copy("What's the weakest part of this, and why?")}${H().copy("What would someone who disagrees say?")}</li>
+          <li>Check the claims that matter, in proportion to the stakes. You can use <strong>@semanticscholar</strong> for research claims.</li>
+        </ol>
+        ${H().ta("challenges","Which two challenge prompts did you use, and what did they change?","",true)}
+        ${H().ta("verified","What did you verify, and how?","",true)}
+        ${H().ta("decision","What did you decide, and what's the final work in your own words?","",true)}
+        <details><summary>Optional: put an agent on a leash</summary>
+          <p>If your BoodleBox has an agent or multi-step tool, give it one part of your task (for example research, draft and format). Review every step it took, not just the result. Find the step where it assumed something you wouldn't have.</p>
+          ${H().ta("agent","When would you trust this agent alone, when would you supervise it, and when wouldn't you use it?","",false)}
+        </details>
+      </section>
+    </div>`},
 
-  { navTitle: "Record your case", title: "Record your case", label: "Record · about 13 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    <p>This is your case record. Someone reading it should be able to follow your decisions without asking you.</p>
-    ${H().recall("Your task","task")}
-    ${H().recall("Your first attempt, before AI","firstTry")}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("rejected","What did you reject, and why?","",true)}
-    ${H().ta("changeMind","What would make you change your mind?","",true)}
-    ${H().ta("present","Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently.","Three sentences is enough.",true)}
-    ${H().ta("reframe","Did your goal or your question change along the way? What changed it?","If it didn't change, say what you checked to be sure it was the right question.",true)}
-    ${H().radio("confFinal","How confident are you in your final work?",["Very","Somewhat","Not sure","Not very"],true)}
-    ${H().ta("confFinalWhy","What is that confidence based on?","Point to what you checked, not how sure the AI sounded.",false)}
-    ${H().debrief()} ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+  { navTitle: "Record your case", title: "Record your case", label: "Record · about 13 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="About your case record">
+        <p>This is your case record. Someone reading it should be able to follow your decisions without asking you.</p>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision & evidence</p>
+        ${H().recall("Your task","task")}
+        ${H().recall("Your first attempt, before AI","firstTry")}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("rejected","What did you reject, and why?","",true)}
+        ${H().ta("changeMind","What would make you change your mind?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reframe and confidence">
+        <p class="activity-kicker">Part 2 · Presentation & confidence</p>
+        ${H().ta("present","Plan a two-minute presentation: the task, one moment you overruled or corrected the AI, and what you'd do differently.","Three sentences is enough.",true)}
+        ${H().ta("reframe","Did your goal or your question change along the way? What changed it?","If it didn't change, say what you checked to be sure it was the right question.",true)}
+        ${H().radio("confFinal","How confident are you in your final work?",["Very","Somewhat","Not sure","Not very"],true)}
+        ${H().ta("confFinalWhy","What is that confidence based on?","Point to what you checked, not how sure the AI sounded.",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 3 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 4 · Acknowledge AI</p>
+        ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

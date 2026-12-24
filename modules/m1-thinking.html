@@ -164,32 +164,54 @@ window.MODULE = {
       </section>
     </div>`},
 
-  { navTitle: "Compare models", title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", obj: ["Think first, then compare models"], body: () => `
-    <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
-    <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
-    ${H().startLines({prior:"What have you already heard or read about this question, and where?", stakes:true})}
-    ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","Your own answer gives you something to compare against.",true)}
-    ${H().radio("conf1","How confident are you in your answer?",["Very","Somewhat","Not sure","Not very"],true)}
-    <ol start="2">
-      <li>${H().boodle()}. Pick a model from the menu under the message box, paste the question, and send it:${H().copy(q())}</li>
-      <li>Start a <strong>new chat</strong>, so the second model doesn't see the first answer. Pick a different model and send the same question.</li>
-      <li>Put the two answers side by side with yours.</li>
-    </ol>
-    ${H().ta("agree","Where do the two models agree?","",true)}
-    ${H().ta("disagree","Where do they disagree, or sound more or less sure?","",true)}
-    ${H().radio("diffLocus","As far as you can tell, where does the main difference between the answers come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They didn't differ"],true)}
-    ${H().ta("leftout","What did one include that the other left out? What did you have that neither did?","",false)}`},
+  { navTitle: "Compare models", title: "Practice: write first, then compare two models", label: "Practice in BoodleBox · about 25 min", layout: "editorial", obj: ["Think first, then compare models"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your question">
+        <p>Your group gets one question that people often have an opinion on. You think first; AI comes second.</p>
+        <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"What have you already heard or read about this question, and where?", stakes:true})}
+        ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","Your own answer gives you something to compare against.",true)}
+        ${H().radio("conf1","How confident are you in your answer?",["Very","Somewhat","Not sure","Not very"],true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Compare two models in BoodleBox">
+        <p class="activity-kicker">Step 2 · Compare two models</p>
+        <ol start="2">
+          <li>${H().boodle()}. Pick a model from the menu under the message box, paste the question, and send it:${H().copy(q())}</li>
+          <li>Start a <strong>new chat</strong>, so the second model doesn't see the first answer. Pick a different model and send the same question.</li>
+          <li>Put the two answers side by side with yours.</li>
+        </ol>
+        ${H().ta("agree","Where do the two models agree?","",true)}
+        ${H().ta("disagree","Where do they disagree, or sound more or less sure?","",true)}
+        ${H().radio("diffLocus","As far as you can tell, where does the main difference between the answers come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They didn't differ"],true)}
+        ${H().ta("leftout","What did one include that the other left out? What did you have that neither did?","",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    ${H().recall("Your answer before AI","myAnswer")}
-    ${H().ta("useWhich","Which answer would you use, yours, one model's or a mix, and why?","",true)}
-    ${H().radio("conf2","How confident are you now?",["Very","Somewhat","Not sure","Not very"],true)}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What would you need to check before trusting any of these answers?","",true)}
-    ${H().ta("changeMind","What would change your mind?","",false)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own.\"",true)}
-    <details><summary>What the research says about your question (open after you've written your record)</summary><div class="reveal mine"><p>${H().esc(R[H().cohort()]||R.student)}</p><p class="hint">Did either model get this right? Module 5 teaches how to check claims like this against the original source.</p></div></details>`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("Your answer before AI","myAnswer")}
+        ${H().ta("useWhich","Which answer would you use, yours, one model's or a mix, and why?","",true)}
+        ${H().radio("conf2","How confident are you now?",["Very","Somewhat","Not sure","Not very"],true)}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What would you need to check before trusting any of these answers?","",true)}
+        ${H().ta("changeMind","What would change your mind?","",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I compared answers from ChatGPT and Claude in BoodleBox. The conclusion is my own.\"",true)}
+        <details><summary>What the research says about your question (open after you've written your record)</summary><div class="reveal mine"><p>${H().esc(R[H().cohort()]||R.student)}</p><p class="hint">Did either model get this right? Module 5 teaches how to check claims like this against the original source.</p></div></details>
+      </section>
+    </div>`}
   ]
 };
 })();

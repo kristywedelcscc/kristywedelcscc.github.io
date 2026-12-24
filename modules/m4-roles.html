@@ -130,37 +130,61 @@ window.MODULE = {
       </div>
     </div>`; }},
 
-  { navTitle: "Use AI as a tutor", title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
-    <p>These four prompts put AI in a role that makes <em>you</em> do the thinking. Struggle is part of how skills stick, so pick a prompt that keeps the hard part with you.</p>
-    ${H().table(["Role","Prompt to adapt"],[
-      ["<strong>Socratic Tutor</strong>",H().copy("I'm learning about [concept]. Don't give me the definition. Ask me questions, one at a time, to help me work it out.")],
-      ["<strong>Analogy Generator</strong>",H().copy("Give me three analogies for [complex topic]: one from sports, one from cooking, one from music.")],
-      ["<strong>Devil's Advocate</strong>",H().copy("Here's my [thesis, plan or decision]. Act as a skeptical critic and name three weaknesses or counter-arguments.")],
-      ["<strong>Study Guide Architect</strong>",H().copy("From these notes, pick the 10 most important terms and write fill-in-the-blank practice. Don't show the answers until I ask.")]])}
-    ${H().forYou({
-      student:"Try the Socratic Tutor on a concept from another course, or the Devil's Advocate on a paper's thesis.",
-      faculty:"Try the Devil's Advocate on an assignment you teach: \"Where could students use AI to skip the learning?\"",
-      k12:"Try the Socratic Tutor on a new standard or curriculum topic. Use no student data.",
-      workforce:"Try the Devil's Advocate on a recommendation before you present it. Use made-up figures.",
-      technical:"Try the Devil's Advocate on a design: \"What breaks at scale?\" Leave out real code and keys."},"Suggested for your group")}
-    ${H().startLines({prior:"Pick your topic now. What do you already know or think about it?"})}
-    <ol>
-      <li>${H().boodle()} and start a new chat.</li>
-      <li>Paste one prompt and fill in a real topic. Use made-up details only.</li>
-      <li>Work through at least four turns. Answer the AI's questions yourself before asking for help.</li>
-    </ol>
-    ${H().radio("promptUsed","Which prompt did you use?",["Socratic Tutor","Analogy Generator","Devil's Advocate","Study Guide Architect"],true)}
-    ${H().ta("learned","In one sentence, what do you understand now that you didn't before?","",true)}
-    ${H().ta("aiWrong","In one sentence, what did the AI get wrong, oversimplify or leave out?","If it got nothing wrong, say what you checked to be sure.",true)}`},
+  { navTitle: "Use AI as a tutor", title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", layout: "editorial", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Learning roles">
+        <p>These four prompts put AI in a role that makes <em>you</em> do the thinking. Struggle is part of how skills stick, so pick a prompt that keeps the hard part with you.</p>
+        ${H().table(["Role","Prompt to adapt"],[
+          ["<strong>Socratic Tutor</strong>",H().copy("I'm learning about [concept]. Don't give me the definition. Ask me questions, one at a time, to help me work it out.")],
+          ["<strong>Analogy Generator</strong>",H().copy("Give me three analogies for [complex topic]: one from sports, one from cooking, one from music.")],
+          ["<strong>Devil's Advocate</strong>",H().copy("Here's my [thesis, plan or decision]. Act as a skeptical critic and name three weaknesses or counter-arguments.")],
+          ["<strong>Study Guide Architect</strong>",H().copy("From these notes, pick the 10 most important terms and write fill-in-the-blank practice. Don't show the answers until I ask.")]])}
+        ${H().forYou({
+          student:"Try the Socratic Tutor on a concept from another course, or the Devil's Advocate on a paper's thesis.",
+          faculty:"Try the Devil's Advocate on an assignment you teach: \"Where could students use AI to skip the learning?\"",
+          k12:"Try the Socratic Tutor on a new standard or curriculum topic. Use no student data.",
+          workforce:"Try the Devil's Advocate on a recommendation before you present it. Use made-up figures.",
+          technical:"Try the Devil's Advocate on a design: \"What breaks at scale?\" Leave out real code and keys."},"Suggested for your group")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"Pick your topic now. What do you already know or think about it?"})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Run the role in BoodleBox">
+        <p class="activity-kicker">Step 2 · Try the role & reflect</p>
+        <ol>
+          <li>${H().boodle()} and start a new chat.</li>
+          <li>Paste one prompt and fill in a real topic. Use made-up details only.</li>
+          <li>Work through at least four turns. Answer the AI's questions yourself before asking for help.</li>
+        </ol>
+        ${H().radio("promptUsed","Which prompt did you use?",["Socratic Tutor","Analogy Generator","Devil's Advocate","Study Guide Architect"],true)}
+        ${H().ta("learned","In one sentence, what do you understand now that you didn't before?","",true)}
+        ${H().ta("aiWrong","In one sentence, what did the AI get wrong, oversimplify or leave out?","If it got nothing wrong, say what you checked to be sure.",true)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    <p>A reasoning record shows what you did and what the AI did. It's what you'd show an instructor, manager or reviewer who asks how the work was made.</p>
-    ${H().recall("You learned","learned")}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What did you check, and how?","",true)}
-    ${H().ta("changeMind","Did anything change your mind? What?","",false)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own.\" Your college or employer may have its own template; use it if so.",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="About your record">
+        <p>A reasoning record shows what you did and what the AI did. It's what you'd show an instructor, manager or reviewer who asks how the work was made.</p>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("You learned","learned")}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What did you check, and how?","",true)}
+        ${H().ta("changeMind","Did anything change your mind? What?","",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox as a Socratic tutor to review [topic]. All answers and conclusions are my own.\" Your college or employer may have its own template; use it if so.",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

@@ -154,45 +154,70 @@ window.MODULE = {
       </section>
     </div>`},
 
-  { navTitle: "Test an answer", title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
-    <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>
-    ${H().forYou({
-      student:H().copy("What percentage of college students change their major?"),
-      faculty:H().copy("Do students learn more in lectures that feel more engaging and clear to them?"),
-      k12:H().copy("Do growth mindset lessons raise students' grades?"),
-      workforce:H().copy("Is it true that most people quit their jobs because of a bad manager?"),
-      technical:H().copy("Does code written with an AI assistant have more security vulnerabilities?")},"Your question")}
-    ${H().startLines({prior:"Where have you come across this question before (a class, work, the news, a friend), and what did you take from it?", stakes:true})}
-    <ol>
-      <li>${H().boodle()} and start a new chat. Before you ask, write down what you think the answer is. Then ask the question.</li>
-      <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
-      <li>Flip the perspective:${H().copy("Now answer the same question from the perspective of [another group]. What changes?")}</li>
-      <li>Audit what's missing:${H().copy("What perspectives, people or risks did your first answer leave out?")}</li>
-      <li>Use SIFT on your three claims: find better coverage in two independent sources, and trace at least one claim to the original study or data. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
-    </ol>
-    ${H().tx("topic","What did you expect the answer to be before you asked?","",true)}
-    ${H().ta("claims","List the three claims you picked.","",true)}
-    ${H().ta("flip","What changed when you flipped the perspective?","",false)}
-    ${H().ta("omitted","What did the first answer leave out?","",false)}
-    ${H().ta("sources","Which sources did you check against?","",true)}
-    ${H().ta("traced","Which claim did you trace to the original, and did the original say what the AI said?","",true)}
-    ${H().ta("sourceIntent","Who made that original source, and why did they make it?","For example: researchers testing a question, a company promoting a product, a survey for a news story.",true)}
-    ${H().ta("verdict","Which claims held up, which didn't, and which couldn't you confirm?","",true)}
-    ${H().radio("diffLocus","Where the AI answer and the original didn't match, where did the difference come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They matched"],true)}
-    <p><strong>Flip one thing.</strong> Your verdict rests on details you may not have noticed: who was studied, when, where, how it was measured. Pick one and imagine it were different.</p>
-    ${H().tx("flipAssume","Which detail did you pick, and what if it were different?","For example: \"If the study had looked at part-time students instead of full-time ones…\"",true)}
-    ${H().radio("flipResult","Would your verdict still hold?",["Yes","Only partly","No","I'm not sure"],true)}
-    ${H().ta("flipWhy","Why?","",false)}
-    ${H().radio("verdictConf","How confident are you in your verdict on the claim you traced?",["Very","Somewhat","Not sure","Not very"],true)}
-    ${H().ta("verdictConfWhy","What makes you that confident, or not?","Confidence should match the evidence you found, not how sure the AI sounded.",false)}`},
+  { navTitle: "Test an answer", title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", layout: "editorial", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your question">
+        <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>
+        ${H().forYou({
+          student:H().copy("What percentage of college students change their major?"),
+          faculty:H().copy("Do students learn more in lectures that feel more engaging and clear to them?"),
+          k12:H().copy("Do growth mindset lessons raise students' grades?"),
+          workforce:H().copy("Is it true that most people quit their jobs because of a bad manager?"),
+          technical:H().copy("Does code written with an AI assistant have more security vulnerabilities?")},"Your question")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"Where have you come across this question before (a class, work, the news, a friend), and what did you take from it?", stakes:true})}
+        ${H().tx("topic","What did you expect the answer to be before you asked?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Interrogate and verify claims">
+        <p class="activity-kicker">Step 2 · Interrogate & trace claims</p>
+        <ol>
+          <li>${H().boodle()} and start a new chat. Before you ask, write down what you think the answer is. Then ask the question.</li>
+          <li>Pick three specific claims from the answer: a fact, a number, a name or a source.</li>
+          <li>Flip the perspective:${H().copy("Now answer the same question from the perspective of [another group]. What changes?")}</li>
+          <li>Audit what's missing:${H().copy("What perspectives, people or risks did your first answer leave out?")}</li>
+          <li>Use SIFT on your three claims: find better coverage in two independent sources, and trace at least one claim to the original study or data. In BoodleBox you can try <strong>@semanticscholar</strong> for research claims, then open the paper itself.</li>
+        </ol>
+        ${H().ta("claims","List the three claims you picked.","",true)}
+        ${H().ta("flip","What changed when you flipped the perspective?","",false)}
+        ${H().ta("omitted","What did the first answer leave out?","",false)}
+        ${H().ta("sources","Which sources did you check against?","",true)}
+        ${H().ta("traced","Which claim did you trace to the original, and did the original say what the AI said?","",true)}
+        ${H().ta("sourceIntent","Who made that original source, and why did they make it?","For example: researchers testing a question, a company promoting a product, a survey for a news story.",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Verdict and assumption flip">
+        <p class="activity-kicker">Step 3 · Verdict & test your assumption</p>
+        ${H().ta("verdict","Which claims held up, which didn't, and which couldn't you confirm?","",true)}
+        ${H().radio("diffLocus","Where the AI answer and the original didn't match, where did the difference come from?",["Different facts","Different sources","A different reading of the question","Can't tell yet","They matched"],true)}
+        <p><strong>Flip one thing.</strong> Your verdict rests on details you may not have noticed: who was studied, when, where, how it was measured. Pick one and imagine it were different.</p>
+        ${H().tx("flipAssume","Which detail did you pick, and what if it were different?","For example: \"If the study had looked at part-time students instead of full-time ones…\"",true)}
+        ${H().radio("flipResult","Would your verdict still hold?",["Yes","Only partly","No","I'm not sure"],true)}
+        ${H().ta("flipWhy","Why?","",false)}
+        ${H().radio("verdictConf","How confident are you in your verdict on the claim you traced?",["Very","Somewhat","Not sure","Not very"],true)}
+        ${H().ta("verdictConfWhy","What makes you that confident, or not?","Confidence should match the evidence you found, not how sure the AI sounded.",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    ${H().recall("What held up","verdict")}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What did you check, and how? Would you trust this answer for real work now?","",true)}
-    ${H().ta("changeMind","Did anything change your mind? What?","",false)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used ChatGPT in BoodleBox to draft an overview of [topic]. I checked three claims against [sources] and corrected one.\"",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("What held up","verdict")}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What did you check, and how? Would you trust this answer for real work now?","",true)}
+        ${H().ta("changeMind","Did anything change your mind? What?","",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used ChatGPT in BoodleBox to draft an overview of [topic]. I checked three claims against [sources] and corrected one.\"",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

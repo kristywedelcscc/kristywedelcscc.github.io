@@ -145,37 +145,62 @@ window.MODULE = {
       </div>
     </div>`},
 
-  { navTitle: "Trace a prompt", title: "Practice: follow one prompt", label: "Practice in BoodleBox · about 25 min", obj: ["Know where your data goes", "Check AI output against real sources"], body: () => `
-    ${H().forYou({
-      student:"Look at a free chatbot you or your classmates use (for example ChatGPT, Gemini or Meta AI).",
-      faculty:"Look at a tool you might use for course work: Copilot, the AI in your learning system, or a free chatbot.",
-      k12:"Look at a free AI tool students might use at home.",
-      workforce:"Look at a free AI tool coworkers might use without approval.",
-      technical:"Look at an AI coding assistant, or the API behind a chatbot you use."},"Your tool")}
-    ${H().startLines({prior:"What do you already believe happens to what you type into this tool? Where did that belief come from?"})}
-    ${H().ta("sketch","1. Without AI: sketch in words where your prompt goes after you press Enter, and where it could be kept.","For example: my phone → the app → the company's servers → …",true)}
-    <ol start="2">
-      <li>${H().boodle()}, start a new chat and ask (fill in your tool):${H().copy("Explain, step by step, what happens to a prompt I type into [tool] after I press Enter: where it goes, where it's stored, who could see it, and whether it's used for training.")}</li>
-      <li>Then ask:${H().copy("What in your explanation might not be true for this specific tool or my account type?")}</li>
-    </ol>
-    ${H().ta("aiPath","How did BoodleBox describe the path? What did it add to your sketch?","",true)}
-    ${H().ta("mightBeWrong","What did it say might not be true for your tool?","",false)}
-    <ol start="4">
-      <li>Find the tool's privacy policy (search "[tool] privacy policy"). Check one claim: where data is stored, how long it's kept, or whether it's used for training.</li>
-      <li>If you use the tool, find the setting that turns off training on your chats.</li>
-    </ol>
-    ${H().ta("policy","Which claim did you check, and what does the policy actually say?","Paste the link and quote one sentence.",true)}
-    ${H().radio("optOut","Training on your chats:",["I turned it off","It was already off","I couldn't find the setting","I don't use this tool"],true)}
-    ${H().radio("decideDoc","Would you put a class or work document into this tool?",["Yes","Only with changes","No"],true)}
-    ${H().ta("decideWhy","Why, and what changes would you make first?","",true)}`},
+  { navTitle: "Trace a prompt", title: "Practice: follow one prompt", label: "Practice in BoodleBox · about 25 min", layout: "editorial", obj: ["Know where your data goes", "Check AI output against real sources"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your tool">
+        ${H().forYou({
+          student:"Look at a free chatbot you or your classmates use (for example ChatGPT, Gemini or Meta AI).",
+          faculty:"Look at a tool you might use for course work: Copilot, the AI in your learning system, or a free chatbot.",
+          k12:"Look at a free AI tool students might use at home.",
+          workforce:"Look at a free AI tool coworkers might use without approval.",
+          technical:"Look at an AI coding assistant, or the API behind a chatbot you use."},"Your tool")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"What do you already believe happens to what you type into this tool? Where did that belief come from?"})}
+        ${H().ta("sketch","1. Without AI: sketch in words where your prompt goes after you press Enter, and where it could be kept.","For example: my phone → the app → the company's servers → …",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Ask BoodleBox">
+        <p class="activity-kicker">Step 2 · Ask BoodleBox</p>
+        <ol start="2">
+          <li>${H().boodle()}, start a new chat and ask (fill in your tool):${H().copy("Explain, step by step, what happens to a prompt I type into [tool] after I press Enter: where it goes, where it's stored, who could see it, and whether it's used for training.")}</li>
+          <li>Then ask:${H().copy("What in your explanation might not be true for this specific tool or my account type?")}</li>
+        </ol>
+        ${H().ta("aiPath","How did BoodleBox describe the path? What did it add to your sketch?","",true)}
+        ${H().ta("mightBeWrong","What did it say might not be true for your tool?","",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Check the policy and decide">
+        <p class="activity-kicker">Step 3 · Check the policy & decide</p>
+        <ol start="4">
+          <li>Find the tool's privacy policy (search "[tool] privacy policy"). Check one claim: where data is stored, how long it's kept, or whether it's used for training.</li>
+          <li>If you use the tool, find the setting that turns off training on your chats.</li>
+        </ol>
+        ${H().ta("policy","Which claim did you check, and what does the policy actually say?","Paste the link and quote one sentence.",true)}
+        ${H().radio("optOut","Training on your chats:",["I turned it off","It was already off","I couldn't find the setting","I don't use this tool"],true)}
+        ${H().radio("decideDoc","Would you put a class or work document into this tool?",["Yes","Only with changes","No"],true)}
+        ${H().ta("decideWhy","Why, and what changes would you make first?","",true)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    ${H().recall("Your sketch before AI","sketch")}
-    ${H().ta("keepOut","What will you keep out of AI tools from now on, and why?","",true)}
-    ${H().ta("aiAdded","What did AI add to your understanding?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What did you check against the source, and did the AI get it right?","",true)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to explain how my prompt is handled and checked one claim in the privacy policy myself.\"",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("Your sketch before AI","sketch")}
+        ${H().ta("keepOut","What will you keep out of AI tools from now on, and why?","",true)}
+        ${H().ta("aiAdded","What did AI add to your understanding?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What did you check against the source, and did the AI get it right?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to explain how my prompt is handled and checked one claim in the privacy policy myself.\"",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

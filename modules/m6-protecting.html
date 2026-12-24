@@ -151,31 +151,53 @@ window.MODULE = {
         <details><summary>Compare your sort (open after you've chosen)</summary><div class="reveal"><p><strong>1.</strong> Use as is: it's already public. <strong>2.</strong> Remove details first, or use an approved tool: names and ID numbers identify a person. <strong>3.</strong> Don't enter: health details about someone else aren't yours to share, and removing the name may not be enough. <strong>4.</strong> Use as is: this is the safest way to get help. <strong>5.</strong> Don't enter, ever.</p><p class="hint">If your setting has an approved tool with a data contract, item 2 may be allowed there. Check your rules.</p></div></details>
       </section>
     </div>`},
-  { navTitle: "Check a message", title: "Practice: red-flag a suspicious message", label: "Practice in BoodleBox · about 20 min", obj: ["Protect yourself from AI-powered scams", "Check AI output"], body: () => `
-    <p>You'll use AI as a sparring partner to practice spotting scams. Use made-up names and details only, and never paste a real suspicious message that contains someone's personal information.</p>
-    ${H().forYou({
-      student:"Scenario: an email that claims your financial aid is on hold until you confirm your login.",
-      faculty:"Scenario: an urgent message that seems to come from your dean asking you to share a gradebook file.",
-      k12:"Scenario: a message that seems to come from a parent asking for another student's contact details.",
-      workforce:"Scenario: a voicemail transcript from a \"CFO\" asking for an urgent wire transfer before end of day.",
-      technical:"Scenario: an email from a \"package maintainer\" asking you to rotate an API key through their link."},"Scenario for your group")}
-    ${H().startLines({prior:"Have you, or someone you know, received a message like this? What gave it away, or didn't?", stakes:true})}
-    <ol>
-      <li>Before you use AI, write down the red flags you see on your own (below).</li>
-      <li>${H().boodle()}, start a new chat, and ask:${H().copy("Write a realistic but fictional scam message for this scenario: [your scenario]. Use made-up names. Then, separately, list every red flag in it using the four Ps: Pretend, Problem or prize, Pressure, Pay.")}</li>
-      <li>Compare its red flags with yours. Then ask:${H().copy("What would a more convincing version of this scam do differently, and what single verification step would still catch it?")}</li>
-    </ol>
-    ${H().tx("scenario","Which scenario did you use?","",true)}
-    ${H().ta("redFlags","Red flags you spotted before using AI","",true)}
-    ${H().ta("aiMissed","What did the AI catch that you missed, and what did it miss or get wrong?","",true)}`},
+  { navTitle: "Check a message", title: "Practice: red-flag a suspicious message", label: "Practice in BoodleBox · about 20 min", layout: "editorial", obj: ["Protect yourself from AI-powered scams", "Check AI output"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your scenario">
+        <p>You'll use AI as a sparring partner to practice spotting scams. Use made-up names and details only, and never paste a real suspicious message that contains someone's personal information.</p>
+        ${H().forYou({
+          student:"Scenario: an email that claims your financial aid is on hold until you confirm your login.",
+          faculty:"Scenario: an urgent message that seems to come from your dean asking you to share a gradebook file.",
+          k12:"Scenario: a message that seems to come from a parent asking for another student's contact details.",
+          workforce:"Scenario: a voicemail transcript from a \"CFO\" asking for an urgent wire transfer before end of day.",
+          technical:"Scenario: an email from a \"package maintainer\" asking you to rotate an API key through their link."},"Scenario for your group")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"Have you, or someone you know, received a message like this? What gave it away, or didn't?", stakes:true})}
+        ${H().tx("scenario","Which scenario did you use?","",true)}
+        ${H().ta("redFlags","Red flags you spotted before using AI","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Test in BoodleBox">
+        <p class="activity-kicker">Step 2 · Test with AI</p>
+        <ol>
+          <li>Before you use AI, write down the red flags you see on your own (above).</li>
+          <li>${H().boodle()}, start a new chat, and ask:${H().copy("Write a realistic but fictional scam message for this scenario: [your scenario]. Use made-up names. Then, separately, list every red flag in it using the four Ps: Pretend, Problem or prize, Pressure, Pay.")}</li>
+          <li>Compare its red flags with yours. Then ask:${H().copy("What would a more convincing version of this scam do differently, and what single verification step would still catch it?")}</li>
+        </ol>
+        ${H().ta("aiMissed","What did the AI catch that you missed, and what did it miss or get wrong?","",true)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    ${H().recall("Your verification rule","verifyStep")}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What did you check, and how?","",true)}
-    ${H().ta("changeMind","Did anything change your mind? Would you change your verification rule now?","",false)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox to generate a fictional scam message for practice. The red flags and verification rule are my own.\"",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("Your verification rule","verifyStep")}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What did you check, and how?","",true)}
+        ${H().ta("changeMind","Did anything change your mind? Would you change your verification rule now?","",false)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment for this work.","Example: \"I used Claude in BoodleBox to generate a fictional scam message for practice. The red flags and verification rule are my own.\"",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

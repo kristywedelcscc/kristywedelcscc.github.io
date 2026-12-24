@@ -126,36 +126,58 @@ window.MODULE = {
       </div>
     </div>`},
 
-  { navTitle: "Compare prompts", title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
-    <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>
-    ${H().startLines({prior:"What do you already know about this kind of task, and how would you usually go about it?", noAssume:true})}
-    <ol>
-      <li>${H().boodle()} and start a new chat. First, ask the way you'd type into a search bar:${H().copy(t().search)}</li>
-    </ol>
-    ${H().ta("searchResult","In a sentence or two, what did you get?","",true)}
-    <p><strong>2. Now write your three goal lines</strong> for this task. Make up any details you need.</p>
-    ${H().ta("goal","My goal","",true)}
-    ${H().ta("good","What a good answer looks like","",true)}
-    ${H().ta("assume","What I'm assuming","",true)}
-    <ol start="3">
-      <li>Start a new chat. Paste your three goal lines and ask again.</li>
-      <li>Then ask:${H().copy("Is this the right question? What might I really be trying to solve?")}</li>
-    </ol>
-    ${H().ta("compare","Put the two answers side by side. What changed, and why?","",true)}
-    ${H().ta("rightQ","Did the AI suggest a different problem? Do you agree?","",true)}
-    <ol start="5">
-      <li>Rewrite your prompt using RTF or CO-STAR and run it once more.</li>
-    </ol>
-    ${H().ta("finalPrompt","Your revised prompt","",true)}`},
+  { navTitle: "Compare prompts", title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", layout: "editorial", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your task">
+        <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Baseline prompt and goal lines">
+        <p class="activity-kicker">Step 1 · Baseline & goal lines</p>
+        ${H().startLines({prior:"What do you already know about this kind of task, and how would you usually go about it?", noAssume:true})}
+        <ol>
+          <li>${H().boodle()} and start a new chat. First, ask the way you'd type into a search bar:${H().copy(t().search)}</li>
+        </ol>
+        ${H().ta("searchResult","In a sentence or two, what did you get?","",true)}
+        <p><strong>2. Now write your three goal lines</strong> for this task. Make up any details you need.</p>
+        ${H().ta("goal","My goal","",true)}
+        ${H().ta("good","What a good answer looks like","",true)}
+        ${H().ta("assume","What I'm assuming","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Compare and refine">
+        <p class="activity-kicker">Step 2 · Compare & refine</p>
+        <ol start="3">
+          <li>Start a new chat. Paste your three goal lines and ask again.</li>
+          <li>Then ask:${H().copy("Is this the right question? What might I really be trying to solve?")}</li>
+        </ol>
+        ${H().ta("compare","Put the two answers side by side. What changed, and why?","",true)}
+        ${H().ta("rightQ","Did the AI suggest a different problem? Do you agree?","",true)}
+        <ol start="5">
+          <li>Rewrite your prompt using RTF or CO-STAR and run it once more.</li>
+        </ol>
+        ${H().ta("finalPrompt","Your revised prompt","",true)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    <div class="recall"><b>Your first, search-style prompt</b>${H().esc(t().search)}</div>
-    ${H().recall("Your revised prompt","finalPrompt")}
-    ${H().ta("questionChanged","How did your question change from start to finish?","",true)}
-    ${H().ta("nextTime","Which prompt would you use next time, and why?","",true)}
-    ${H().ta("iContributed","What did your own thinking add that the AI couldn't?","",true)}
-    ${H().ta("checked","Before using the final answer, what would you still check, and against what (the assignment, rubric, ticket or request)?","",true)}
-    ${H().debrief()} ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own.\"",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        <div class="recall"><b>Your first, search-style prompt</b>${H().esc(t().search)}</div>
+        ${H().recall("Your revised prompt","finalPrompt")}
+        ${H().ta("questionChanged","How did your question change from start to finish?","",true)}
+        ${H().ta("nextTime","Which prompt would you use next time, and why?","",true)}
+        ${H().ta("iContributed","What did your own thinking add that the AI couldn't?","",true)}
+        ${H().ta("checked","Before using the final answer, what would you still check, and against what (the assignment, rubric, ticket or request)?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write a one or two sentence AI acknowledgment.","Example: \"I used BoodleBox to test two versions of my prompt. The goal lines and final prompt are my own.\"",true)}
+      </section>
+    </div>`}
   ]
 };
 })();

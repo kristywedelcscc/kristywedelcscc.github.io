@@ -56,18 +56,28 @@ window.MODULE = {
   },
   score: (row,a) => { row.round = round; },
   steps: [
-  { title: "One fresh question", label: "Practice in BoodleBox · about 15 min", obj: ["Think first, then compare models", "Check AI output against real sources"], body: () => `
-    <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
-    ${H().startLines({prior:"What have you heard or read about this before, and where?", stakes:true})}
-    ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","",true)}
-    ${H().radio("conf1","How confident are you in your answer?",H().CONF,true)}
-    <ol start="2">
-      <li>${H().boodle()}, start a new chat and ask the question:${H().copy(q())}</li>
-      <li>Pick the one claim in the answer that matters most, and check it against a real source.</li>
-    </ol>
-    ${H().ta("claimChecked","Which claim did you check, where, and what did you find?","",true)}
-    ${H().ta("decision","What's your answer now, and why?","",true)}
-    ${H().radio("conf2","How confident are you now?",H().CONF,true)}`},
+  { title: "One fresh question", label: "Practice in BoodleBox · about 15 min", layout: "editorial", obj: ["Think first, then compare models", "Check AI output against real sources"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your question">
+        <div class="cohort"><b>Your question</b>${H().esc(q())}</div>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Before AI</p>
+        ${H().startLines({prior:"What have you heard or read about this before, and where?", stakes:true})}
+        ${H().ta("myAnswer","1. Before you open AI: write your own answer in two or three sentences.","",true)}
+        ${H().radio("conf1","How confident are you in your answer?",H().CONF,true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Check and decide">
+        <p class="activity-kicker">Step 2 · Ask, check & decide</p>
+        <ol start="2">
+          <li>${H().boodle()}, start a new chat and ask the question:${H().copy(q())}</li>
+          <li>Pick the one claim in the answer that matters most, and check it against a real source.</li>
+        </ol>
+        ${H().ta("claimChecked","Which claim did you check, where, and what did you find?","",true)}
+        ${H().ta("decision","What's your answer now, and why?","",true)}
+        ${H().radio("conf2","How confident are you now?",H().CONF,true)}
+      </section>
+    </div>`},
   { title: "Record your reasoning", label: "Record · about 5 min", obj: ["Record your reasoning"], body: () => `
     ${H().debrief({noPartner:true, noSkill:true})}`},
   { title: "Since you finished", label: "Record · about 3 min", obj: ["Use the habits on your own"], body: () => `

@@ -103,34 +103,57 @@ window.MODULE = {
       </div>
     </div>`},
 
-  { navTitle: "Make your decision", title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
-    <p>A list of reasons isn't a decision. Some reasons matter more than others, and choosing which is your job.</p>
-    ${H().forYou({
-      student:H().copy("What are the main reasons college students leave before finishing a degree?"),
-      faculty:H().copy("What are the main reasons students don't do the assigned reading?"),
-      k12:H().copy("What are the main reasons chronic absenteeism rose in U.S. schools after 2020?"),
-      workforce:H().copy("What are the main reasons new hires leave within their first year?"),
-      technical:H().copy("What are the main reasons software projects miss their deadlines?")},"Your question")}
-    ${H().startLines({prior:"What have you seen or experienced yourself that bears on this question?", stakes:true})}
-    <ol>
-      <li>Before you use AI, list the three to five reasons you think matter most, ranked from most to least important.</li>
-      <li>${H().boodle()}, start a new chat and ask your question.</li>
-      <li>Then ask:${H().copy("Rank these reasons from most to least important, and explain what evidence would support your ranking.")}</li>
-      <li>Where your ranking and the AI's differ, look for evidence on one disputed reason. You can try <strong>@semanticscholar</strong>.</li>
-    </ol>
-    ${H().ta("myRank","Your ranking, before using AI","",true)}
-    ${H().ta("aiRank","The AI's ranking (top three is enough)","",true)}
-    ${H().ta("finalRank","Your final ranking. What did you keep, change or reject, and why?","",true)}`},
+  { navTitle: "Make your decision", title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", layout: "editorial", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Your question">
+        <p>A list of reasons isn't a decision. Some reasons matter more than others, and choosing which is your job.</p>
+        ${H().forYou({
+          student:H().copy("What are the main reasons college students leave before finishing a degree?"),
+          faculty:H().copy("What are the main reasons students don't do the assigned reading?"),
+          k12:H().copy("What are the main reasons chronic absenteeism rose in U.S. schools after 2020?"),
+          workforce:H().copy("What are the main reasons new hires leave within their first year?"),
+          technical:H().copy("What are the main reasons software projects miss their deadlines?")},"Your question")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Before AI">
+        <p class="activity-kicker">Step 1 · Your ranking before AI</p>
+        ${H().startLines({prior:"What have you seen or experienced yourself that bears on this question?", stakes:true})}
+        ${H().ta("myRank","1. Your ranking, before using AI","List the three to five reasons you think matter most, ranked from most to least important.",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Compare and decide">
+        <p class="activity-kicker">Step 2 · Compare with AI & decide</p>
+        <ol start="2">
+          <li>${H().boodle()}, start a new chat and ask your question.</li>
+          <li>Then ask:${H().copy("Rank these reasons from most to least important, and explain what evidence would support your ranking.")}</li>
+          <li>Where your ranking and the AI's differ, look for evidence on one disputed reason. You can try <strong>@semanticscholar</strong>.</li>
+        </ol>
+        ${H().ta("aiRank","The AI's ranking (top three is enough)","",true)}
+        ${H().ta("finalRank","Your final ranking. What did you keep, change or reject, and why?","",true)}
+      </section>
+    </div>`},
 
-  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
-    <p>This is the full reasoning record that every SPARK module ends with. Someone reading it should be able to follow your decision without asking you.</p>
-    ${H().recall("Your final ranking","finalRank")}
-    ${H().ta("aiAdded","What did AI add?","",true)}
-    ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
-    ${H().ta("checked","What did you check, and how?","",true)}
-    ${H().ta("rejected","What did you reject, and why?","",true)}
-    ${H().ta("changeMind","What would make you change your mind?","",true)}
-    ${H().debrief()} ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}`}
+  { navTitle: "Record reasoning", title: "Record your reasoning", label: "Record · about 11 min", layout: "editorial", obj: ["Record your reasoning", "Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="About your record">
+        <p>This is the full reasoning record that every SPARK module ends with. Someone reading it should be able to follow your decision without asking you.</p>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Your decision">
+        <p class="activity-kicker">Part 1 · Your decision</p>
+        ${H().recall("Your final ranking","finalRank")}
+        ${H().ta("aiAdded","What did AI add?","",true)}
+        ${H().ta("iContributed","What did you contribute that the AI couldn't?","",true)}
+        ${H().ta("checked","What did you check, and how?","",true)}
+        ${H().ta("rejected","What did you reject, and why?","",true)}
+        ${H().ta("changeMind","What would make you change your mind?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="What shifted">
+        <p class="activity-kicker">Part 2 · What shifted</p>
+        ${H().debrief()}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Acknowledge AI">
+        <p class="activity-kicker">Part 3 · Acknowledge AI</p>
+        ${H().ta("ack","Write your AI acknowledgment using the five fields.","Tool(s) used | Purpose | Prompts entered | How I verified the output | How I revised it",true)}
+      </section>
+    </div>`}
   ]
 };
 })();
