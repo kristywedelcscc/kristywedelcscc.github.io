@@ -51,27 +51,37 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Know the rules", title: "Know the rules first", label: "Learn · about 5 min", obj: ["Use AI within the rules of your setting"], body: () => `
-    <p>Every setting has rules about AI. The safe default is that you don't use it until you know the rules allow it. Many colleges say you may not use generative AI for coursework unless the instructor explicitly allows it. Columbus State is one example.</p>
-    <p>Many places also use a <strong>traffic-light model</strong>. In Columbus State's version, red means AI is prohibited. Yellow means AI is allowed only for the tasks the assignment names. Green means AI use is encouraged, as long as you document your use and check the output. Employers and school districts are adopting similar tiers.</p>
-    <p><strong>Keep two ideas apart.</strong> The rules tell you what's <em>allowed</em>. Inside what's allowed, you still choose what to hand to AI: <em>offload the toil, not the thinking</em>.</p>
-    ${H().cohortTable(["Where the rule lives","Toil vs. thinking"],{
-      student:["Syllabus and your college's AI policy","Toil: bibliography formatting. Thinking: finding a reading's main themes."],
-      faculty:["You set it in your syllabus, within your college's policy","Toil: reformatting a rubric. Thinking: deciding what counts as evidence of learning."],
-      k12:["Your district's AI policy and the tools it approves","Toil: drafting a parent newsletter. Thinking: judging what a student actually understands."],
-      workforce:["Your employer's acceptable-use policy and approved tools","Toil: summarizing meeting notes. Thinking: the recommendation you put your name on."],
-      technical:["Your team's policy on AI-written code, plus licenses and repo rules","Toil: boilerplate and test scaffolding. Thinking: the design and core logic you must be able to explain."]})}
-    ${H().forYou({
-      student:"Pick one course. Write down the AI level for each assignment. If you can't tell, that's your answer: ask the instructor.",
-      faculty:"Pick one course. Assign a level to each assignment and write one sentence on why.",
-      k12:"Find your district's AI policy. Note what it says about student use and which tools are approved.",
-      workforce:"Find your employer's AI policy and list which tools you may use with company data.",
-      technical:"Check whether your team requires AI-written code to be flagged in reviews."},"Quick check (2 min)")}
-    ${H().ta("myRule","What's the AI rule that applies to you, and where did you find it?","If you couldn't find one, say so. That's useful to know.",true)}
-    ${H().ta("toil","Name one piece of toil you could hand to AI.","",false)}
-    ${H().ta("thinking","Name one piece of thinking you'd keep for yourself.","",false)}`},
+  { navTitle: "Know the rules", title: "Know the rules first", label: "Learn · about 5 min", layout: "editorial", obj: ["Use AI within the rules of your setting"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Know the rules first">
+        <p>Every setting has rules about AI. The safe default is that you don't use it until you know the rules allow it. Many colleges say you may not use generative AI for coursework unless the instructor explicitly allows it. Columbus State is one example.</p>
+        <p>Many places also use a <strong>traffic-light model</strong>. In Columbus State's version, red means AI is prohibited. Yellow means AI is allowed only for the tasks the assignment names. Green means AI use is encouraged, as long as you document your use and check the output. Employers and school districts are adopting similar tiers.</p>
+        <aside class="concept-insight">
+          <h2>Keep two ideas apart.</h2>
+          <p>The rules tell you what's <em>allowed</em>. Inside what's allowed, you still choose what to hand to AI: <em>offload the toil, not the thinking</em>.</p>
+        </aside>
+        ${H().cohortTable(["Where the rule lives","Toil vs. thinking"],{
+          student:["Syllabus and your college's AI policy","Toil: bibliography formatting. Thinking: finding a reading's main themes."],
+          faculty:["You set it in your syllabus, within your college's policy","Toil: reformatting a rubric. Thinking: deciding what counts as evidence of learning."],
+          k12:["Your district's AI policy and the tools it approves","Toil: drafting a parent newsletter. Thinking: judging what a student actually understands."],
+          workforce:["Your employer's acceptable-use policy and approved tools","Toil: summarizing meeting notes. Thinking: the recommendation you put your name on."],
+          technical:["Your team's policy on AI-written code, plus licenses and repo rules","Toil: boilerplate and test scaffolding. Thinking: the design and core logic you must be able to explain."]})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Check your rules">
+        <p class="activity-kicker">Your turn</p>
+        ${H().forYou({
+          student:"Pick one course. Write down the AI level for each assignment. If you can't tell, that's your answer: ask the instructor.",
+          faculty:"Pick one course. Assign a level to each assignment and write one sentence on why.",
+          k12:"Find your district's AI policy. Note what it says about student use and which tools are approved.",
+          workforce:"Find your employer's AI policy and list which tools you may use with company data.",
+          technical:"Check whether your team requires AI-written code to be flagged in reviews."},"Quick check (2 min)")}
+        ${H().ta("myRule","What's the AI rule that applies to you, and where did you find it?","If you couldn't find one, say so. That's useful to know.",true)}
+        ${H().ta("toil","Name one piece of toil you could hand to AI.","",false)}
+        ${H().ta("thinking","Name one piece of thinking you'd keep for yourself.","",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Ethical lenses", title: "Is it fair? The four lenses", label: "Learn · about 8 min", obj: ["Judge the ethics of an AI use"], body: () => {
+  { navTitle: "Ethical lenses", title: "Is it fair? The four lenses", label: "Learn · about 8 min", layout: "editorial", obj: ["Judge the ethics of an AI use"], body: () => {
     const c = H().cohort();
     const cases = {
       student:"Mark, a single father of three, has a psychology paper on attachment due and no time. A friend says ChatGPT wrote their essay. Mark has ChatGPT write his paper, pastes it in and submits it as his own. He gets an A.",
@@ -80,31 +90,45 @@ window.MODULE = {
       workforce:"Before a client meeting, an analyst has AI write a market summary and presents it as their own. The client praises it. One key figure is wrong.",
       technical:"A developer pastes an AI-generated fix into production without reading it. It works, but it adds an unvetted package with a known vulnerability."};
     return `
-    <p>Ethics are the moral standards that help us decide what's right and wrong. They usually ask more of us than the written rules do.</p>
-    <div class="cohort"><b>Your case</b>${cases[c]||cases.student}</div>
-    <p>A choice like this can be unfair to four people or groups. Use these four lenses on any case:</p>
-    ${H().table(["Lens","Ask"],[
-      ["<strong>Yourself</strong>","What do you lose by not doing the thinking?"],
-      ["<strong>Peers</strong>","Who did the work honestly and is judged by the same standard?"],
-      ["<strong>The people you serve</strong>","Who relies on this work, and what happens to them if it's wrong?"],
-      ["<strong>The institution</strong>","Whose reputation or promise rests on this work?"]])}
-    ${H().ta("lensMissed","Fill in the four lenses for your case. Which harm is easiest to overlook?","",true)}
-    ${H().ta("helpInstead","What could this person have used AI for that would have helped under time pressure, without handing over the thinking?","",false)}
-    <h3>The "friend Gail" test</h3>
-    <p>Imagine the AI is a friend named Gail. Would it be okay to ask Gail to do this? The key question is whether AI is helping you learn or doing the learning for you. Your actual rules still come first.</p>
-    ${H().table(["Asking Gail to…","Usually"],[
-      ["Write the work for you, or speak for you","🔴 No"],
-      ["Rewrite your work so it \"sounds better\", where the skill is the point","🔴 No"],
-      ["Brainstorm ideas, by asking <em>you</em> questions","🟡 With care"],
-      ["Find sources","🟡 With care: check every one is real"],
-      ["Point out problems after you've drafted, without rewriting","🟡 or 🟢 if allowed"],
-      ["Give feedback on how to organize your own work","🟢 Yes"],
-      ["Be acknowledged","🟢 Always"]])}
-    ${H().kc("kcGail","Which request keeps you doing the thinking?",[
-      "\"Rewrite my paragraph so it sounds more professional.\"",
-      "\"Don't rewrite anything, but tell me where my argument is hard to follow.\"",
-      "\"Write a discussion post about this week's reading.\""],1,"Asking for problems without a rewrite keeps the fixing, and the learning, with you.")}
-    ${H().note("<strong>Am I making excuses?</strong> If you're working hard to justify a use, that's a red flag that your conscience doesn't agree. When the rules are unclear, ask first.")}`; }},
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="The four ethical lenses">
+        <p>Ethics are the moral standards that help us decide what's right and wrong. They usually ask more of us than the written rules do.</p>
+        <div class="cohort"><b>Your case</b>${cases[c]||cases.student}</div>
+        <p>A choice like this can be unfair to four people or groups. Use these four lenses on any case:</p>
+        ${H().table(["Lens","Ask"],[
+          ["<strong>Yourself</strong>","What do you lose by not doing the thinking?"],
+          ["<strong>Peers</strong>","Who did the work honestly and is judged by the same standard?"],
+          ["<strong>The people you serve</strong>","Who relies on this work, and what happens to them if it's wrong?"],
+          ["<strong>The institution</strong>","Whose reputation or promise rests on this work?"]])}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Apply the four lenses">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("lensMissed","Fill in the four lenses for your case. Which harm is easiest to overlook?","",true)}
+        ${H().ta("helpInstead","What could this person have used AI for that would have helped under time pressure, without handing over the thinking?","",false)}
+      </section>
+      <section class="editorial-reading" aria-label="The friend Gail test">
+        <h3>The "friend Gail" test</h3>
+        <p>Imagine the AI is a friend named Gail. Would it be okay to ask Gail to do this? The key question is whether AI is helping you learn or doing the learning for you. Your actual rules still come first.</p>
+        ${H().table(["Asking Gail to…","Usually"],[
+          ["Write the work for you, or speak for you","🔴 No"],
+          ["Rewrite your work so it \"sounds better\", where the skill is the point","🔴 No"],
+          ["Brainstorm ideas, by asking <em>you</em> questions","🟡 With care"],
+          ["Find sources","🟡 With care: check every one is real"],
+          ["Point out problems after you've drafted, without rewriting","🟡 or 🟢 if allowed"],
+          ["Give feedback on how to organize your own work","🟢 Yes"],
+          ["Be acknowledged","🟢 Always"]])}
+        <aside class="concept-insight">
+          <h2>Am I making excuses?</h2>
+          <p>If you're working hard to justify a use, that's a red flag that your conscience doesn't agree. When the rules are unclear, ask first.</p>
+        </aside>
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcGail","Which request keeps you doing the thinking?",[
+          "\"Rewrite my paragraph so it sounds more professional.\"",
+          "\"Don't rewrite anything, but tell me where my argument is hard to follow.\"",
+          "\"Write a discussion post about this week's reading.\""],1,"Asking for problems without a rewrite keeps the fixing, and the learning, with you.")}
+      </div>
+    </div>`; }},
 
   { navTitle: "Use AI as a tutor", title: "Practice: give AI a learning role", label: "Practice in BoodleBox · about 20 min", obj: ["Use AI as a tutor, critic or organizer", "Notice what AI gets wrong"], body: () => `
     <p>These four prompts put AI in a role that makes <em>you</em> do the thinking. Struggle is part of how skills stick, so pick a prompt that keeps the hard part with you.</p>

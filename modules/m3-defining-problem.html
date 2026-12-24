@@ -61,45 +61,70 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Define the goal", title: "Goal lines come first", label: "Learn · about 10 min", obj: ["Define the problem before you ask", "Catch the wrong question"], body: () => `
-    <p>Most weak AI answers come from weak questions. Before you open AI, write three short lines:</p>
-    <ol>
-      <li><strong>My goal:</strong> what you're actually trying to get done, and why.</li>
-      <li><strong>What a good answer looks like:</strong> how you'll know it's useful: length, level, form, what it must include.</li>
-      <li><strong>What I'm assuming:</strong> what you believe about the problem that might not be true.</li>
-    </ol>
-    <p>The third line matters most. If you assume the problem is "students are lazy" when it's really "the directions are confusing," every answer you get will be about the wrong problem.</p>
-    <p><strong>Know your subject.</strong> AI rewards people who already understand their field: you know which words matter, what to ask next and when an answer is off. Writing skills, such as being clear, organized and reading closely, are prompting skills too.</p>
-    ${H().ta("knowSubject","Name one thing you know about your field or studies that would help you ask a better question than a stranger could.","",false)}
-    ${H().kc("kcPrompts","Which prompt will probably get the more useful answer?",[
-      "\"Give me study tips.\"",
-      "\"I have a biology exam Friday on cell respiration. I keep mixing up the stages. Quiz me one question at a time and tell me what I got wrong.\""],1,"The second says the goal, what a good answer looks like (one question at a time, with feedback) and where the real problem is.")}
-    <h3>The right answer to the wrong question</h3>
-    <p>Half of a team turned in their timesheets late last month. Several people mentioned that the new timesheet system kept logging them out before they could submit. Their manager asks AI:</p>
-    <div class="quote">"Write a firm but friendly email reminding staff that timesheets are due every Friday by 5 p.m."</div>
-    <p>The AI writes a clear, polite, well-organized reminder with the deadline in bold.</p>
-    ${H().kc("kcWrongQ","What's the biggest problem with this answer?",[
-      "The tone is too firm for a team email.",
-      "It's a good answer to the wrong question. The likely problem is the system, not the reminder.",
-      "It should have used a framework like RTF."],1,"The email is accurate and well written, and it still won't fix late timesheets if people are being logged out. Your goal line and your assumption line are where you catch this.")}
-    ${H().ta("wrongQ","What question should the manager have asked first?","",false)}`},
+  { navTitle: "Define the goal", title: "Goal lines come first", label: "Learn · about 10 min", layout: "editorial", obj: ["Define the problem before you ask", "Catch the wrong question"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Goal lines come first">
+        <p>Most weak AI answers come from weak questions. Before you open AI, write three short lines:</p>
+        <ol>
+          <li><strong>My goal:</strong> what you're actually trying to get done, and why.</li>
+          <li><strong>What a good answer looks like:</strong> how you'll know it's useful: length, level, form, what it must include.</li>
+          <li><strong>What I'm assuming:</strong> what you believe about the problem that might not be true.</li>
+        </ol>
+        <p>The third line matters most. If you assume the problem is "students are lazy" when it's really "the directions are confusing," every answer you get will be about the wrong problem.</p>
+        <p><strong>Know your subject.</strong> AI rewards people who already understand their field: you know which words matter, what to ask next and when an answer is off. Writing skills, such as being clear, organized and reading closely, are prompting skills too.</p>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("knowSubject","Name one thing you know about your field or studies that would help you ask a better question than a stranger could.","",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcPrompts","Which prompt will probably get the more useful answer?",[
+          "\"Give me study tips.\"",
+          "\"I have a biology exam Friday on cell respiration. I keep mixing up the stages. Quiz me one question at a time and tell me what I got wrong.\""],1,"The second says the goal, what a good answer looks like (one question at a time, with feedback) and where the real problem is.")}
+      </div>
+      <section class="editorial-reading" aria-label="The right answer to the wrong question">
+        <h3>The right answer to the wrong question</h3>
+        <p>Half of a team turned in their timesheets late last month. Several people mentioned that the new timesheet system kept logging them out before they could submit. Their manager asks AI:</p>
+        <div class="quote">"Write a firm but friendly email reminding staff that timesheets are due every Friday by 5 p.m."</div>
+        <p>The AI writes a clear, polite, well-organized reminder with the deadline in bold.</p>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Check the question">
+        ${H().kc("kcWrongQ","What's the biggest problem with this answer?",[
+          "The tone is too firm for a team email.",
+          "It's a good answer to the wrong question. The likely problem is the system, not the reminder.",
+          "It should have used a framework like RTF."],1,"The email is accurate and well written, and it still won't fix late timesheets if people are being logged out. Your goal line and your assumption line are where you catch this.")}
+        ${H().ta("wrongQ","What question should the manager have asked first?","",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Structure the prompt", title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", obj: ["Write a structured prompt"], body: () => `
-    <p>Once you know your goal, a framework helps you say it clearly.</p>
-    <p><strong>RTF: Role, Task, Format.</strong> Tell the AI who to act as, what to do, and how to give you the answer.</p>
-    ${H().cohortTable(["Role","Task","Format"],{
-      student:["\"Act as a tutor in intro biology.\"","\"Quiz me on cell respiration without giving answers first.\"","\"One question at a time, then feedback.\""],
-      faculty:["\"Act as a skeptical student in my course.\"","\"Find what's unclear in these assignment directions.\"","\"A list of questions a student would ask.\""],
-      k12:["\"Act as a 5th-grade reading specialist.\"","\"Check this passage's reading level and vocabulary.\"","\"A table of hard words with simpler options.\""],
-      workforce:["\"Act as a skeptical finance manager.\"","\"Challenge the assumptions in this budget memo.\"","\"The three weakest assumptions, with why.\""],
-      technical:["\"Act as a senior engineer focused on security.\"","\"Review this Python script for vulnerabilities.\"","\"A table with the bug, the risk level and the fix.\""]})}
-    <p><strong>CO-STAR</strong> is longer, for bigger jobs: <strong>C</strong>ontext (the background), <strong>O</strong>bjective (the task), <strong>S</strong>tyle (for example, like a news article), <strong>T</strong>one (friendly, formal), <strong>A</strong>udience (who will read it) and <strong>R</strong>esponse format (list, table, paragraph).</p>
-    ${H().note("Your goal lines fill the gaps a framework leaves: <em>why</em> you're asking, and what would make the answer good enough. A perfect RTF prompt for the wrong goal is still the wrong prompt.")}
-    ${H().ta("rtf","Write an RTF prompt for something you'll actually do this week.","Role: … Task: … Format: …",false)}
-    ${H().kc("kcFrame","What does a framework like RTF NOT do for you?",[
-      "Tell the AI what role to take",
-      "Decide whether you're asking the right question",
-      "Say what form you want the answer in"],1,"Only you can decide what problem you're solving. That's what the goal lines are for.")}`},
+  { navTitle: "Structure the prompt", title: "Shape the prompt: RTF and CO-STAR", label: "Learn · about 7 min", layout: "editorial", obj: ["Write a structured prompt"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Shape the prompt">
+        <p>Once you know your goal, a framework helps you say it clearly.</p>
+        <p><strong>RTF: Role, Task, Format.</strong> Tell the AI who to act as, what to do, and how to give you the answer.</p>
+        ${H().cohortTable(["Role","Task","Format"],{
+          student:["\"Act as a tutor in intro biology.\"","\"Quiz me on cell respiration without giving answers first.\"","\"One question at a time, then feedback.\""],
+          faculty:["\"Act as a skeptical student in my course.\"","\"Find what's unclear in these assignment directions.\"","\"A list of questions a student would ask.\""],
+          k12:["\"Act as a 5th-grade reading specialist.\"","\"Check this passage's reading level and vocabulary.\"","\"A table of hard words with simpler options.\""],
+          workforce:["\"Act as a skeptical finance manager.\"","\"Challenge the assumptions in this budget memo.\"","\"The three weakest assumptions, with why.\""],
+          technical:["\"Act as a senior engineer focused on security.\"","\"Review this Python script for vulnerabilities.\"","\"A table with the bug, the risk level and the fix.\""]})}
+        <p><strong>CO-STAR</strong> is longer, for bigger jobs: <strong>C</strong>ontext (the background), <strong>O</strong>bjective (the task), <strong>S</strong>tyle (for example, like a news article), <strong>T</strong>one (friendly, formal), <strong>A</strong>udience (who will read it) and <strong>R</strong>esponse format (list, table, paragraph).</p>
+        <aside class="concept-insight">
+          <h2>Goal lines fill the gaps.</h2>
+          <p>Your goal lines fill the gaps a framework leaves: <em>why</em> you're asking, and what would make the answer good enough. A perfect RTF prompt for the wrong goal is still the wrong prompt.</p>
+        </aside>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Practice RTF">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("rtf","Write an RTF prompt for something you'll actually do this week.","Role: … Task: … Format: …",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcFrame","What does a framework like RTF NOT do for you?",[
+          "Tell the AI what role to take",
+          "Decide whether you're asking the right question",
+          "Say what form you want the answer in"],1,"Only you can decide what problem you're solving. That's what the goal lines are for.")}
+      </div>
+    </div>`},
 
   { navTitle: "Compare prompts", title: "Practice: same task, two prompts", label: "Practice in BoodleBox · about 25 min", obj: ["Define the problem before you ask", "Write a structured prompt"], body: () => `
     <div class="cohort"><b>Your task</b>${H().esc(t().task)}</div>

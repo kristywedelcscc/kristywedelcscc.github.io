@@ -49,43 +49,59 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Take responsibility", title: "The Signed My Name rule", label: "Learn · about 7 min", obj: ["Take responsibility for AI-assisted work"], body: () => `
-    <p>When you hand in, send or ship work, you are saying it meets the standard. If AI gave you broken code, a made-up citation, plagiarized wording, biased content or an image with no alt text, <strong>you own the mistake, not the AI</strong>. Think of AI as a fast but sometimes reckless intern: if the intern's error goes into your report, you answer for it.</p>
-    <p><strong>You're more capable than the machine.</strong> Many AI shortcuts come from worry about not being good enough. Your instructor, manager or team wants <em>your</em> thinking, and mistakes are how skills grow. AI predicts the likely next word; you bring intent, creativity and lived experience.</p>
-    <h3>Three habits</h3>
-    <ol>
-      <li><strong>Human in the loop.</strong> Be the editor-in-chief. Everything passes through your own judgment before it goes out.</li>
-      <li><strong>Be transparent.</strong> Say how AI helped, for example: "AI was used to help structure the initial outline; all drafting and analysis are my own."</li>
-      <li><strong>Agree on team AI rules.</strong> In group work, agree early on how tools will be used, and make sure a person checks every piece. One member's careless AI use puts everyone's work at risk.</li>
-    </ol>
-    ${H().cohortTable(["\"Signing my name\" means","Team AI rules look like"],{
-      student:["Submitting an assignment","A group-project agreement on which tools, for what, and who checks each section"],
-      faculty:["Publishing course materials or grading","Shared rules for co-taught courses or common department materials"],
-      k12:["Sending materials to students or families","Grade-level team agreements on AI in shared lessons and family messages"],
-      workforce:["Sending a report or recommendation","Team norms on AI in client work, plus who signs off"],
-      technical:["Merging and shipping code","Flag AI-written code in pull requests, and require human review before merge"]})}
-    ${H().ta("ownIt","Where do you \"sign your name\" in your own work or studies?","",true)}
-    ${H().ta("teamRule","Write one AI rule you'd want your group or team to agree on.","",false)}`},
+  { navTitle: "Take responsibility", title: "The Signed My Name rule", label: "Learn · about 7 min", layout: "editorial", obj: ["Take responsibility for AI-assisted work"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="The Signed My Name rule">
+        <p>When you hand in, send or ship work, you are saying it meets the standard. If AI gave you broken code, a made-up citation, plagiarized wording, biased content or an image with no alt text, <strong>you own the mistake, not the AI</strong>. Think of AI as a fast but sometimes reckless intern: if the intern's error goes into your report, you answer for it.</p>
+        <aside class="concept-insight">
+          <h2>You're more capable than the machine.</h2>
+          <p>Many AI shortcuts come from worry about not being good enough. Your instructor, manager or team wants <em>your</em> thinking, and mistakes are how skills grow. AI predicts the likely next word; you bring intent, creativity and lived experience.</p>
+        </aside>
+        <h3>Three habits</h3>
+        <ol>
+          <li><strong>Human in the loop.</strong> Be the editor-in-chief. Everything passes through your own judgment before it goes out.</li>
+          <li><strong>Be transparent.</strong> Say how AI helped, for example: "AI was used to help structure the initial outline; all drafting and analysis are my own."</li>
+          <li><strong>Agree on team AI rules.</strong> In group work, agree early on how tools will be used, and make sure a person checks every piece. One member's careless AI use puts everyone's work at risk.</li>
+        </ol>
+        ${H().cohortTable(["\"Signing my name\" means","Team AI rules look like"],{
+          student:["Submitting an assignment","A group-project agreement on which tools, for what, and who checks each section"],
+          faculty:["Publishing course materials or grading","Shared rules for co-taught courses or common department materials"],
+          k12:["Sending materials to students or families","Grade-level team agreements on AI in shared lessons and family messages"],
+          workforce:["Sending a report or recommendation","Team norms on AI in client work, plus who signs off"],
+          technical:["Merging and shipping code","Flag AI-written code in pull requests, and require human review before merge"]})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("ownIt","Where do you \"sign your name\" in your own work or studies?","",true)}
+        ${H().ta("teamRule","Write one AI rule you'd want your group or team to agree on.","",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Acknowledge AI", title: "Acknowledge and cite AI", label: "Learn · about 6 min", obj: ["Acknowledge AI use"], body: () => `
-    <p>Your reasoning record shows you stayed in charge. End it with an acknowledgment line. Many colleges and employers are adopting templates like this one; Columbus State's AI Acknowledgment Statement is one example. If your organization has its own template, use it.</p>
-    <div class="quote"><strong>AI acknowledgment:</strong> Tool(s) used: ___ | Purpose: ___ | Prompts entered: ___ | How I verified the output: ___ | How I revised it: ___</div>
-    <p><strong>Citing AI.</strong> Use the style your instructor or field requires. The two most common:</p>
-    <ul>
-      <li><strong>APA</strong> (a shared chat): Company. (Year, Month Day). <em>Title of chat</em> [Generative AI chat]. Tool. URL. <a href="https://apastyle.apa.org/style-grammar-guidelines/references/examples/ai-references" target="_blank" rel="noopener">APA examples</a></li>
-      <li><strong>MLA</strong>: "Prompt text" prompt. <em>Tool</em>, model, Company, Day Month Year, URL.</li>
-    </ul>
-    ${H().forYou({
-      student:"Put the acknowledgment at the end of the assignment, in the style your instructor requires.",
-      faculty:"Add a note to materials made with AI, and model it in your syllabus statement for students.",
-      k12:"Follow your district's disclosure practice, if it has one, for materials sent to students or families.",
-      workforce:"Follow your company's disclosure rule, or add a line in the document's notes.",
-      technical:"Put it in the commit message or pull request description."},"Where it goes for you")}
-    ${H().kc("kcGroup","You used AI to outline a group project, and your group doesn't know. What's the most responsible thing to do?",[
-      "Say nothing, since it was only the outline.",
-      "Tell your group, but leave it out of what you submit.",
-      "Add an AI acknowledgment naming the tool and how it helped, and tell your group.",
-      "Take your name off the outline section."],2,"Transparency covers everyone your work affects: the group that shares the grade and the person who receives the work.")}`},
+  { navTitle: "Acknowledge AI", title: "Acknowledge and cite AI", label: "Learn · about 6 min", layout: "editorial", obj: ["Acknowledge AI use"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Acknowledge and cite AI">
+        <p>Your reasoning record shows you stayed in charge. End it with an acknowledgment line. Many colleges and employers are adopting templates like this one; Columbus State's AI Acknowledgment Statement is one example. If your organization has its own template, use it.</p>
+        <div class="quote"><strong>AI acknowledgment:</strong> Tool(s) used: ___ | Purpose: ___ | Prompts entered: ___ | How I verified the output: ___ | How I revised it: ___</div>
+        <p><strong>Citing AI.</strong> Use the style your instructor or field requires. The two most common:</p>
+        <ul>
+          <li><strong>APA</strong> (a shared chat): Company. (Year, Month Day). <em>Title of chat</em> [Generative AI chat]. Tool. URL. <a href="https://apastyle.apa.org/style-grammar-guidelines/references/examples/ai-references" target="_blank" rel="noopener">APA examples</a></li>
+          <li><strong>MLA</strong>: "Prompt text" prompt. <em>Tool</em>, model, Company, Day Month Year, URL.</li>
+        </ul>
+        ${H().forYou({
+          student:"Put the acknowledgment at the end of the assignment, in the style your instructor requires.",
+          faculty:"Add a note to materials made with AI, and model it in your syllabus statement for students.",
+          k12:"Follow your district's disclosure practice, if it has one, for materials sent to students or families.",
+          workforce:"Follow your company's disclosure rule, or add a line in the document's notes.",
+          technical:"Put it in the commit message or pull request description."},"Where it goes for you")}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcGroup","You used AI to outline a group project, and your group doesn't know. What's the most responsible thing to do?",[
+          "Say nothing, since it was only the outline.",
+          "Tell your group, but leave it out of what you submit.",
+          "Add an AI acknowledgment naming the tool and how it helped, and tell your group.",
+          "Take your name off the outline section."],2,"Transparency covers everyone your work affects: the group that shares the grade and the person who receives the work.")}
+      </div>
+    </div>`},
 
   { navTitle: "Make your decision", title: "Practice: rank, decide and record", label: "Practice in BoodleBox · about 25 min", obj: ["Make the final decision yourself", "Record your reasoning"], body: () => `
     <p>A list of reasons isn't a decision. Some reasons matter more than others, and choosing which is your job.</p>

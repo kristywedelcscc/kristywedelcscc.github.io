@@ -61,74 +61,98 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Hallucinations", title: "Hallucination: what's being done, what's yours", label: "Learn · about 14 min", obj: ["Check AI output against real sources", "Notice what to question"], body: () => `
-    <p>AI tools sometimes state false things with full confidence. This is called <strong>hallucination</strong>. These models predict likely words rather than look facts up, so hallucination can be reduced but not removed. Checking stays your job, however good the tools get.</p>
-    <h3>What is being done</h3>
-    <ul>
-      <li><strong>Better models.</strong> Newer models make fewer factual errors on many tasks, but rates still vary a lot by model and topic.</li>
-      <li><strong>Grounding in sources.</strong> Tools can search the web, a library database or your documents and answer from what they find. In BoodleBox, Semantic Scholar does this for research papers.</li>
-      <li><strong>Tool use.</strong> Models can hand math, data and code to a calculator or code runner instead of guessing.</li>
-      <li><strong>Saying "I'm not sure."</strong> Developers are training models to admit uncertainty. OpenAI's 2025 paper <a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener"><em>Why language models hallucinate</em></a> argues that models guess because training rewards a confident guess over "I don't know."</li>
-    </ul>
-    <h3>What stays yours</h3>
-    <ul>
-      <li>Check the claims that matter against a real source, in proportion to the stakes.</li>
-      <li>Confirm that any cited source exists and says what the AI says it does.</li>
-      <li>Be most careful when an answer sounds sure but gives no source.</li>
-      <li>Own what you hand in or send. If it's wrong, it's your mistake, not the AI's.</li>
-    </ul>
-    <h3>A quick way to check: SIFT</h3>
-    ${H().table(["Step","What you do"],[
-      ["<strong>S</strong>top","Before you trust or share it, pause. Notice if the answer makes you feel strongly or sounds too neat."],
-      ["<strong>I</strong>nvestigate the source","Who or what is behind the claim? If the AI names a source, open it and confirm it exists."],
-      ["<strong>F</strong>ind better coverage","Look for what other trusted sources say about the same claim, rather than digging deeper into one."],
-      ["<strong>T</strong>race to the original","Follow the claim back to the original study, data or quote, and check it says what the AI says it does."]])}
-    <p class="hint">SIFT was created by Mike Caulfield. The Top 10 course teaches it in Lesson 9.</p>
-    ${H().note("Fewer errors makes checking harder, not optional: when mistakes are rare, the one that's there is easier to miss.")}
-    ${H().cohortTable(["The error that would hurt most","What to check"],{
-      student:["An invented citation in a paper","Every source exists and says what's claimed"],
-      faculty:["A wrong fact in course materials, repeated every term","Claims in anything you'll reuse"],
-      k12:["A wrong fact taught to students who trust it","Content and reading level before it reaches students"],
-      workforce:["A wrong number in a briefing a manager acts on","Every figure against its source"],
-      technical:["A package or API that doesn't exist, or a fix that doesn't work","That the package exists and is safe, and that tests pass"]})}
-    ${H().ta("worstError","In your own work, what AI error would do the most harm, and who would it affect?","",true)}
-    <h3>Spot the problems: compare with your starting point</h3>
-    <p>In Module 1 you marked what you'd question in an AI-style answer. Try a new one now, using what you've learned: pull out each claim, ask where it comes from, and decide which ones you'd need to check.</p>
-    ${H().planted({slot:"second", why:"plantedM5", conf:"plantedConfM5"})}
-    ${H().ta("plantedCompare","Compared with the Module 1 case, what did you do differently this time?","For example: did you separate claims, notice a missing source, or question a precise-sounding number?",false)}`},
+  { navTitle: "Hallucinations", title: "Hallucination: what's being done, what's yours", label: "Learn · about 14 min", layout: "editorial", obj: ["Check AI output against real sources", "Notice what to question"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Hallucination and SIFT">
+        <p>AI tools sometimes state false things with full confidence. This is called <strong>hallucination</strong>. These models predict likely words rather than look facts up, so hallucination can be reduced but not removed. Checking stays your job, however good the tools get.</p>
+        <h3>What is being done</h3>
+        <ul>
+          <li><strong>Better models.</strong> Newer models make fewer factual errors on many tasks, but rates still vary a lot by model and topic.</li>
+          <li><strong>Grounding in sources.</strong> Tools can search the web, a library database or your documents and answer from what they find. In BoodleBox, Semantic Scholar does this for research papers.</li>
+          <li><strong>Tool use.</strong> Models can hand math, data and code to a calculator or code runner instead of guessing.</li>
+          <li><strong>Saying "I'm not sure."</strong> Developers are training models to admit uncertainty. OpenAI's 2025 paper <a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener"><em>Why language models hallucinate</em></a> argues that models guess because training rewards a confident guess over "I don't know."</li>
+        </ul>
+        <h3>What stays yours</h3>
+        <ul>
+          <li>Check the claims that matter against a real source, in proportion to the stakes.</li>
+          <li>Confirm that any cited source exists and says what the AI says it does.</li>
+          <li>Be most careful when an answer sounds sure but gives no source.</li>
+          <li>Own what you hand in or send. If it's wrong, it's your mistake, not the AI's.</li>
+        </ul>
+        <h3>A quick way to check: SIFT</h3>
+        ${H().table(["Step","What you do"],[
+          ["<strong>S</strong>top","Before you trust or share it, pause. Notice if the answer makes you feel strongly or sounds too neat."],
+          ["<strong>I</strong>nvestigate the source","Who or what is behind the claim? If the AI names a source, open it and confirm it exists."],
+          ["<strong>F</strong>ind better coverage","Look for what other trusted sources say about the same claim, rather than digging deeper into one."],
+          ["<strong>T</strong>race to the original","Follow the claim back to the original study, data or quote, and check it says what the AI says it does."]])}
+        <p class="hint">SIFT was created by Mike Caulfield. The Top 10 course teaches it in Lesson 9.</p>
+        <aside class="concept-insight">
+          <h2>Fewer errors makes checking harder, not optional.</h2>
+          <p>When mistakes are rare, the one that's there is easier to miss.</p>
+        </aside>
+        ${H().cohortTable(["The error that would hurt most","What to check"],{
+          student:["An invented citation in a paper","Every source exists and says what's claimed"],
+          faculty:["A wrong fact in course materials, repeated every term","Claims in anything you'll reuse"],
+          k12:["A wrong fact taught to students who trust it","Content and reading level before it reaches students"],
+          workforce:["A wrong number in a briefing a manager acts on","Every figure against its source"],
+          technical:["A package or API that doesn't exist, or a fix that doesn't work","That the package exists and is safe, and that tests pass"]})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("worstError","In your own work, what AI error would do the most harm, and who would it affect?","",true)}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-labelledby="m5-planted-title">
+        <p class="activity-kicker">Try it</p>
+        <h2 id="m5-planted-title">Spot the problems: compare with your starting point</h2>
+        <p>In Module 1 you marked what you'd question in an AI-style answer. Try a new one now, using what you've learned: pull out each claim, ask where it comes from, and decide which ones you'd need to check.</p>
+        ${H().planted({slot:"second", why:"plantedM5", conf:"plantedConfM5"})}
+        ${H().ta("plantedCompare","Compared with the Module 1 case, what did you do differently this time?","For example: did you separate claims, notice a missing source, or question a precise-sounding number?",false)}
+      </section>
+    </div>`},
 
-  { navTitle: "Bias", title: "Bias in, bias out", label: "Learn · about 8 min", obj: ["Find bias in AI output"], body: () => `
-    <p>AI learns from data about the world, so it absorbs the world's unequal patterns, and it can make them worse. Bias can enter at every stage of a cycle:</p>
-    ${H().table(["Stage","What happens"],[
-      ["<strong>World</strong>","Society produces unequal patterns, for example in who gets hired or treated."],
-      ["<strong>Data</strong>","Those patterns are recorded and become training data."],
-      ["<strong>Design</strong>","People build and tune systems around that data."],
-      ["<strong>Use</strong>","How the systems are used shapes the world again."]])}
-    <p class="hint">This cycle is drawn as a figure in Leslie et al., BMJ 2021;372:n304.</p>
-    <h3>Three examples</h3>
-    <ul>
-      <li><strong>Crime prediction.</strong> Police reports only record crime where police patrol. A model trained on them misses white-collar crime and sends more patrols to the same neighborhoods.</li>
-      <li><strong>Image generators.</strong> Asked for "chief executives" or "financial advisors," image generators often return mostly white men.</li>
-      <li><strong>The overcorrection.</strong> In February 2024, Google's Gemini added an instruction to make images diverse. Asked for America's Founding Fathers, it produced historically inaccurate portraits, and Google paused images of people.</li>
-    </ul>
-    <p><strong>Techno-solutionism</strong> is the belief that societal problems can be solved through code, such as fixing systemic bias with a system-prompt tweak. One instruction can't undo a training-data problem; it trades one distortion for another. What helps is knowing where the bias came from, better data, careful testing, and people who check the output.</p>
-    ${H().kc("kcBias","A designer uses an AI image generator for a brochure. It keeps producing white male doctors and female nurses of color. Which best explains this?",[
-      "The AI was deliberately programmed with racist and sexist instructions.",
-      "The training data reflects historical patterns of inequity in medicine, which the model learned and amplified.",
-      "The AI made a random error that would correct itself with more prompts.",
-      "Adding \"make it diverse\" to the prompt would fully solve the problem."],1,"The model learned the pattern from its data. Adding \"make it diverse\" is techno-solutionism, and the Gemini case shows how it can backfire.")}
-    <h3>Three ways to interrogate an answer</h3>
-    <ul>
-      <li><strong>Perspective flipping.</strong> Ask for the same answer from another viewpoint.</li>
-      <li><strong>Omission auditing.</strong> Ask what's missing, and who.</li>
-      <li><strong>Cross-checking.</strong> Never let AI have the final word. Check against two or three independent sources.</li>
-    </ul>
-    ${H().cohortTable(["Perspective flip to try","Sources to cross-check"],{
-      student:["Management vs. labor; patient vs. insurer","Textbook, library databases, Google Scholar or Semantic Scholar"],
-      faculty:["A first-generation student's view of your syllabus","Peer-reviewed literature in your discipline"],
-      k12:["A parent's view; a student who's an English learner","Approved curriculum, state standards, trusted education sources"],
-      workforce:["The customer's view; the front-line employee's view","Company data, industry reports, the original documents"],
-      technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}`},
+  { navTitle: "Bias", title: "Bias in, bias out", label: "Learn · about 8 min", layout: "editorial", obj: ["Find bias in AI output"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="How bias enters AI">
+        <p>AI learns from data about the world, so it absorbs the world's unequal patterns, and it can make them worse. Bias can enter at every stage of a cycle:</p>
+        ${H().table(["Stage","What happens"],[
+          ["<strong>World</strong>","Society produces unequal patterns, for example in who gets hired or treated."],
+          ["<strong>Data</strong>","Those patterns are recorded and become training data."],
+          ["<strong>Design</strong>","People build and tune systems around that data."],
+          ["<strong>Use</strong>","How the systems are used shapes the world again."]])}
+        <p class="hint">This cycle is drawn as a figure in Leslie et al., BMJ 2021;372:n304.</p>
+        <h3>Three examples</h3>
+        <ul>
+          <li><strong>Crime prediction.</strong> Police reports only record crime where police patrol. A model trained on them misses white-collar crime and sends more patrols to the same neighborhoods.</li>
+          <li><strong>Image generators.</strong> Asked for "chief executives" or "financial advisors," image generators often return mostly white men.</li>
+          <li><strong>The overcorrection.</strong> In February 2024, Google's Gemini added an instruction to make images diverse. Asked for America's Founding Fathers, it produced historically inaccurate portraits, and Google paused images of people.</li>
+        </ul>
+        <aside class="concept-insight">
+          <h2>Techno-solutionism doesn't fix training data.</h2>
+          <p><strong>Techno-solutionism</strong> is the belief that societal problems can be solved through code, such as fixing systemic bias with a system-prompt tweak. One instruction can't undo a training-data problem; it trades one distortion for another. What helps is knowing where the bias came from, better data, careful testing, and people who check the output.</p>
+        </aside>
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcBias","A designer uses an AI image generator for a brochure. It keeps producing white male doctors and female nurses of color. Which best explains this?",[
+          "The AI was deliberately programmed with racist and sexist instructions.",
+          "The training data reflects historical patterns of inequity in medicine, which the model learned and amplified.",
+          "The AI made a random error that would correct itself with more prompts.",
+          "Adding \"make it diverse\" to the prompt would fully solve the problem."],1,"The model learned the pattern from its data. Adding \"make it diverse\" is techno-solutionism, and the Gemini case shows how it can backfire.")}
+      </div>
+      <section class="editorial-reading" aria-label="Three ways to interrogate an answer">
+        <h3>Three ways to interrogate an answer</h3>
+        <ul>
+          <li><strong>Perspective flipping.</strong> Ask for the same answer from another viewpoint.</li>
+          <li><strong>Omission auditing.</strong> Ask what's missing, and who.</li>
+          <li><strong>Cross-checking.</strong> Never let AI have the final word. Check against two or three independent sources.</li>
+        </ul>
+        ${H().cohortTable(["Perspective flip to try","Sources to cross-check"],{
+          student:["Management vs. labor; patient vs. insurer","Textbook, library databases, Google Scholar or Semantic Scholar"],
+          faculty:["A first-generation student's view of your syllabus","Peer-reviewed literature in your discipline"],
+          k12:["A parent's view; a student who's an English learner","Approved curriculum, state standards, trusted education sources"],
+          workforce:["The customer's view; the front-line employee's view","Company data, industry reports, the original documents"],
+          technical:["The user with a screen reader; the attacker","Official documentation, source code, test results"]})}
+      </section>
+    </div>`},
 
   { navTitle: "Test an answer", title: "Practice: test an AI answer", label: "Practice in BoodleBox · about 30 min", obj: ["Check AI output against real sources", "Find bias in AI output"], body: () => `
     <p>Your group gets one fixed question. People often have an opinion on it, AI may repeat a popular belief or a famous number, and real research settles it. Find out what the research says.</p>

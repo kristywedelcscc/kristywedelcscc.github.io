@@ -28,7 +28,7 @@ const KEY = "spark-"+M.id+"-v1";
 const REVIEW_MODE = new URLSearchParams(location.search).get("review")==="1";
 let storageAvailable = true;
 let S = load();
-let setupStarted = false;
+let setupEditing = false;
 /* Learner profile shared by every module on this site: one private code links a learner's rows across modules. */
 const PKEY="spark-learner-v1", PFIELDS=["learnerCode","email","org","section","consent"];
 /* Sign-in without a password: the same email always makes the same SPARK code, on any device.
@@ -46,6 +46,8 @@ function saveProfile(){ try{ const p=loadProfile(); PFIELDS.forEach(k=>{ if(S.a[
   try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){}
   PFIELDS.forEach(k=>{ if(!S.a[k] && p[k]) S.a[k]=p[k]; });
   if(p.email){ const c=codeFromEmail(p.email); if(c){ S.a.email=p.email; S.a.learnerCode=c; if(p.learnerCode!==c){ p.learnerCode=c; try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} } } } })();
+function hasSavedSetup(){ const a=S.a||{}; return !!(String(a.name||"").trim() && codeFromEmail(a.email) && String(a.org||"").trim() && a.consent && a.cohort); }
+setupEditing = !hasSavedSetup();
 function setProfile(k,v){ try{ const p=loadProfile(); if(v===undefined) delete p[k]; else p[k]=v; localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
 /* Comparison groups: the SPARK code gives two independent coin flips (which planted case comes first; which M8 version). Same code, same groups, on any device. */
 function fnv(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h>>>0; }
@@ -134,8 +136,10 @@ const H = window.H = {
   CONF, arms, readModule, meta,
   /* Planted case: o = {slot:"first"|"second", why, conf, after} ; item keys come from M.plantedSet.prefix */
   planted(o){ const c=CASES[caseName(o.slot)], p=M.plantedSet.prefix;
+    const rows = c.items.map((it,i)=>{ const k=p+(i+1), v=A()[k];
+      return `<div class="planted-row" role="group" aria-labelledby="${k}-lbl"><p class="planted-statement" id="${k}-lbl">${esc(it[0])} *</p><div class="planted-choices" data-reqradio="${k}">${["Question it","Seems fine"].map(opt=>`<label><input type="radio" name="${k}" data-k="${k}" value="${esc(opt)}" ${v===opt?"checked":""}><span>${esc(opt)}</span></label>`).join("")}</div></div>`; }).join("");
     return `<div class="quote">"${esc(c.passage)}"</div><p><strong>For each statement, would you question it or does it seem fine?</strong></p>`
-      + c.items.map((it,i)=>H.radio(p+(i+1),it[0],["Question it","Seems fine"],true)).join("")
+      + `<div class="planted-list">${rows}</div>`
       + H.ta(o.why,"For the ones you'd question, what made you suspicious?","Don't look anything up yet. Go with your own judgment.",false)
       + H.radio(o.conf,"How sure are you that you found every problem?",CONF,true)
       + `<details><summary>What was planted (open after you've answered)</summary><div class="reveal">${c.reveal}${o.after?`<p class="hint">${o.after}</p>`:""}</div></details>`; },
@@ -152,8 +156,13 @@ const H = window.H = {
       + H.ta("hadAssumed","Something you had taken for granted that turned out wrong or incomplete. If nothing did, say so.","",true)
       + H.ta("scopeLimit","When would your conclusion not hold? Name a situation, a group of people or a condition.","",true)
       + H.debriefCore(o); },
-  debriefCore(o){ o=o||{}; return (M.skill&&!o.noSkill?`<div class="skill-box skill-box-small"><p class="skill-kicker">The thinking you practiced</p><p class="skill-name">${esc(M.skill.name)}</p></div>`:"") + H.ta("skillUse","Point to one moment in this module where you did this kind of thinking. What did you notice or decide?","",true) + H.ta("debrief","Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why?","If you're working alone, skip this or come back after you've compared.",false)
-      + (o.noPartner?"":H.radio("partnerGotMine","Could your partner explain your reasoning back to you?",["Yes","Partly","No","Didn't compare"],false) + H.radio("iGotTheirs","Could you explain theirs back to them?",["Yes","Partly","No","Didn't compare"],false)); },
+  debriefCore(o){ o=o||{}; const a=A(), hasPartner=!!(a.debrief||a.partnerGotMine||a.iGotTheirs);
+    return (M.skill&&!o.noSkill?`<div class="skill-box skill-box-small"><p class="skill-kicker">The thinking you practiced</p><p class="skill-name">${esc(M.skill.name)}</p></div>`:"")
+      + H.ta("skillUse","Point to one moment in this module where you did this kind of thinking. What did you notice or decide?","",true)
+      + `<details class="optional-group" ${hasPartner?"open":""}><summary>Comparing with a partner or class? (optional)</summary><div class="optional-group-body">`
+      + H.ta("debrief","Compare your record with a partner, a classmate or your course discussion board. Where did your reasoning differ, and why?","If you're working alone, skip this or come back after you've compared.",false)
+      + (o.noPartner?"":H.radio("partnerGotMine","Could your partner explain your reasoning back to you?",["Yes","Partly","No","Didn't compare"],false) + H.radio("iGotTheirs","Could you explain theirs back to them?",["Yes","Partly","No","Didn't compare"],false))
+      + `</div></details>`; },
   boodle(){ return CONFIG.BOODLEBOX_LINK ? `<a href="${esc(CONFIG.BOODLEBOX_LINK)}" target="_blank" rel="noopener">Open BoodleBox</a>` : "Open your college's BoodleBox"; }
 };
 
@@ -176,8 +185,10 @@ const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Befo
   </div>
   <section class="activity-workspace welcome-setup" aria-label="Set up your activity">
     <p class="activity-kicker">Before you begin</p>
-    <p>Choose the learning context that will shape the examples and question you explore.</p>
-    <details class="setup-panel" id="learner-setup" ${setupStarted?"open":""}>
+    ${!setupEditing && hasSavedSetup()
+      ? `<div class="setup-summary"><p>Signed in as <strong>${esc(A().name)}</strong> · Group: <strong>${esc((COHORTS[cohort()]||{}).name||"")}</strong> <span class="setup-summary-code">(${esc(A().learnerCode)})</span></p><button type="button" class="secondary small" data-edit-setup>Edit details</button></div>`
+      : `<p>Choose the learning context that will shape the examples and question you explore.</p>`}
+    <details class="setup-panel" id="learner-setup" ${setupEditing?"open":""}>
       <summary class="visually-hidden">Set up the activity</summary>
       <div class="setup-content">
         <p class="admin-meta">Set up your learning context</p>
@@ -194,7 +205,7 @@ const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Befo
       </div>
     </details>
   </section>
-  <div class="welcome-next"><button type="button" class="primary welcome-start" data-start-course>${setupStarted?"Continue to first lesson":"Set up activity"} <span aria-hidden="true">→</span></button></div>`};
+  <div class="welcome-next"><button type="button" class="primary welcome-start" data-start-course>Continue to first lesson <span aria-hidden="true">→</span></button></div>`};
 /* Side by side: the page compares earlier and later answers on this device and shows one pair.
    Everyone gets the same neutral question, whether or not the rules flagged anything, and no feedback afterward. */
 function val(key){ if(key.includes(":")){ const [m,k]=key.split(":"); return readModule(m)[k]||""; } return A()[key]||""; }
@@ -236,8 +247,11 @@ const MAISTEP = MAI && { mai:true, title:MAI.when==="pre"?"How you usually learn
     : "<p>You saw these statements at the start of Module 1. Don't try to remember what you chose then. Answer for how you go about learning now.</p>"}
   <p>There are no right or wrong answers, and this isn't graded. Answer for how you actually learn, not how you think you should.</p>
   <p><strong>For each statement, choose how typical it is of you, from 1 (not at all typical of me) to 5 (very typical of me).</strong></p>
+  <div class="mai-legend" aria-hidden="true"><span>1 · Not at all typical of me</span><span>5 · Very typical of me</span></div>
+  <div class="mai-list">
   ${MAI19.map(([n,,t],i)=>{ const k=maiKey(n), v=A()[k];
-    return `<fieldset class="choice-fieldset mai-item"><legend class="q field-legend">${i+1}. ${esc(t)} *</legend><div class="choices" data-reqradio="${k}">${[1,2,3,4,5].map(x=>`<label><input type="radio" name="${k}" data-k="${k}" value="${x}" ${v===String(x)?"checked":""}> ${x}${MAI_ANCHOR[x]?" · "+MAI_ANCHOR[x]:""}</label>`).join("")}</div></fieldset>`; }).join("")}
+    return `<div class="mai-item" role="group" aria-labelledby="${k}-lbl"><p class="mai-statement" id="${k}-lbl"><span class="mai-num">${i+1}.</span> ${esc(t)} *</p><div class="scale mai-scale" data-reqradio="${k}">${[1,2,3,4,5].map(x=>`<label title="${x}${MAI_ANCHOR[x]?" · "+MAI_ANCHOR[x]:""}"><input type="radio" name="${k}" data-k="${k}" value="${x}" aria-label="${x}${MAI_ANCHOR[x]?", "+MAI_ANCHOR[x]:""}" ${v===String(x)?"checked":""}><span class="seg">${x}</span></label>`).join("")}</div></div>`; }).join("")}
+  </div>
   <p class="hint">Statements from the Metacognitive Awareness Inventory (Schraw &amp; Dennison, 1994), 19-item version (Harrison &amp; Vallin, 2018).</p>`};
 const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
   <p>${S.sent==="ok"?"Your answers were sent. Thank you for testing this module!":"Thank you for testing this module!"}</p>
@@ -278,9 +292,14 @@ function moduleObjectiveDetails(){
   return `<section class="welcome-content-section objectives" aria-labelledby="objectives-title"><h2 id="objectives-title">Learning objectives</h2><ul>${objectives.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></section>`;
 }
 
-function notesPanel(){
+function noteKeys(){
   const a=A(), skip=new Set(["name","learnerCode","email","org","section","consent","cohort"]);
-  const keys=Object.keys(M.labels).filter(k=>a[k] && !skip.has(k) && !/^mai(Pre|Post)_/.test(k));
+  return Object.keys(M.labels).filter(k=>a[k] && !skip.has(k) && !/^mai(Pre|Post)_/.test(k));
+}
+function notesPanel(){
+  const a=A(), keys=noteKeys();
+  const badge=document.getElementById("notes-count");
+  if(badge){ badge.textContent=keys.length?String(keys.length):""; badge.hidden=!keys.length; }
   const structure=`<details class="reasoning-map"><summary>See the full reasoning structure</summary><ol>${M.steps.map(step=>`<li>${esc(step.navTitle||step.title)}</li>`).join("")}</ol></details>`;
   if(!keys.length) return `<div class="reasoning-empty"><p><strong>Your thinking starts here.</strong><span>As you work, this space becomes your personal reasoning record.</span></p></div>${structure}`;
   return `<dl class="notes">${keys.map(k=>`<dt>${esc(LABELS[k])}</dt><dd>${esc(a[k])}</dd>`).join("")}</dl>${structure}`;
@@ -319,7 +338,31 @@ function setupNavDisclosure(){
   if(media.addEventListener) media.addEventListener("change",syncBreakpoint);
   else media.addListener(syncBreakpoint);
 }
-function syncPhases(){ const desk=window.matchMedia("(min-width: 901px)").matches; document.querySelectorAll(".course-phase").forEach(p=>{ p.open=desk; }); }
+function setupNotesDisclosure(){
+  const aside=document.querySelector("main.wrap:not(.single)>aside"), card=aside&&aside.querySelector(".card"), notes=document.getElementById("notes");
+  if(!aside||!card||!notes) return;
+  const heading=card.querySelector("h2");
+  const disclosure=document.createElement("details");
+  disclosure.className="notes-disclosure";
+  const summary=document.createElement("summary");
+  summary.innerHTML=`<span>${esc(heading?heading.textContent:"Your reasoning")}</span><span class="notes-count" id="notes-count" hidden></span>`;
+  disclosure.append(summary, notes);
+  card.replaceChildren(disclosure);
+  const wide=window.matchMedia("(min-width: 1380px)");
+  const desktop=window.matchMedia("(min-width: 901px)");
+  const syncLayout=()=>document.body.classList.toggle("module-notes-collapsed", desktop.matches && !disclosure.open);
+  disclosure.addEventListener("toggle",syncLayout);
+  const syncBreakpoint=()=>{
+    if(!desktop.matches){ disclosure.open=true; }
+    else if(wide.matches || noteKeys().length>0){ disclosure.open=true; }
+    else{ disclosure.open=false; }
+    syncLayout();
+  };
+  syncBreakpoint();
+  if(desktop.addEventListener){ desktop.addEventListener("change",syncBreakpoint); wide.addEventListener("change",syncBreakpoint); }
+  else{ desktop.addListener(syncBreakpoint); wide.addListener(syncBreakpoint); }
+}
+function syncPhases(){ document.querySelectorAll(".course-phase").forEach(p=>{ p.open=true; }); }
 window.addEventListener("resize",syncPhases);
 
 function render(){
@@ -350,7 +393,12 @@ function render(){
   wire();
 }
 function focusHeading(){ const h=document.querySelector("#step h1"); if(h) h.focus({preventScroll:true}); }
-function goTo(i){ S.step=Math.max(0,Math.min(STEPS.length-1,i)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading(); }
+function goTo(i){
+  S.step=Math.max(0,Math.min(STEPS.length-1,i));
+  const navDisc=document.querySelector(".module-nav-disclosure");
+  if(navDisc && window.matchMedia("(max-width: 900px)").matches) navDisc.open=false;
+  save(); render(); window.scrollTo({top:0,behavior:"smooth"}); focusHeading();
+}
 function go(d,complete){ if(complete && S.step<LESSONS){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)){ S.completed.push(S.step); ping(S.step); } } goTo(S.step+d); }
 /* Each finished lesson sends a progress record (where learners stop) plus the answers so far,
    so the module's tab in the Sheet fills in as the learner goes, not only at Submit. */
@@ -389,12 +437,10 @@ function updateKc(el){
   fb.textContent=(ok?"Correct. ":"Not quite. ")+why; fb.classList.toggle("correct",ok); fb.classList.toggle("retry",!ok);
 }
 function wire(){
+  const editSetup=document.querySelector("[data-edit-setup]");
+  if(editSetup) editSetup.onclick=()=>{ setupEditing=true; render(); const nm=document.querySelector("#step #name"); if(nm) nm.focus(); };
   const start=document.querySelector("[data-start-course]");
-  if(start) start.onclick=()=>{
-    const setup=document.getElementById("learner-setup");
-    if(!setupStarted){ setupStarted=true; if(setup) setup.open=true; start.innerHTML="Continue to first lesson <span aria-hidden=\"true\">→</span>"; if(setup) setup.scrollIntoView({behavior:"smooth",block:"start"}); return; }
-    if(valid()) go(1,true);
-  };
+  if(start) start.onclick=()=>{ if(valid()) go(1,true); };
   document.querySelectorAll("#step [data-k]").forEach(el=>{
     const ev = el.type==="radio" ? "change" : "input";
     el.addEventListener(ev, ()=>{ if(el.type==="radio" && !el.checked) return; A()[el.dataset.k]=el.value; save(); if(el.dataset.k==="email"){ const c=codeFromEmail(el.value); if(c){ A().learnerCode=c; setProfile("codeSource","email"); save(); } const cv=document.getElementById("code-value"); if(cv) cv.textContent=c||"appears when you enter your email"; }
@@ -410,8 +456,8 @@ function wire(){
   const back=document.getElementById("back"); if(back) back.onclick=()=>go(-1);
   const next=document.getElementById("next"); if(next) next.onclick=()=>{ if(valid()) { S.step===STEPS.length-2 ? submit() : go(1,true); } };
   const dl=document.getElementById("download"); if(dl) dl.onclick=download;
-  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; const p=loadProfile(); PFIELDS.forEach(k=>{ if(p[k]) S.a[k]=p[k]; }); save(); render(); window.scrollTo(0,0); focusHeading(); };
-  const cg=document.getElementById("chgroup"); if(cg) cg.onclick=()=>{ S.step=0; save(); render(); window.scrollTo(0,0); focusHeading(); };
+  const rs=document.getElementById("restart"); if(rs) rs.onclick=()=>{ S={step:0,a:{}}; const p=loadProfile(); PFIELDS.forEach(k=>{ if(p[k]) S.a[k]=p[k]; }); setupEditing=!hasSavedSetup(); save(); render(); window.scrollTo(0,0); focusHeading(); };
+  const cg=document.getElementById("chgroup"); if(cg) cg.onclick=()=>{ S.step=0; setupEditing=true; save(); render(); const su=document.getElementById("learner-setup"); if(su) su.scrollIntoView({behavior:"smooth",block:"start"}); else window.scrollTo(0,0); focusHeading(); };
 }
 function fallbackCopy(t,done){ const x=document.createElement("textarea"); x.value=t; document.body.appendChild(x); x.select(); try{document.execCommand("copy"); done();}catch(e){} x.remove(); }
 function valid(){
@@ -424,6 +470,8 @@ function valid(){
   if(missing.length||kcMissing.length){
     err.textContent = missing.length ? (missing[0].id==="email"&&String(missing[0].value).trim() ? "Please enter a full email address, like name@example.com." : "Please fill in the items marked with *.") : "Choose an answer in the quick check to see feedback before continuing.";
     const first=missing[0]||kcMissing[0].querySelector("h3");
+    const closedDetails=first.closest("details:not([open])");
+    if(closedDetails){ closedDetails.open=true; if(closedDetails.id==="learner-setup") setupEditing=true; }
     first.scrollIntoView({behavior:"smooth",block:"center"});
     const focusTarget=first.matches("input,textarea,select,button,[tabindex]") ? first : first.querySelector("input,textarea,select,button,[tabindex]");
     if(focusTarget) focusTarget.focus({preventScroll:true});
@@ -450,11 +498,12 @@ function download(){
 let resetTimer;
 document.getElementById("reset").onclick=function(){
   if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset"; },4000); return; }
-  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{}}; save(); this.classList.remove("arm"); this.textContent="Reset"; render(); window.scrollTo(0,0); focusHeading();
+  clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{}}; setupEditing=!hasSavedSetup(); save(); this.classList.remove("arm"); this.textContent="Reset"; render(); window.scrollTo(0,0); focusHeading();
 };
 const bk=document.getElementById("backup-download"); if(bk) bk.onclick=download;
 if(S.step>0 && !cohort()) S.step=0;
 setupNavDisclosure();
+setupNotesDisclosure();
 save();
 render();
 })();

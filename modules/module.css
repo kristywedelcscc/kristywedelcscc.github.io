@@ -942,15 +942,13 @@ body.module-workspace #step .review{border-color:var(--line);border-radius:var(-
   body.module-workspace>.course-nav{position:static;max-height:none;padding:8px 14px;border-right:0;border-bottom:1px solid var(--line)}
   body.module-workspace .module-nav-disclosure>summary{min-height:42px;margin:0;color:var(--brand);font-size:.72rem;writing-mode:horizontal-tb}
   body.module-workspace.module-nav-collapsed>.course-nav{padding:8px 14px}
-  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px}
+  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px;width:100%;padding:0 6px;writing-mode:horizontal-tb}
   body.module-workspace .course-nav-label{display:none}
   body.module-workspace .course-nav-list{display:block}
-  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px;width:100%;padding:0 6px;writing-mode:horizontal-tb}
   body.module-workspace .course-phase{margin:0 0 6px;padding:0 8px}
   body.module-workspace .course-phase summary{min-height:40px}
   body.module-workspace .course-phase-items{grid-template-columns:1fr 1fr;gap:2px 8px;padding-bottom:8px}
-  body.module-workspace .course-nav button{min-height:48px;padding:5px 6px;font-size:.72rem}
-  body.module-workspace.module-nav-collapsed .module-nav-disclosure>summary{min-height:42px;width:100%;padding:0 6px;writing-mode:horizontal-tb}
+  body.module-workspace .course-nav button{min-height:44px;padding:5px 6px;font-size:.72rem}
   body.module-workspace main.wrap:not(.single){display:grid;grid-template-columns:minmax(0,1fr);padding:0}
   body.module-workspace #step{min-height:0;padding:24px clamp(20px,4vw,32px)}
   body.module-workspace main.wrap:not(.single)>aside{grid-column:1;padding:12px 20px;border-top:1px solid var(--line);border-left:0}
@@ -1400,4 +1398,232 @@ body.module-workspace #step .welcome-content-section.safety-guidance h2{color:va
   body.module-workspace #step .token-example{padding:14px 12px}
   body.module-workspace #step .token-probabilities li{grid-template-columns:minmax(75px,100px) minmax(50px,1fr) 34px;gap:7px;font-size:.78rem}
   body.module-workspace #step .context-choices{grid-template-columns:1fr}
+}
+
+/* Streamlined workspace UI: compact outline, collapsible reasoning rail, flush editorial axis, compact forms & mobile header. */
+body.module-workspace>.site-header{overflow:visible;max-width:none;width:100%}
+@media (min-width:1101px){
+  body.module-workspace>.course-nav{border-right:1px solid var(--line)}
+  body.module-workspace{background:linear-gradient(to right,var(--sidebar-canvas) 0 229px,var(--line) 229px 230px,#fff 230px)}
+  body.module-workspace.module-nav-collapsed{background:linear-gradient(to right,var(--sidebar-canvas) 0 55px,var(--line) 55px 56px,#fff 56px)}
+}
+@media (min-width:901px) and (max-width:1100px){
+  body.module-workspace>.course-nav{border-right:1px solid var(--line)}
+  body.module-workspace{background:linear-gradient(to right,var(--sidebar-canvas) 0 204px,var(--line) 204px 205px,#fff 205px)}
+  body.module-workspace.module-nav-collapsed{background:linear-gradient(to right,var(--sidebar-canvas) 0 55px,var(--line) 55px 56px,#fff 56px)}
+}
+@media (min-width:1601px){
+  html:has(body.module-workspace){background:#eef2f4}
+  body.module-workspace{
+    max-width:1600px;
+    margin:0 auto;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    box-shadow:0 0 28px rgba(0,62,82,.06);
+  }
+}
+body.module-workspace #step h1:focus:not(:focus-visible),
+body.module-workspace #step h2:focus:not(:focus-visible){outline:none}
+body.module-workspace #step h1:focus-visible,
+body.module-workspace #step h2:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:2px}
+
+/* Compact desktop Course Outline so all phases stay visible without scrolling */
+body.module-workspace .course-nav-label{display:none}
+body.module-workspace .course-phase{margin:0 0 8px}
+body.module-workspace .course-nav button{min-height:34px;padding:5px 8px;gap:6px;align-items:center}
+body.module-workspace .course-nav button br,
+body.module-workspace .course-nav .lesson-status{display:none}
+body.module-workspace .lesson-number{flex-basis:18px;width:18px;height:20px}
+
+/* Collapsible right "Your reasoning" rail */
+body.module-workspace .notes-disclosure{margin:0}
+body.module-workspace .notes-disclosure>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:34px;
+  margin-bottom:8px;
+  list-style:none;
+  color:var(--accent);
+  font:600 1rem/1.3 "Inter",Arial,Helvetica,sans-serif;
+  cursor:pointer;
+}
+body.module-workspace .notes-disclosure>summary::-webkit-details-marker{display:none}
+body.module-workspace .notes-disclosure>summary:after{content:"−";margin-left:auto;font-size:1rem;color:var(--muted)}
+body.module-workspace .notes-disclosure:not([open])>summary:after{content:"+"}
+body.module-workspace .notes-count{
+  display:inline-grid;
+  place-items:center;
+  min-width:20px;
+  height:20px;
+  padding:0 6px;
+  border-radius:999px;
+  background:var(--action-soft);
+  color:var(--accent);
+  font-size:.7rem;
+  font-weight:700;
+}
+body.module-workspace .notes-count[hidden]{display:none}
+@media (min-width:901px){
+  body.module-workspace.module-notes-collapsed{grid-template-columns:230px minmax(0,1fr) 56px}
+  body.module-workspace.module-nav-collapsed.module-notes-collapsed{grid-template-columns:56px minmax(0,1fr) 56px}
+  body.module-workspace.module-notes-collapsed main.wrap:not(.single){grid-template-columns:minmax(0,1fr) 56px}
+  body.module-workspace.module-notes-collapsed main.wrap:not(.single)>aside{padding:12px 8px}
+  body.module-workspace.module-notes-collapsed .notes-disclosure>summary{
+    min-height:150px;
+    margin:0;
+    justify-content:flex-start;
+    writing-mode:vertical-rl;
+    white-space:nowrap;
+  }
+  body.module-workspace.module-notes-collapsed .notes-disclosure>summary:after{margin-left:0;margin-top:auto}
+}
+@media (min-width:901px) and (max-width:1100px){
+  body.module-workspace.module-notes-collapsed{grid-template-columns:205px minmax(0,1fr) 56px}
+  body.module-workspace.module-nav-collapsed.module-notes-collapsed{grid-template-columns:56px minmax(0,1fr) 56px}
+}
+@media (max-width:900px){
+  body.module-workspace .notes-disclosure>summary{min-height:40px;margin:0}
+}
+
+/* Flush editorial & workspace axis + single-column Quick Checks */
+body.module-workspace #step>.lesson-content{flex:0 1 840px;width:min(100%,840px);max-width:840px}
+body.module-workspace #step .module-introduction,
+body.module-workspace #step .welcome-references,
+body.module-workspace #step .narrative-reading,
+body.module-workspace #step .editorial-lesson,
+body.module-workspace #step .activity-workspace,
+body.module-workspace #step .welcome-next,
+body.module-workspace #step .nav{max-width:none;margin-inline:0}
+body.module-workspace #step .token-example,
+body.module-workspace #step .context-example,
+body.module-workspace #step .knowledge-checks,
+body.module-workspace #step .editorial-reading,
+body.module-workspace #step .concept-insight,
+body.module-workspace #step .reference-link{max-width:none;margin-inline:0}
+body.module-workspace #step .editorial-reading>p,
+body.module-workspace #step .editorial-reading>ul,
+body.module-workspace #step .concept-insight>p{max-width:68ch}
+body.module-workspace #step .quick-check .choices{grid-template-columns:minmax(0,1fr);max-width:680px}
+
+/* Returning-learner compact setup summary */
+body.module-workspace #step .setup-summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 14px;
+}
+body.module-workspace #step .setup-summary p{margin:0;color:var(--spark);font-size:.9rem}
+body.module-workspace #step .setup-summary-code{color:var(--muted);font-size:.8rem}
+
+/* Compact 5-point MAI segmented scale */
+body.module-workspace #step .mai-legend{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin:14px 0 4px;
+  padding:6px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:600;
+}
+body.module-workspace #step .mai-list{margin:0 0 14px}
+body.module-workspace #step .mai-item{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 18px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+}
+body.module-workspace #step .mai-statement{flex:1 1 260px;min-width:0;margin:0;color:var(--ink);font-size:.9rem;line-height:1.4;font-weight:500}
+body.module-workspace #step .mai-num{color:var(--accent);font-weight:700;margin-right:4px}
+body.module-workspace #step .mai-scale{flex:0 0 225px;width:100%;max-width:225px;gap:3px}
+body.module-workspace #step .mai-scale label{position:relative;gap:0}
+body.module-workspace #step .mai-scale .seg{
+  height:36px;
+  border-color:var(--line);
+  background:#fff;
+  color:var(--ink);
+  font-size:.85rem;
+  transition:background-color .12s,border-color .12s,color .12s;
+}
+body.module-workspace #step .mai-scale label:hover .seg{border-color:var(--accent);background:var(--action-soft)}
+body.module-workspace #step .mai-scale label:has(input:checked) .seg{background:var(--action);border-color:var(--action);color:#fff}
+
+/* Compact "Spot the problems" statement rows */
+body.module-workspace #step .planted-list{margin:10px 0 18px;border-top:1px solid var(--line)}
+body.module-workspace #step .planted-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+}
+body.module-workspace #step .planted-statement{flex:1 1 260px;min-width:0;margin:0;color:var(--ink);font-size:.92rem;line-height:1.45;font-weight:500}
+body.module-workspace #step .planted-choices{display:inline-grid;grid-template-columns:repeat(2,auto);gap:6px;flex:0 0 auto}
+body.module-workspace #step .planted-choices label{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  padding:6px 11px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+  color:var(--ink);
+  font-size:.82rem;
+  font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+}
+body.module-workspace #step .planted-choices input{accent-color:var(--accent);margin:0}
+body.module-workspace #step .planted-choices label:has(input:checked){border-color:var(--accent);background:var(--action-soft);color:var(--brand);font-weight:600}
+body.module-workspace #step .planted-choices label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Optional partner debrief disclosure */
+body.module-workspace #step .optional-group{
+  margin:18px 0 6px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:#fff;
+}
+body.module-workspace #step .optional-group>summary{
+  color:var(--brand);
+  font:600 .88rem/1.4 "Inter",Arial,Helvetica,sans-serif;
+}
+body.module-workspace #step .optional-group-body{padding-top:6px}
+
+/* Compact single-row mobile header */
+@media (max-width:600px){
+  body.module-workspace>.site-header{min-height:52px;padding:0 12px}
+  body.module-workspace>.site-header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:50px;
+    padding:0;
+  }
+  body.module-workspace .brand-divider,
+  body.module-workspace .brand-tagline{display:none}
+  body.module-workspace .header-brand{gap:10px}
+  body.module-workspace .hright{width:auto;justify-content:flex-end;gap:4px}
+  body.module-workspace .progress-wrap{display:flex;align-items:center;width:auto;flex:0 0 auto;gap:0}
+  body.module-workspace .progress-label{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
+  }
+  body.module-workspace #progress-count{font-size:.74rem;padding:2px 7px;border-radius:999px;background:var(--action-soft);color:var(--brand)}
+  body.module-workspace .progress{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0}
+  body.module-workspace #step .mai-scale{flex:1 1 100%;max-width:none}
+  body.module-workspace #step .planted-choices{display:grid;grid-template-columns:1fr 1fr;width:100%}
 }

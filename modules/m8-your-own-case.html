@@ -89,45 +89,69 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Build intuition", title: "Play to build AI intuition", label: "Learn · about 8 min", obj: ["Build a feel for how AI behaves"], body: () => `
-    <p>Play builds <strong>AI intuition</strong>: a feel for how AI behaves across different requests. When you see how it handles a goofy request with nothing at stake, it's easier to spot when it struggles with a serious one. Pick one warm-up and spend five minutes in BoodleBox.</p>
-    <ul>
-      <li><strong>Skills builder:</strong> ask AI to coach you on a hobby or life skill (guitar, travel planning, cooking). Check one tip against a source you trust.</li>
-      <li><strong>Creativity muse:</strong> try a mashup or a persona shift.${H().copy("Explain [a rule from your field] in the style of a 1980s valley girl.")}</li>
-      <li><strong>Boss battle:</strong>${H().copy("Split [topic] into three levels: Novice, Professional and Expert. Teach me Novice, then give me a boss challenge I must explain back. I can't level up until you judge my explanation clear and accurate.")}</li>
-      <li><strong>Debate partner:</strong>${H().copy("Take the most ridiculous stance possible (for example, 'cereal is a soup') and I'll try to change your mind.")}</li>
-      <li><strong>Future self:</strong>${H().copy("Write a 'day in the life' journal entry from 2031 for someone in [your field or role].")}Circle one claim you could actually check.</li>
-    </ul>
-    ${H().cohortTable(["Suggested twist"],{
-      student:["Boss battle on next week's exam topic; future self based on your major"],
-      faculty:["Turn one unit into a text adventure for your class, then check it for accuracy"],
-      k12:["A persona shift on a grade-level concept; judge whether it's still accurate for students"],
-      workforce:["Debate partner on a decision your team faces; future self for your role"],
-      technical:["Boss battle on a new framework; a code-review game on a snippet you wrote"]})}
-    ${H().note("<strong>Play safely.</strong> Follow the digital postcard rule: no personal or confidential information, and a funny story about a friend is their data too. Don't use tricks to push a tool into harmful content; it breaks most terms of use and can cost you access. If your college or workplace has an AI club or community (Columbus State's is the AI Explorer's Club), share your best prompts there.")}
-    ${H().tx("playTried","Which warm-up did you try?","",false)}
-    ${H().ta("playShowed","What did it show you about what AI does well and badly?","",false)}
-    ${H().kc("kcPlay","Why is low-stakes play useful before serious work?",[
-      "It trains the AI to give better answers to you later.",
-      "It shows you how the AI behaves, so you notice sooner when it struggles on a real task.",
-      "It replaces the need to check answers on serious work."],1,"Play builds your own intuition. It doesn't change the model, and checking still matters.")}`},
+  { navTitle: "Build intuition", title: "Play to build AI intuition", label: "Learn · about 8 min", layout: "editorial", obj: ["Build a feel for how AI behaves"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="Play to build AI intuition">
+        <p>Play builds <strong>AI intuition</strong>: a feel for how AI behaves across different requests. When you see how it handles a goofy request with nothing at stake, it's easier to spot when it struggles with a serious one. Pick one warm-up and spend five minutes in BoodleBox.</p>
+        <ul>
+          <li><strong>Skills builder:</strong> ask AI to coach you on a hobby or life skill (guitar, travel planning, cooking). Check one tip against a source you trust.</li>
+          <li><strong>Creativity muse:</strong> try a mashup or a persona shift.${H().copy("Explain [a rule from your field] in the style of a 1980s valley girl.")}</li>
+          <li><strong>Boss battle:</strong>${H().copy("Split [topic] into three levels: Novice, Professional and Expert. Teach me Novice, then give me a boss challenge I must explain back. I can't level up until you judge my explanation clear and accurate.")}</li>
+          <li><strong>Debate partner:</strong>${H().copy("Take the most ridiculous stance possible (for example, 'cereal is a soup') and I'll try to change your mind.")}</li>
+          <li><strong>Future self:</strong>${H().copy("Write a 'day in the life' journal entry from 2031 for someone in [your field or role].")}Circle one claim you could actually check.</li>
+        </ul>
+        ${H().cohortTable(["Suggested twist"],{
+          student:["Boss battle on next week's exam topic; future self based on your major"],
+          faculty:["Turn one unit into a text adventure for your class, then check it for accuracy"],
+          k12:["A persona shift on a grade-level concept; judge whether it's still accurate for students"],
+          workforce:["Debate partner on a decision your team faces; future self for your role"],
+          technical:["Boss battle on a new framework; a code-review game on a snippet you wrote"]})}
+        <aside class="concept-insight">
+          <h2>Play safely.</h2>
+          <p>Follow the digital postcard rule: no personal or confidential information, and a funny story about a friend is their data too. Don't use tricks to push a tool into harmful content; it breaks most terms of use and can cost you access. If your college or workplace has an AI club or community (Columbus State's is the AI Explorer's Club), share your best prompts there.</p>
+        </aside>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Warm-up reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().tx("playTried","Which warm-up did you try?","",false)}
+        ${H().ta("playShowed","What did it show you about what AI does well and badly?","",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcPlay","Why is low-stakes play useful before serious work?",[
+          "It trains the AI to give better answers to you later.",
+          "It shows you how the AI behaves, so you notice sooner when it struggles on a real task.",
+          "It replaces the need to check answers on serious work."],1,"Play builds your own intuition. It doesn't change the model, and checking still matters.")}
+      </div>
+    </div>`},
 
-  { navTitle: "AI and work", title: "How AI is changing work", label: "Learn · about 6 min", obj: ["Understand how AI changes work", "Use AI responsibly"], body: () => `
-    <p>AI changes <strong>tasks</strong> before it changes whole jobs. McKinsey estimated in 2023 that current AI and other technologies could, in principle, automate work activities that take up 60 to 70% of employees' time. Goldman Sachs estimated that the equivalent of about 300 million full-time jobs worldwide are exposed to some automation. "Exposed" doesn't mean "replaced": in most jobs, some tasks change and others become more important.</p>
-    <p>The skills that grow in value are the ones this course practices: defining the problem, judging output, checking claims and owning the decision.</p>
-    <p><strong>You are your own safeguard.</strong> In the U.S. there's no single federal AI law. The NIST AI Risk Management Framework is voluntary guidance, and states are passing their own rules. Your college or employer's policy may be the only rule that applies, and often the person catching an AI mistake is you.</p>
-    ${H().forYou({
-      student:"Look at jobs in your field: which tasks would AI speed up, and which need a person?",
-      faculty:"Think about the tasks your graduates will do in their first job, and which ones your course still needs to teach by hand.",
-      k12:"Think about which tasks in your week AI could take on, and which depend on knowing your students.",
-      workforce:"Think about which of your weekly tasks AI could draft, and which need your judgment or relationships.",
-      technical:"Think about which coding tasks AI speeds up, and which (design, review, security) need more human attention because of it."},"For your situation")}
-    ${H().ta("myTasks","Name two tasks in your work or studies AI could change, and one it shouldn't.","",true)}
-    ${H().ta("safeguard","Name one safeguard you'll keep, since no law will do it for you.","",false)}
-    ${H().kc("kcWork","Which statement best fits the research?",[
-      "AI will replace most jobs within a few years.",
-      "AI mostly changes tasks within jobs, so judgment and checking matter more.",
-      "Federal law already requires AI tools to be accurate."],1,"Estimates are about tasks and exposure, not whole jobs, and the U.S. has no single federal AI law.")}`},
+  { navTitle: "AI and work", title: "How AI is changing work", label: "Learn · about 6 min", layout: "editorial", obj: ["Understand how AI changes work", "Use AI responsibly"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="How AI is changing work">
+        <p>AI changes <strong>tasks</strong> before it changes whole jobs. McKinsey estimated in 2023 that current AI and other technologies could, in principle, automate work activities that take up 60 to 70% of employees' time. Goldman Sachs estimated that the equivalent of about 300 million full-time jobs worldwide are exposed to some automation. "Exposed" doesn't mean "replaced": in most jobs, some tasks change and others become more important.</p>
+        <p>The skills that grow in value are the ones this course practices: defining the problem, judging output, checking claims and owning the decision.</p>
+        <aside class="concept-insight">
+          <h2>You are your own safeguard.</h2>
+          <p>In the U.S. there's no single federal AI law. The NIST AI Risk Management Framework is voluntary guidance, and states are passing their own rules. Your college or employer's policy may be the only rule that applies, and often the person catching an AI mistake is you.</p>
+        </aside>
+        ${H().forYou({
+          student:"Look at jobs in your field: which tasks would AI speed up, and which need a person?",
+          faculty:"Think about the tasks your graduates will do in their first job, and which ones your course still needs to teach by hand.",
+          k12:"Think about which tasks in your week AI could take on, and which depend on knowing your students.",
+          workforce:"Think about which of your weekly tasks AI could draft, and which need your judgment or relationships.",
+          technical:"Think about which coding tasks AI speeds up, and which (design, review, security) need more human attention because of it."},"For your situation")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("myTasks","Name two tasks in your work or studies AI could change, and one it shouldn't.","",true)}
+        ${H().ta("safeguard","Name one safeguard you'll keep, since no law will do it for you.","",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcWork","Which statement best fits the research?",[
+          "AI will replace most jobs within a few years.",
+          "AI mostly changes tasks within jobs, so judgment and checking matter more.",
+          "Federal law already requires AI tools to be accurate."],1,"Estimates are about tasks and exposure, not whole jobs, and the U.S. has no single federal AI law.")}
+      </div>
+    </div>`},
 
   { navTitle: "Revisit a decision", title: "Revisit a decision", label: "Practice · about 10 min", obj: ["Keep and revisit your reasoning", "Stay in charge of the decision"], body: () => {
     const h=H(), a=h.A(), m5=h.readModule("m5-checking");

@@ -53,64 +53,97 @@ window.MODULE = {
     ack: "My AI acknowledgment"
   },
   steps: [
-  { navTitle: "Data & privacy", title: "What happens to what you type", label: "Learn · about 8 min", obj: ["Know where your data goes", "Protect your own information"], body: () => `
-    <p>When you press Enter, your prompt leaves your device. It goes from the <strong>app</strong> (the chat window), to the company's servers, to the <strong>model</strong> running in a data center. Along the way, what you typed can be:</p>
-    <ul>
-      <li><strong>Used to train future models</strong>, unless you or your organization turned that off.</li>
-      <li><strong>Read by people.</strong> Some companies have human reviewers look at a sample of chats to improve the tool.</li>
-      <li><strong>Kept.</strong> Chats can be stored for weeks, years, or until you delete them, and sometimes after.</li>
-      <li><strong>Handed over or shared.</strong> Companies can be required to turn over records in legal cases, and they may share data as their terms allow. A breach can expose it too.</li>
-    </ul>
-    <p><strong>Small details add up.</strong> You don't need to type a name for something to be about a person. A classic study found that ZIP code, birth date and gender alone are enough to identify most people in the U.S. A job title, a town and an unusual event can do the same.</p>
-    ${H().note("<strong>The digital postcard rule.</strong> Treat anything you type into an AI tool like a postcard: assume someone besides you could read it. If you wouldn't write it on a postcard, don't type it.")}
-    <p><strong>Approved tools are different.</strong> Many colleges and employers provide tools, such as your college's BoodleBox, under contracts that limit training and retention. Free consumer tools usually don't have those limits. In any tool, you can usually opt out of training and tighten privacy settings.</p>
-    ${H().cohortTable(["Tools to compare","Keep out of AI"],{
-      student:["Your college's BoodleBox vs. a free chatbot on your phone","Your student ID, grades, health or money details, a friend's story"],
-      faculty:["Approved tools (BoodleBox, Copilot, your learning system's AI) vs. a free chatbot","Student names, grades, work tied to a student, anything covered by FERPA"],
-      k12:["District-approved tools vs. free tools students use at home","Student names, IEP or 504 details, family information"],
-      workforce:["Company-approved tools vs. unapproved \"shadow\" AI","Client, customer, employee or financial data; anything confidential"],
-      technical:["An approved coding assistant vs. a free chatbot or personal API key","API keys, passwords, customer data, private source code"]})}
-    ${H().ta("kept","Think of something you've typed into an AI tool, or might have. Would you keep it out now? Describe it in general terms only.","Don't paste the actual information.",false)}
-    ${H().kc("kcPostcard","Which of these is safest to type into a free AI chatbot?",[
-      "A coworker's email complaining about their manager, with names removed",
-      "A made-up example that has the same structure as your real problem",
-      "Your class roster, so it can make groups",
-      "Your password, so it can tell you if it's strong"],1,"A made-up example gets you the same help with nothing real at risk. Removing names isn't enough when other details still point to a person.")}`},
+  { navTitle: "Data & privacy", title: "What happens to what you type", label: "Learn · about 8 min", layout: "editorial", obj: ["Know where your data goes", "Protect your own information"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="What happens to what you type">
+        <p>When you press Enter, your prompt leaves your device. It goes from the <strong>app</strong> (the chat window), to the company's servers, to the <strong>model</strong> running in a data center. Along the way, what you typed can be:</p>
+        <ul>
+          <li><strong>Used to train future models</strong>, unless you or your organization turned that off.</li>
+          <li><strong>Read by people.</strong> Some companies have human reviewers look at a sample of chats to improve the tool.</li>
+          <li><strong>Kept.</strong> Chats can be stored for weeks, years, or until you delete them, and sometimes after.</li>
+          <li><strong>Handed over or shared.</strong> Companies can be required to turn over records in legal cases, and they may share data as their terms allow. A breach can expose it too.</li>
+        </ul>
+        <p><strong>Small details add up.</strong> You don't need to type a name for something to be about a person. A classic study found that ZIP code, birth date and gender alone are enough to identify most people in the U.S. A job title, a town and an unusual event can do the same.</p>
+        <aside class="concept-insight">
+          <h2>The digital postcard rule.</h2>
+          <p>Treat anything you type into an AI tool like a postcard: assume someone besides you could read it. If you wouldn't write it on a postcard, don't type it.</p>
+        </aside>
+        <p><strong>Approved tools are different.</strong> Many colleges and employers provide tools, such as your college's BoodleBox, under contracts that limit training and retention. Free consumer tools usually don't have those limits. In any tool, you can usually opt out of training and tighten privacy settings.</p>
+        ${H().cohortTable(["Tools to compare","Keep out of AI"],{
+          student:["Your college's BoodleBox vs. a free chatbot on your phone","Your student ID, grades, health or money details, a friend's story"],
+          faculty:["Approved tools (BoodleBox, Copilot, your learning system's AI) vs. a free chatbot","Student names, grades, work tied to a student, anything covered by FERPA"],
+          k12:["District-approved tools vs. free tools students use at home","Student names, IEP or 504 details, family information"],
+          workforce:["Company-approved tools vs. unapproved \"shadow\" AI","Client, customer, employee or financial data; anything confidential"],
+          technical:["An approved coding assistant vs. a free chatbot or personal API key","API keys, passwords, customer data, private source code"]})}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("kept","Think of something you've typed into an AI tool, or might have. Would you keep it out now? Describe it in general terms only.","Don't paste the actual information.",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcPostcard","Which of these is safest to type into a free AI chatbot?",[
+          "A coworker's email complaining about their manager, with names removed",
+          "A made-up example that has the same structure as your real problem",
+          "Your class roster, so it can make groups",
+          "Your password, so it can tell you if it's strong"],1,"A made-up example gets you the same help with nothing real at risk. Removing names isn't enough when other details still point to a person.")}
+      </div>
+    </div>`},
 
-  { navTitle: "The cloud", title: "What \"the cloud\" really means", label: "Learn · about 8 min", obj: ["Explain cloud computing basics", "Know where your data goes"], body: () => `
-    <p>"The cloud" is other people's computers, rented over the internet. Most AI tools don't run on your phone or laptop. They run on large banks of specialized chips in data centers, often rented from cloud companies such as Amazon Web Services, Microsoft Azure and Google Cloud.</p>
-    <p>One AI tool is usually several layers, and each can belong to a different company:</p>
-    ${H().table(["Layer","What it is","Why it matters to you"],[
-      ["App","The chat window, or the AI built into a tool you already use","It decides what's saved, what you can delete and which settings you get."],
-      ["Model","The large language model that writes the answer","It may come from a different company than the app. BoodleBox, for example, lets you pick models from several companies."],
-      ["API","The connection an app uses to send your text to a model and get an answer back","Use is usually paid by the token, which is why free plans have limits."],
-      ["Cloud","The data centers where the model runs and data is stored","They sit in a specific region or country, so that place's laws can apply."]])}
-    <p><strong>Why it matters.</strong> Your words may pass through more than one company, so more than one set of terms can apply. The company running the model can update or retire it at any time, so an answer you got last month may not repeat. And because each use runs on someone's hardware, each use has a cost, which the next lesson covers.</p>
-    <p><strong>On-device AI is different.</strong> Some phones and laptops now run small models locally for simple tasks. Data that stays on your device doesn't travel, but bigger requests are often still sent to the cloud. Check which one a feature uses.</p>
-    ${H().forYou({
-      student:"Your college's BoodleBox is one app that sends your text to several companies' models under the college's contract.",
-      faculty:"AI built into your learning system or Microsoft Copilot runs under your college's contract. A free chatbot doesn't.",
-      k12:"District-approved tools usually come with a contract that covers student data. A free app a student downloads usually doesn't.",
-      workforce:"Ask IT which AI tools run under a company contract. That contract is what keeps company data out of training.",
-      technical:"Going deeper: APIs charge per token in and out, and a model can only take in a fixed number of tokens at once (its context window). Anything past that limit is dropped or summarized. API data terms often differ from the consumer app's, so read them separately."},"In your setting")}
-    ${H().ta("cloudLayers","Pick an AI tool you use. Name the app, then the model behind it and the company that makes the model, if you can find out. Where did you look?","If you can't tell which model it uses, say so. That's useful to know.",false)}
-    ${H().kc("kcLayers","You use a chat app from Company A. It sends your text to a model from Company B, which runs on Company C's cloud. Whose rules apply to what you type?",[
-      "Only Company A's, because that's the app you opened.",
-      "Possibly all three, so check the app's privacy policy for who else receives your data.",
-      "None, because data in the cloud is anonymous."],1,"The app's policy should say who it shares data with. Each company in the chain can have its own terms.")}`},
-  { navTitle: "AI's real costs", title: "What it costs to build and run AI", label: "Learn · about 6 min", obj: ["Weigh the costs of AI"], body: () => `
-    <p>Using AI also has costs you don't see in the chat window. Knowing them helps you decide when AI is worth it.</p>
-    <ul>
-      <li><strong>Other people's work.</strong> Models were trained on huge amounts of text, images and code, much of it used without the creators' permission. Authors, artists and news organizations have sued over it.</li>
-      <li><strong>Hidden labor.</strong> People label data and screen harmful content so the tools seem safe. Reporting in 2023 found some of these workers in Kenya were paid under $2 an hour to read disturbing material.</li>
-      <li><strong>Energy and water.</strong> The International Energy Agency estimates data centers used about 1.5% of the world's electricity in 2024, and expects that to roughly double by 2030, with AI a major driver. Many data centers also use water for cooling.</li>
-    </ul>
-    <p>None of this means you shouldn't use AI. It means each use is a choice. A quick search may do the job, and a long chat to avoid five minutes of thinking costs more than it looks.</p>
-    ${H().ta("cost","Which of these costs matters most to you, and does it change when you'd use AI?","",false)}
-    ${H().kc("kcCost","Which statement is accurate?",[
-      "AI runs on your device, so it has no energy cost.",
-      "Data centers use a small but fast-growing share of the world's electricity.",
-      "All training data was licensed from its creators."],1,"About 1.5% of global electricity in 2024, expected to roughly double by 2030.")}`},
+  { navTitle: "The cloud", title: "What \"the cloud\" really means", label: "Learn · about 8 min", layout: "editorial", obj: ["Explain cloud computing basics", "Know where your data goes"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="What the cloud really means">
+        <p>"The cloud" is other people's computers, rented over the internet. Most AI tools don't run on your phone or laptop. They run on large banks of specialized chips in data centers, often rented from cloud companies such as Amazon Web Services, Microsoft Azure and Google Cloud.</p>
+        <p>One AI tool is usually several layers, and each can belong to a different company:</p>
+        ${H().table(["Layer","What it is","Why it matters to you"],[
+          ["App","The chat window, or the AI built into a tool you already use","It decides what's saved, what you can delete and which settings you get."],
+          ["Model","The large language model that writes the answer","It may come from a different company than the app. BoodleBox, for example, lets you pick models from several companies."],
+          ["API","The connection an app uses to send your text to a model and get an answer back","Use is usually paid by the token, which is why free plans have limits."],
+          ["Cloud","The data centers where the model runs and data is stored","They sit in a specific region or country, so that place's laws can apply."]])}
+        <p><strong>Why it matters.</strong> Your words may pass through more than one company, so more than one set of terms can apply. The company running the model can update or retire it at any time, so an answer you got last month may not repeat. And because each use runs on someone's hardware, each use has a cost, which the next lesson covers.</p>
+        <p><strong>On-device AI is different.</strong> Some phones and laptops now run small models locally for simple tasks. Data that stays on your device doesn't travel, but bigger requests are often still sent to the cloud. Check which one a feature uses.</p>
+        ${H().forYou({
+          student:"Your college's BoodleBox is one app that sends your text to several companies' models under the college's contract.",
+          faculty:"AI built into your learning system or Microsoft Copilot runs under your college's contract. A free chatbot doesn't.",
+          k12:"District-approved tools usually come with a contract that covers student data. A free app a student downloads usually doesn't.",
+          workforce:"Ask IT which AI tools run under a company contract. That contract is what keeps company data out of training.",
+          technical:"Going deeper: APIs charge per token in and out, and a model can only take in a fixed number of tokens at once (its context window). Anything past that limit is dropped or summarized. API data terms often differ from the consumer app's, so read them separately."},"In your setting")}
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("cloudLayers","Pick an AI tool you use. Name the app, then the model behind it and the company that makes the model, if you can find out. Where did you look?","If you can't tell which model it uses, say so. That's useful to know.",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcLayers","You use a chat app from Company A. It sends your text to a model from Company B, which runs on Company C's cloud. Whose rules apply to what you type?",[
+          "Only Company A's, because that's the app you opened.",
+          "Possibly all three, so check the app's privacy policy for who else receives your data.",
+          "None, because data in the cloud is anonymous."],1,"The app's policy should say who it shares data with. Each company in the chain can have its own terms.")}
+      </div>
+    </div>`},
+  { navTitle: "AI's real costs", title: "What it costs to build and run AI", label: "Learn · about 6 min", layout: "editorial", obj: ["Weigh the costs of AI"], body: () => `
+    <div class="editorial-lesson">
+      <section class="editorial-reading" aria-label="What it costs to build and run AI">
+        <p>Using AI also has costs you don't see in the chat window. Knowing them helps you decide when AI is worth it.</p>
+        <ul>
+          <li><strong>Other people's work.</strong> Models were trained on huge amounts of text, images and code, much of it used without the creators' permission. Authors, artists and news organizations have sued over it.</li>
+          <li><strong>Hidden labor.</strong> People label data and screen harmful content so the tools seem safe. Reporting in 2023 found some of these workers in Kenya were paid under $2 an hour to read disturbing material.</li>
+          <li><strong>Energy and water.</strong> The International Energy Agency estimates data centers used about 1.5% of the world's electricity in 2024, and expects that to roughly double by 2030, with AI a major driver. Many data centers also use water for cooling.</li>
+        </ul>
+        <aside class="concept-insight">
+          <h2>Each use is a choice.</h2>
+          <p>None of this means you shouldn't use AI. It means each use is a choice. A quick search may do the job, and a long chat to avoid five minutes of thinking costs more than it looks.</p>
+        </aside>
+      </section>
+      <section class="activity-workspace lesson-activity" aria-label="Reflection">
+        <p class="activity-kicker">Your turn</p>
+        ${H().ta("cost","Which of these costs matters most to you, and does it change when you'd use AI?","",false)}
+      </section>
+      <div class="activity-workspace lesson-activity">
+        ${H().kc("kcCost","Which statement is accurate?",[
+          "AI runs on your device, so it has no energy cost.",
+          "Data centers use a small but fast-growing share of the world's electricity.",
+          "All training data was licensed from its creators."],1,"About 1.5% of global electricity in 2024, expected to roughly double by 2030.")}
+      </div>
+    </div>`},
 
   { navTitle: "Trace a prompt", title: "Practice: follow one prompt", label: "Practice in BoodleBox · about 25 min", obj: ["Know where your data goes", "Check AI output against real sources"], body: () => `
     ${H().forYou({
