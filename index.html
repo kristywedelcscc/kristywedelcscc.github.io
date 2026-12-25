@@ -761,7 +761,29 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
 #step .review summary{color:#74848a;font-size:.72rem}
 #step .review .hint{font-size:.72rem}
 .review-mode-link{border-radius:4px}
+.review-mode-link[hidden]{display:none}
+#step h1:focus:not(:focus-visible),#step h2:focus:not(:focus-visible){outline:none}
+#step h1:focus-visible,#step h2:focus-visible{outline:3px solid var(--bar);outline-offset:4px;border-radius:2px}
+#step .quick-check .choices{grid-template-columns:minmax(0,1fr);max-width:680px}
+.done-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 22px}
+a.done-next{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 16px;border:1px solid var(--brand);border-radius:6px;background:var(--brand);color:#fff;font:700 .9rem/1.3 "Inter",Arial,Helvetica,sans-serif;text-decoration:none}
+a.done-next:hover{background:var(--accent);border-color:var(--accent)}
+.done-all-link{color:var(--accent);font-size:.875rem;font-weight:600;text-underline-offset:3px}
+.done-restart-hint{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+@media (min-width:1601px){
+  html,body{background:#eef2f4}
+  header{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .workspace-shell{box-shadow:0 0 28px rgba(0,62,82,.06)}
+}
 @media (max-width:600px){
+  header{min-height:52px;padding:0 12px}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:0}
+  .brand-divider,.brand-tagline{display:none}
+  .header-brand{gap:10px}
+  .header-progress{display:flex;align-items:center;width:auto;max-width:none;margin-left:auto;gap:0}
+  .header-progress .progress-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .header-progress #progress-count{font-size:.74rem;padding:2px 7px;border-radius:999px;background:#e8f4f7;color:var(--brand)}
+  .header-progress .progress{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0}
   #step .activity-workspace,#step .setup-panel[open]{padding:16px}
   #step .welcome-next{justify-content:stretch}
   #step .welcome-next .primary{width:100%}
@@ -939,6 +961,7 @@ const STEPS = [
       ${checkBlock(CHECKS[0])}
     </section>
     ${objectiveDetails()}
+    ${loadProfile().isTest?note("<strong>Test mode.</strong> Your answers are marked as a test so they stay out of study results. Test mode stays on in this browser until you open a link with <code>?test=0</code>."):""}
     <details class="setup-panel" id="learner-setup">
       <summary class="visually-hidden">Set up the activity</summary>
       <div class="setup-content">
@@ -951,7 +974,6 @@ const STEPS = [
     ${tx("name","Your name","",true)}
     ${tx("email","Sign in with your email","Use the same email here and in every SPARK module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
     <p class="hint">Your SPARK code: <strong id="code-value">${codeFromEmail(A().email)||"appears when you enter your email"}</strong>. This is the only ID we see.</p>
-    ${loadProfile().isTest?note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
     <fieldset class="choice-fieldset"><legend class="q field-legend">Which group fits you best? *<span class="hint">Your group decides your question.</span></legend>
     <div class="choices groups" data-reqradio="group">${Object.entries(GROUPS).map(([k,g])=>`<label><span><input type="radio" name="group" data-k="group" value="${k}" ${A().group===k?"checked":""}> <strong>${esc(g.name)}</strong></span></label>`).join("")}</div></fieldset>
     <p class="hint save-hint">Your answers save in this browser as you go, so you can close the tab and come back.</p>
@@ -1066,21 +1088,25 @@ const STEPS = [
     ${recall("The source you checked","source")}
     ${ta("nextTime","Did your source match what the research shows here? What will you check first next time?")}`},
 
-  { title:"How the exercise worked", navTitle:"Feedback", label:"Last page · about 3 min", body:()=>`
-    <div class="closing-panel"><p class="hint">HELP SHAPE THE NEXT VERSION</p><h3>What should we keep, change, or clarify?</h3><p>Thank you for testing this. Honest answers help most.</p></div>
+  { title:"How the exercise worked", navTitle:"Feedback", label:"Last page · about 2 min", body:()=>`
+    <div class="closing-panel"><p class="hint">QUICK FEEDBACK</p><h3>How did this exercise work for you?</h3><p>Before you finish, a few quick questions help us improve this exercise. All questions on this page are optional.</p></div>
     ${tx("minutes","About how long did the whole exercise take, in minutes?","",false,"number")}
     ${radio("switchEasy","Was switching models in BoodleBox easy?",["Yes","No","Couldn't find it"])}
     ${ta("ownFirst","Did writing your own answer first change how you read the AI's answers?")}
     ${radio("clear","Were the instructions clear enough to follow on your own?",["Yes","Mostly","No"])}
-    ${ta("broke","What broke or confused you?")}
-    ${ta("otherGroup","Would this work for a different group than yours? Which one, and what would you change?")}`},
+    ${ta("broke","Was anything unclear or hard to follow?")}
+    ${ta("otherGroup","Anything else you'd change or add?")}`},
 
-  { title:"Thank you", navTitle:"Thank you", label:"Done", done:true, body:()=>`
-    <div class="closing-panel"><p class="hint">YOU COMPLETED THE EXERCISE</p><h3>${S.sent==="ok"?"Your response has been sent.":"Thank you for testing this exercise."}</h3><p>Keep a copy of your notes for the debrief.</p></div>
-    ${S.sent==="fail"?note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and email the file to the person who invited you."):""}
-    <p><button class="secondary" id="download">Download my answers</button></p>
-    <p class="hint">Starting over clears your answers from this browser.</p>
-    <p><button class="secondary small" id="restart">Start over</button></p>`}
+  { title:"Exercise complete", navTitle:"Complete", label:"Done", done:true, body:()=>`
+    <div class="closing-panel"><p class="hint">YOU COMPLETED THE EXERCISE</p><h3>${S.sent==="ok"?"Your response has been recorded.":"Thank you for completing this exercise."}</h3><p>Keep a copy of your notes for the debrief, or continue into the full SPARK curriculum.</p></div>
+    ${S.sent==="fail"?note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and share the file with your instructor or course coordinator."):""}
+    <div class="done-actions">
+      <a class="done-next" href="modules/m1-thinking.html">Continue to Module 1: Thinking with AI <span aria-hidden="true">→</span></a>
+      <button type="button" class="secondary" id="download">Download my answers</button>
+      <a class="done-all-link" href="modules/">All modules</a>
+    </div>
+    <p class="hint done-restart-hint">Starting over clears your answers for this exercise from this browser.</p>
+    <p><button type="button" class="secondary small" id="restart">Start over</button></p>`}
 ];
 
 function reviewKey(i){ return "review_"+String(i).padStart(2,"0")+"_"+STEPS[i].title.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/_$/,""); }
@@ -1126,7 +1152,12 @@ function render(){
   document.querySelector(".progress").setAttribute("aria-valuetext",`${completed} of ${totalLessons} lessons complete`);
   document.getElementById("progress-label").textContent="Course progress";
   document.getElementById("progress-count").textContent=`${completed}/${totalLessons}`;
-  const reviewLink=document.getElementById("review-mode-link"); if(reviewLink){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
+  const reviewLink=document.getElementById("review-mode-link");
+  if(reviewLink){
+    const showReview=REVIEW_MODE || !!loadProfile().isTest;
+    reviewLink.hidden=!showReview;
+    if(showReview){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
+  }
   const outline=document.getElementById("course-nav-list");
   outline.innerHTML=COURSE_PHASES.map(phase=>`<section class="course-phase"><h2 class="course-phase-title">${esc(phase.title)}</h2><div class="course-nav-list">${phase.steps.map(i=>{
     const done=(S.completed||[]).includes(i),current=i===S.step,marker=done?"✓":i>0&&i<8?String(i):"";
@@ -1152,9 +1183,10 @@ let workspaceLayout;
 window.addEventListener("resize",syncWorkspaceDetails);
 let resetTimer;
 document.getElementById("reset").onclick=function(){
-  if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset course"; },4000); return; }
+  if(!this.classList.contains("arm")){ this.classList.add("arm"); this.textContent="Erase all answers?"; clearTimeout(resetTimer); resetTimer=setTimeout(()=>{ this.classList.remove("arm"); this.textContent="Reset course"; },6000); return; }
   clearTimeout(resetTimer); try{ localStorage.removeItem(KEY); }catch(e){} S={step:0,a:{},completed:[]}; save(); this.classList.remove("arm"); this.textContent="Reset course"; document.querySelector(".options").open=false; render(); window.scrollTo(0,0);
 };
+document.addEventListener("click",e=>{ const opt=document.querySelector(".options[open]"); if(opt && !opt.contains(e.target)) opt.open=false; });
 
 function wire(){
   const start=document.querySelector("[data-start-course]");
@@ -1187,11 +1219,27 @@ function valid(){
   const em=document.querySelector("#step #email"); const badEmail=em&&String(em.value).trim()&&!codeFromEmail(em.value); if(badEmail) missing.unshift(em);
   if(check&&!A()[check.key]) missing.push(document.getElementById(`${check.key}-title`));
   const err=document.getElementById("err");
-  if(missing.length){ err.textContent=badEmail?"Please enter a full email address, like name@example.com.":check&&!A()[check.key]&&missing.length===1?"Choose an answer in the quick check to see feedback before continuing.":"Please fill in the items marked with *."; missing[0].scrollIntoView({behavior:"smooth",block:"center"}); missing[0].focus(); return false; }
+  if(missing.length){
+    err.textContent=badEmail?"Please enter a full email address, like name@example.com.":check&&!A()[check.key]&&missing.length===1?"Choose an answer in the quick check to see feedback before continuing.":"Please fill in the items marked with *.";
+    const first=missing[0];
+    const closedDetails=first.closest("details:not([open])");
+    if(closedDetails) closedDetails.open=true;
+    first.scrollIntoView({behavior:"smooth",block:"center"});
+    const focusTarget=first.matches("input,textarea,select,button,[tabindex]") ? first : first.querySelector("input,textarea,select,button,[tabindex]");
+    if(focusTarget) focusTarget.focus({preventScroll:true});
+    return false;
+  }
   err.textContent=""; return true;
 }
 function go(d,completeCurrent=false){ if(completeCurrent && S.step<STEPS.length-1){ S.completed=S.completed||[]; if(!S.completed.includes(S.step)) S.completed.push(S.step); } goTo(Math.max(0,Math.min(STEPS.length-1,S.step+d))); }
-function goTo(step){ S.step=step; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); document.querySelector("#step h1").focus({preventScroll:true}); }
+function goTo(step){
+  S.step=step;
+  const cm=document.getElementById("course-menu");
+  if(cm && window.matchMedia("(max-width: 900px)").matches) cm.open=false;
+  const opt=document.querySelector(".options[open]");
+  if(opt) opt.open=false;
+  save(); render(); window.scrollTo({top:0,behavior:"smooth"}); document.querySelector("#step h1").focus({preventScroll:true});
+}
 
 async function submit(){
   const firstMissing=[["name",0],["email",0],["group",0],["assume",1],["answer",1],["conf1",1]].find(([key])=>!String(A()[key]||"").trim());
