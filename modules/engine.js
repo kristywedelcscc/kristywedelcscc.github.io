@@ -185,6 +185,7 @@ const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Befo
   </div>
   <section class="activity-workspace welcome-setup" aria-label="Set up your activity">
     <p class="activity-kicker">Before you begin</p>
+    ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test so they stay out of study results. Test mode stays on in this browser until you open a link with <code>?test=0</code>."):""}
     ${!setupEditing && hasSavedSetup()
       ? `<div class="setup-summary"><p>Signed in as <strong>${esc(A().name)}</strong> · Group: <strong>${esc((COHORTS[cohort()]||{}).name||"")}</strong> <span class="setup-summary-code">(${esc(A().learnerCode)})</span></p><button type="button" class="secondary small" data-edit-setup>Edit details</button></div>`
       : `<p>Choose the learning context that will shape the examples and question you explore.</p>`}
@@ -192,7 +193,6 @@ const WELCOME = { title:M.introTitle||"Welcome", navTitle:"Welcome", label:"Befo
       <summary class="visually-hidden">Set up the activity</summary>
       <div class="setup-content">
         <p class="admin-meta">Set up your learning context</p>
-        ${meta().isTest?H.note("<strong>Test mode.</strong> Your answers are marked as a test, so they stay out of the results. Open the page without <code>?test=1</code> (or with <code>?test=0</code>) to turn it off."):""}
         ${H.tx("name","Your name","",true)}
         <div class="code-line">${H.tx("email","Sign in with your email","Use the same email in every module, on any device, and your work connects. No password needed. Your email stays in this browser: it isn't sent to the course or saved in our records.",true,"email")}
         <p class="hint">Your SPARK code: <strong class="code-value" id="code-value">${A().email&&codeFromEmail(A().email)?esc(A().learnerCode):"appears when you enter your email"}</strong>. This is the only ID we see.</p></div>
@@ -233,13 +233,24 @@ const SIDE = { title:"Side by side", label:"Record · about 2 min", phase:"Recor
   <div class="side-by-side"><div class="side"><p class="skill-kicker">Earlier · ${esc(pr.bw)}</p>${pr.bq?`<p class="hint">${esc(pr.bq)}</p>`:""}${show(pr.before)}</div><div class="side"><p class="skill-kicker">Later · ${esc(pr.aw)}</p>${pr.aq?`<p class="hint">${esc(pr.aq)}</p>`:""}${show(pr.after)}</div></div>
   ${H.radio("shiftNoticed","What, if anything, do you notice?",["They say the same thing","Something is different","I'm not sure"],true)}
   ${H.ta("shiftWords","Say it in your own words.","There's no right answer here.",false)}`; }};
-const FEEDBACK = { title:"How the module worked", label:"Last page · about 3 min", phase:"Wrap up", body:()=>`
-  <p>Thank you for testing this module. Honest answers help most.</p>
-  ${H.tx("minutes","About how long did the whole module take, in minutes?","",false,"number")}
+const MODULE_ORDER = [
+  {id:"m1-thinking", href:"m1-thinking.html", title:"Module 1: Thinking with AI"},
+  {id:"m2-where-it-runs", href:"m2-where-it-runs.html", title:"Module 2: Where AI Runs"},
+  {id:"m3-defining-problem", href:"m3-defining-problem.html", title:"Module 3: Defining the Problem"},
+  {id:"m4-roles", href:"m4-roles.html", title:"Module 4: Roles for AI, and the Rules Around Them"},
+  {id:"m5-checking", href:"m5-checking.html", title:"Module 5: Checking AI for Errors and Bias"},
+  {id:"m6-protecting", href:"m6-protecting.html", title:"Module 6: Protecting Yourself and Others"},
+  {id:"m7-keeping-why", href:"m7-keeping-why.html", title:"Module 7: Keeping the Why"},
+  {id:"m8-your-own-case", href:"m8-your-own-case.html", title:"Module 8: Your Own Case"}
+];
+function nextModule(){ const i=MODULE_ORDER.findIndex(x=>x.id===M.id); return i>=0 && i<MODULE_ORDER.length-1 ? MODULE_ORDER[i+1] : null; }
+const FEEDBACK = { title:"How the module worked", label:"Last page · about 2 min", phase:"Wrap up", body:()=>`
+  <p>Before you finish, a few quick questions help us improve this module. All questions on this page are optional.</p>
+  ${H.tx("minutes","About how long did this module take, in minutes?","",false,"number")}
   ${H.radio("clear","Were the instructions clear enough to follow on your own?",["Yes","Mostly","No"])}
-  ${H.radio("learnLength","Was the Learn part the right length?",["Too short","About right","Too long"])}
-  ${H.ta("broke","What broke or confused you?")}
-  ${H.ta("otherGroup","Would this work for a different group than yours? What would you change?")}`};
+  ${H.radio("learnLength","Was the Learn section the right length?",["Too short","About right","Too long"])}
+  ${H.ta("broke","Was anything unclear or hard to follow?")}
+  ${H.ta("otherGroup","Anything else you'd change or add?")}`};
 const MAISTEP = MAI && { mai:true, title:MAI.when==="pre"?"How you usually learn":"How you learn now", label:"Thinking check · about 5 min",
   phase:MAI.when==="pre"?"Get started":"Wrap up", nav:{marker:"C",status:"Thinking check"}, body:()=>`
   ${MAI.when==="pre"
@@ -253,15 +264,18 @@ const MAISTEP = MAI && { mai:true, title:MAI.when==="pre"?"How you usually learn
     return `<div class="mai-item" role="group" aria-labelledby="${k}-lbl"><p class="mai-statement" id="${k}-lbl"><span class="mai-num">${i+1}.</span> ${esc(t)} *</p><div class="scale mai-scale" data-reqradio="${k}">${[1,2,3,4,5].map(x=>`<label title="${x}${MAI_ANCHOR[x]?" · "+MAI_ANCHOR[x]:""}"><input type="radio" name="${k}" data-k="${k}" value="${x}" aria-label="${x}${MAI_ANCHOR[x]?", "+MAI_ANCHOR[x]:""}" ${v===String(x)?"checked":""}><span class="seg">${x}</span></label>`).join("")}</div></div>`; }).join("")}
   </div>
   <p class="hint">Statements from the Metacognitive Awareness Inventory (Schraw &amp; Dennison, 1994), 19-item version (Harrison &amp; Vallin, 2018).</p>`};
-const DONE = { title:"Thank you", label:"Done", done:true, body:()=>`
-  <p>${S.sent==="ok"?"Your answers were sent. Thank you for testing this module!":"Thank you for testing this module!"}</p>
+const DONE = { title:"Module complete", label:"Done", done:true, body:()=>{ const nxt=nextModule(); const isLast=M.id==="m8-your-own-case"; return `
+  <p>${S.sent==="ok"?"Your answers have been recorded. Thank you for completing this module!":"Thank you for completing this module!"}${isLast?" You've finished all eight SPARK modules.":""}</p>
   ${M.example?`<div class="example-record"><p class="skill-kicker">What a strong record looks like</p>${M.example}<p class="hint">Hold your own record up against it. Is yours as specific about what you checked, what you kept and why?</p></div>`:""}
-  ${S.sent==="fail"?H.note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and email the file to the person who invited you."):""}
+  ${S.sent==="fail"?H.note("We couldn't send your answers automatically. Please click <strong>Download my answers</strong> and share the file with your instructor or course coordinator."):""}
   <p class="hint">Next time, sign in with the same email, on any device, and your work connects. Your SPARK code is <strong>${esc(A().learnerCode)}</strong>.</p>
-  <p><button class="secondary" id="download">Download my answers</button></p>
-  <p><a href="./">Back to all modules</a></p>
-  <p class="hint">Starting over clears your answers from this browser.</p>
-  <p><button class="secondary small" id="restart">Start over</button></p>`};
+  <div class="done-actions">
+    ${nxt?`<a class="primary done-next" href="${nxt.href}">Continue to ${esc(nxt.title)} <span aria-hidden="true">→</span></a>`:`<a class="primary done-next" href="./">Back to all modules</a>`}
+    <button type="button" class="secondary" id="download">Download my answers</button>
+    ${nxt?`<a class="done-all-link" href="./">All modules</a>`:""}
+  </div>
+  <p class="hint done-restart-hint">Starting over clears your answers for this module from this browser.</p>
+  <p><button type="button" class="secondary small" id="restart">Start over</button></p>`; }};
 const STEPS = [WELCOME, ...(MAI&&MAI.when==="pre"?[MAISTEP]:[]), ...M.steps, ...(M.noSide?[]:[SIDE]), ...(MAI&&MAI.when==="post"?[MAISTEP]:[]), FEEDBACK, DONE];
 /* The thinking check adds a page. Move saved progress from before it was added, so a returning learner lands on the same page. */
 if(MAI && S.maiAt===undefined){ const at=STEPS.indexOf(MAISTEP);
@@ -386,7 +400,12 @@ function render(){
   const pb=document.querySelector(".progress"); if(pb){ pb.setAttribute("aria-valuenow",String(pct)); pb.setAttribute("aria-valuetext",`${done} of ${LESSONS} lessons complete`); }
   const pl=document.getElementById("progress-label"); if(pl) pl.textContent="Course progress";
   const pc=document.getElementById("progress-count"); if(pc) pc.textContent=`${done}/${LESSONS}`;
-  const reviewLink=document.getElementById("review-mode-link"); if(reviewLink){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
+  const reviewLink=document.getElementById("review-mode-link");
+  if(reviewLink){
+    const showReview=REVIEW_MODE || !!meta().isTest;
+    reviewLink.hidden=!showReview;
+    if(showReview){ reviewLink.href=reviewerModeHref(); reviewLink.textContent=REVIEW_MODE?"Exit reviewer mode":"Reviewer mode"; }
+  }
   if(storageAvailable) save(); // keep anything a lesson fixed while rendering (planted case, revisit version)
   setSaveStatus(storageAvailable);
   renderOutline();
